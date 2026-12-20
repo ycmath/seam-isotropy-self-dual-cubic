@@ -1,6 +1,8 @@
 # Self-Dual Code Classification of Cubic T-Count Floors and Measurement-Free Hadamard Seam Rigidity
 
-**Won Chul Yang** — public edition v1.0.0 (2026) *(AI-collaborative release)*
+**Won Chul Yang** — public edition v1.0 (2026) *(AI-collaborative release)*
+
+DOI: [10.5281/zenodo.25457840](https://doi.org/10.5281/zenodo.25457840) *(Concept DOI; canonical series index **#29**)*
 
 Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards). Building on [#16 `weyl-chart-boundary-identification` (Concept DOI `10.5281/zenodo.24722581`)](https://doi.org/10.5281/zenodo.24722581), [#17 `weyl-chart-multiseam-gauges` (Concept DOI `10.5281/zenodo.25030085`)](https://doi.org/10.5281/zenodo.25030085), and [#23 `cubic-weyl-dual-rail-defect` (Concept DOI `10.5281/zenodo.25265366`)](https://doi.org/10.5281/zenodo.25265366), this release addresses Mazumder's Open Problems 4 and 5, Supplement Open Problem 3, and the all-$n$ line-cubic conjecture (`arXiv:2610.01024v3`).  
 **Lean Toolchain:** `leanprover/lean4:v4.35.0` (core Lean 4 only — **no `mathlib`, zero `sorry`, zero `native_decide`, zero `Classical.choice`**)

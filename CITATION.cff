@@ -4,7 +4,8 @@ authors:
   - family-names: Yang
     given-names: Won Chul
 title: "Self-Dual Code Classification of Cubic T-Count Floors and Measurement-Free Hadamard Seam Rigidity"
-version: v1.0.0
+version: v1.0.1
 date-released: 2026-12-19
+doi: 10.5281/zenodo.25457840
 license: Apache-2.0
 repository-code: "https://github.com/ycmath/seam-isotropy-self-dual-cubic"
