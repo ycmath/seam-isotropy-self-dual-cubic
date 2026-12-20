@@ -1,0 +1,1487 @@
+{
+  "aux_digests": {
+    "paper_tex": "d5b61731bfb6041627418acc2f915dc4dca7b2c47e561702e7720e631d7d76ab",
+    "readme_md": "cbdce164ee22f050ac304f545f52ebff38a93bf46b976f05191871ca903db41b",
+    "references_bib": "fd55ce48e180059538fe7bb6242cbf6c96e5df459984f22e1b08d432b85d1788"
+  },
+  "axcheck_sweep_digest": "defa918d43f562b0f93c708c6daa44c3e8356365a70b8ec3efed45ac68a7fca0",
+  "claims": {
+    "appendix_lean_stats": {
+      "file": "A_artifact_map.tex",
+      "sequence": [
+        "$13$ library submodules",
+        "$13{,}078$ lines",
+        "$25$ lines",
+        "$13{,}103$ lines",
+        "$16$ Lake build targets",
+        "$804$ public declarations",
+        "$479$ public theorems",
+        "$325$ public definitions",
+        "$345$ axiom-free",
+        "$118$ within \\texttt{[propext]}",
+        "$16$ within \\texttt{[Quot.sound]}",
+        "$325$ within \\texttt{[propext, Quot.sound]}",
+        "$2{,}507$ public, private, and compiler-auxiliary"
+      ]
+    },
+    "sec_3_self_dual": {
+      "file": "03_self_dual_op5.tex",
+      "sequence": [
+        "\\DeltaOP(U_f) = \\delta(U_f) - (2\\nu(U_f) + 1)",
+        "34{,}359{,}738{,}367 = 2^{35} - 1",
+        "|\\mathrm{Stab}| = 12{,}096",
+        "w - 2 \\dim_{\\F_2} \\widetilde{\\mathcal{C}}[S]",
+        "$n = 10$ qubits ($\\delta = 21$)",
+        "$n = 11$ qubits ($\\delta = 23$)",
+        "\\{4:77, 6:330, 8:616\\}",
+        "\\{6:759, 10:1288\\}"
+      ]
+    },
+    "sec_4_line_slice": {
+      "file": "04_line_cubic_slice_rank.tex",
+      "sequence": [
+        "\\delta(U_{f_n}) = 2n + 1",
+        "\\wt(Y a) \\ge \\rk_{\\F_2} T(a) + 2 \\ge 4",
+        "A_4(\\mathcal{C}) = 10 + 5 A_{12}(\\mathcal{C}) \\ge 10",
+        "A_4(\\mathcal{C}) = 3 A_{12}(\\mathcal{C}) + 14 A_{14}(\\mathcal{C}) \\ge 9",
+        "\\{2:9, 4:102, 6:144\\}",
+        "\\delta(W_{\\mathrm{cross,ext}}) \\ge 19",
+        "7k + 1 - s_2(k)",
+        "Y(W)^{\\star 2} \\subseteq \\mathcal{C}"
+      ]
+    },
+    "sec_5_stratum31": {
+      "file": "05_op4_wire_rank_stratum31.tex",
+      "sequence": [
+        "1 = k_1 \\le k_2 \\le \\dots \\le k_h = \\rho_G",
+        "2\\nu(U) + 5",
+        "\\fl(U) + 4",
+        "t = 11 = 2(3) + 5",
+        "|S_{\\mathrm{final}}| \\le t'_2 + t'_3",
+        "\\delta(\\kappa) \\le \\Nker",
+        "t \\ge \\delta(U)"
+      ]
+    },
+    "sec_6_stratum41": {
+      "file": "06_op4_stratum41.tex",
+      "sequence": [
+        "$56$ solutions among all $8^3 = 512$",
+        "(0, 1, 0)$ ($16$ solutions)",
+        "(1, 0, 1)$ ($16$ solutions)",
+        "(0, 0, 0)$ ($24$ solutions)",
+        "t \\ge 2\\nu(U) + 2",
+        "t = 12 = 2(5) + 2",
+        "k \\in \\{0, 1, 2\\}",
+        "2\\nu(U) + 7",
+        "2\\nu(U) + 11",
+        "\\delta(\\kappa) \\le \\Nker + 2"
+      ]
+    },
+    "sec_7_bipartite_ancilla": {
+      "file": "07_op4_chromatic_ancilla.tex",
+      "sequence": [
+        "t = t_1 + t_2 \\ge \\delta(U)",
+        "$1{,}086$ canonical $X$-first non-commuting Pauli words",
+        "\\delta(U_{\\mathrm{anc}}) \\le t_{\\mathrm{anc}} - 2",
+        "t_{\\mathrm{anc}} = 5$ ($5$ subspaces",
+        "$23$ subspaces at $t_{\\mathrm{anc}} = 6$",
+        "$223$ at $t_{\\mathrm{anc}} = 7$",
+        "$0, 4, 8, 60, 128, 1{,}140$",
+        "$1{,}040$ distinct $(S_2, S_3)$ kappa-tensors",
+        "\\max(\\delta(\\kappa) - \\Nker) = -4"
+      ]
+    }
+  },
+  "crosswalk_decls": [
+    "even_pure_cubic_shrink",
+    "min_pure_cubic_length_odd",
+    "all_ones_in_radical",
+    "canonical_quotient_puncture_independent",
+    "decomposable_has_radical",
+    "self_dual_subspace_to_parity_set",
+    "parity_set_to_self_dual_embedding",
+    "op5_tight_iff_self_dual_d4",
+    "universal_d4_of_minimal_tight",
+    "minimal_parity_list_is_reduced",
+    "rank_nullity_rect",
+    "self_dual_contract_rank_formula",
+    "self_dual_contract_rank_saturation",
+    "cert_n6_D2",
+    "cert_n6_GF4",
+    "cert_n6_tri",
+    "cert_n7_G2_octonion",
+    "cert_n8_h18",
+    "cert_n8_i18_1",
+    "n8_f8_and_W_cross_ext_same_rank_hist",
+    "cert_n9_j20",
+    "g22Code",
+    "cert_golay_g22_dmin_ge_6",
+    "cert_golay_g22_puncture_match",
+    "cert_n10_golay_g22_parity_set",
+    "G24Code",
+    "cert_golay_G24_dmin_ge_8",
+    "cert_golay_G24_puncture_match",
+    "cert_n11_golay_G24_parity_set",
+    "line_cubic_tight_all_n",
+    "wt_ge_rank_add_two",
+    "matRank_trans",
+    "mod4_parity_dichotomy",
+    "code_krawtchouk_k1_zero",
+    "macwilliams_n6_a4_ge_10",
+    "macwilliams_n7_a4_ge_9",
+    "griesmer_bound_f2",
+    "griesmerSum_exact_popCount",
+    "uniform_rank_2k_defect_exact",
+    "fieldTraceCubic_rank_ge_2k",
+    "fieldTraceCubic_defect_lower_bound",
+    "gf4_defect_lower_bound",
+    "iso3_iff_triorthogonal",
+    "iso2_iff_schur_sq_in_dual",
+    "iso2_iff_schur_sq_in_Cp",
+    "wt4_disjoint_in_2iso",
+    "wire_rank_step",
+    "wireRankTrace_sound",
+    "rho_one_all_ranks_one",
+    "even_line_unit_sum_rigidity",
+    "odd_line_unit_sum_rigidity",
+    "classify_h2",
+    "classify_h3",
+    "h3_transfer_phase_law",
+    "h3_k1_sharp_nu_bounds",
+    "h3_k1_general_joint_gram_bound",
+    "witnessB_exact_unitary",
+    "bucket_parities_all_odd",
+    "general_gadget_splice",
+    "bucket_splice_all_n",
+    "bucket_splice_pure_cubic_all_n",
+    "h3_strong_op4_k0_all_n",
+    "h3_strong_op4_k1_all_n",
+    "h3_strong_op4_k1_general_moments",
+    "classify_h4",
+    "h4_parity_counts",
+    "h4_case2_angle_law",
+    "affine_xor_shift_phasePoly",
+    "quad_split_rank2",
+    "quad_split_rank4",
+    "quad_split_rank_ge6",
+    "quad_product_splitting_all_n",
+    "h4_nonconstant_affine_mod8_id",
+    "h4_hybrid_switch_mod8_id",
+    "case3_splice_all_n",
+    "k3_parity_obstruction_all_n",
+    "k2_deg4_cancel_cubic_all_n",
+    "bucket_splice_rank4_all_n",
+    "sylvester_rank_ineq",
+    "joint_gram_rank_bound",
+    "h4_case1_rank2k_sharp_nu_bound",
+    "h4_k2_joint_gram_surpluses",
+    "h4_k2_pf0_pf1_weak_op4_surpluses",
+    "h4_case1_a2_zero_strong_op4",
+    "h4_case2_k1_strong_op4",
+    "h4_k2_deg4_cancel_splice_all_n",
+    "h4_case3_strong_op4",
+    "witnessA_exact_unitary",
+    "witnessD_exact_unitary",
+    "witnessE_pf0_gen_clean_action",
+    "witnessF_pf0_pure_clean_action",
+    "witnessG_pf1_gen_clean_action",
+    "witnessH_pf1_pure_clean_action",
+    "witnessEFGH_c3_nu6_ranks",
+    "seamRank",
+    "seamRank_symp_invariant",
+    "seamRank_le_hadamard_rank",
+    "seamRank_zero_iff",
+    "seamRank_one_hyperbolic_decomp",
+    "theorem4_commuting_pointwise",
+    "theorem4B_case_B1",
+    "theorem4B_case_B2_phase_law",
+    "witnessC_exact_unitary"
+  ],
+  "crosswalk_rows": [
+    {
+      "axioms": "PQ",
+      "decls": [
+        "even_pure_cubic_shrink",
+        "min_pure_cubic_length_odd"
+      ],
+      "result": "Thm.~\\ref{thm:oddness}",
+      "status": "K",
+      "submodule": "\\textsf{ParityMoments}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "all_ones_in_radical",
+        "canonical_quotient_puncture_independent",
+        "decomposable_has_radical"
+      ],
+      "result": "Lem.~\\ref{lem:canonical_quotient}",
+      "status": "K+T",
+      "submodule": "\\textsf{SelfDualEmbedding}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "self_dual_subspace_to_parity_set",
+        "parity_set_to_self_dual_embedding",
+        "op5_tight_iff_self_dual_d4",
+        "universal_d4_of_minimal_tight",
+        "minimal_parity_list_is_reduced",
+        "rank_nullity_rect"
+      ],
+      "result": "Thm.~\\ref{thm:self_dual_embedding}",
+      "status": "K+T",
+      "submodule": "\\textsf{SelfDualEmbedding}, \\textsf{RectGaussian}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "self_dual_contract_rank_formula",
+        "self_dual_contract_rank_saturation"
+      ],
+      "result": "Prop.~\\ref{prop:self_dual_slice_rank}",
+      "status": "K",
+      "submodule": "\\textsf{SliceRankGriesmer}"
+    },
+    {
+      "axioms": "P, PQ",
+      "decls": [
+        "cert_n6_D2",
+        "cert_n6_GF4",
+        "cert_n6_tri",
+        "cert_n7_G2_octonion",
+        "cert_n8_h18",
+        "cert_n8_i18_1",
+        "n8_f8_and_W_cross_ext_same_rank_hist",
+        "cert_n9_j20"
+      ],
+      "result": "Fact~\\ref{fact:census}, Fact~\\ref{fact:mw_insufficiency}",
+      "status": "K+T",
+      "submodule": "\\textsf{WitnessCerts}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "g22Code",
+        "cert_golay_g22_dmin_ge_6",
+        "cert_golay_g22_puncture_match",
+        "cert_n10_golay_g22_parity_set",
+        "G24Code",
+        "cert_golay_G24_dmin_ge_8",
+        "cert_golay_G24_puncture_match",
+        "cert_n11_golay_G24_parity_set"
+      ],
+      "result": "Cor.~\\ref{cor:golay}",
+      "status": "K+T",
+      "submodule": "\\textsf{WitnessCerts}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "line_cubic_tight_all_n"
+      ],
+      "result": "Thm.~\\ref{thm:line_cubic}",
+      "status": "K+T",
+      "submodule": "\\textsf{LineCubicAllN}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "wt_ge_rank_add_two",
+        "matRank_trans"
+      ],
+      "result": "Lem.~\\ref{lem:slice_weight}",
+      "status": "K+T",
+      "submodule": "\\textsf{SliceRankGriesmer}, \\textsf{RectGaussian}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "mod4_parity_dichotomy",
+        "code_krawtchouk_k1_zero",
+        "macwilliams_n6_a4_ge_10",
+        "macwilliams_n7_a4_ge_9"
+      ],
+      "result": "Prop.~\\ref{prop:macwilliams_n6_n7}",
+      "status": "K+T",
+      "submodule": "\\textsf{SliceRankGriesmer}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "griesmer_bound_f2",
+        "griesmerSum_exact_popCount",
+        "uniform_rank_2k_defect_exact",
+        "fieldTraceCubic_rank_ge_2k",
+        "fieldTraceCubic_defect_lower_bound",
+        "gf4_defect_lower_bound"
+      ],
+      "result": "Thm.~\\ref{thm:omega_n_defect}",
+      "status": "K+T",
+      "submodule": "\\textsf{SliceRankGriesmer}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "iso3_iff_triorthogonal",
+        "iso2_iff_schur_sq_in_dual",
+        "iso2_iff_schur_sq_in_Cp",
+        "wt4_disjoint_in_2iso"
+      ],
+      "result": "Prop.~\\ref{prop:triorthogonal_bridge}",
+      "status": "K+T",
+      "submodule": "\\textsf{TriorthogonalBridge}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "wire_rank_step",
+        "wireRankTrace_sound",
+        "rho_one_all_ranks_one"
+      ],
+      "result": "Thm.~\\ref{thm:wire_rank}",
+      "status": "K+T",
+      "submodule": "\\textsf{WireRankAndStrata}"
+    },
+    {
+      "axioms": "P, PQ",
+      "decls": [
+        "even_line_unit_sum_rigidity",
+        "odd_line_unit_sum_rigidity",
+        "classify_h2",
+        "classify_h3",
+        "h3_transfer_phase_law"
+      ],
+      "result": "Lem.~\\ref{lem:qomega_rigidity}",
+      "status": "K+T",
+      "submodule": "\\textsf{Z8Ring}, \\textsf{WireRankAndStrata}"
+    },
+    {
+      "axioms": "P, PQ",
+      "decls": [
+        "h3_k1_sharp_nu_bounds",
+        "h3_k1_general_joint_gram_bound",
+        "witnessB_exact_unitary"
+      ],
+      "result": "Thm.~\\ref{thm:stratum31_radical}",
+      "status": "K+T",
+      "submodule": "\\textsf{WireRankAndStrata}, \\textsf{OP4Witnesses}"
+    },
+    {
+      "axioms": "PQ",
+      "decls": [
+        "bucket_parities_all_odd",
+        "general_gadget_splice",
+        "bucket_splice_all_n",
+        "bucket_splice_pure_cubic_all_n"
+      ],
+      "result": "Lem.~\\ref{lem:bucket_splice}",
+      "status": "K",
+      "submodule": "\\textsf{BucketSplice}"
+    },
+    {
+      "axioms": "P, PQ",
+      "decls": [
+        "h3_strong_op4_k0_all_n",
+        "h3_strong_op4_k1_all_n",
+        "h3_strong_op4_k1_general_moments"
+      ],
+      "result": "Thm.~\\ref{thm:stratum31_strong}",
+      "status": "K+T",
+      "submodule": "\\textsf{WireRankAndStrata}"
+    },
+    {
+      "axioms": "P, PQ",
+      "decls": [
+        "classify_h4",
+        "h4_parity_counts",
+        "h4_case2_angle_law",
+        "affine_xor_shift_phasePoly",
+        "quad_split_rank2",
+        "quad_split_rank4",
+        "quad_split_rank_ge6",
+        "quad_product_splitting_all_n"
+      ],
+      "result": "Prop.~\\ref{prop:stratum41_56}, Lem.~\\ref{lem:quad_splitting}",
+      "status": "K+T",
+      "submodule": "\\textsf{Z8Ring}, \\textsf{BucketSplice}, \\textsf{QuadSplitting}"
+    },
+    {
+      "axioms": "P, PQ",
+      "decls": [
+        "h4_nonconstant_affine_mod8_id",
+        "h4_hybrid_switch_mod8_id",
+        "case3_splice_all_n",
+        "k3_parity_obstruction_all_n",
+        "k2_deg4_cancel_cubic_all_n",
+        "bucket_splice_rank4_all_n",
+        "sylvester_rank_ineq",
+        "joint_gram_rank_bound",
+        "h4_case1_rank2k_sharp_nu_bound",
+        "h4_k2_joint_gram_surpluses",
+        "h4_k2_pf0_pf1_weak_op4_surpluses",
+        "h4_case1_a2_zero_strong_op4",
+        "h4_case2_k1_strong_op4",
+        "h4_k2_deg4_cancel_splice_all_n",
+        "h4_case3_strong_op4",
+        "witnessA_exact_unitary",
+        "witnessD_exact_unitary",
+        "witnessE_pf0_gen_clean_action",
+        "witnessF_pf0_pure_clean_action",
+        "witnessG_pf1_gen_clean_action",
+        "witnessH_pf1_pure_clean_action",
+        "witnessEFGH_c3_nu6_ranks"
+      ],
+      "result": "Thms.~\\ref{thm:stratum41_cases13}--\\ref{thm:stratum41_k2}",
+      "status": "K+T",
+      "submodule": "\\textsf{BucketSplice}, \\textsf{QuadSplitting}, \\textsf{WireRankAndStrata}, \\textsf{OP4Witnesses}"
+    },
+    {
+      "axioms": "0, P, PQ",
+      "decls": [
+        "seamRank",
+        "seamRank_symp_invariant",
+        "seamRank_le_hadamard_rank",
+        "seamRank_zero_iff",
+        "seamRank_one_hyperbolic_decomp",
+        "theorem4_commuting_pointwise",
+        "theorem4B_case_B1",
+        "theorem4B_case_B2_phase_law",
+        "witnessC_exact_unitary"
+      ],
+      "result": "Lem.~\\ref{lem:seam_rank}, Thm.~\\ref{thm:bipartite_rank1}, Cor.~\\ref{cor:chi1}",
+      "status": "K+T",
+      "submodule": "\\textsf{WireRankAndStrata}, \\textsf{OP4Witnesses}"
+    },
+    {
+      "axioms": "n/a",
+      "decls": [],
+      "result": "Fact~\\ref{fact:ancilla_audit}",
+      "status": "R",
+      "submodule": "Replays"
+    }
+  ],
+  "figures": {
+    "fig:bucket_splice": {
+      "coords": [],
+      "coords_count": 0,
+      "digest": "49824f3521466a3ac421a855c5e3c83870678e9d651adc730e654143c98448a1",
+      "label": "fig:bucket_splice",
+      "legends_count": 0,
+      "nodes_count": 11
+    },
+    "fig:griesmer_separation": {
+      "coords": [
+        "\n  (1,7) (2,15) (3,21) (4,29) (5,35) (6,41) (7,47) (8,57)\n  (9,63) (10,69) (11,75) (12,83) (13,89) (14,97) (15,103) (16,113)\n",
+        "\n  (1,7) (2,13) (3,19) (4,25) (5,31) (6,37) (7,43) (8,49)\n  (9,55) (10,61) (11,67) (12,73) (13,79) (14,85) (15,91) (16,97)\n",
+        "\n  (1,7) (2,17) (3,21) (4,31)\n"
+      ],
+      "coords_count": 3,
+      "digest": "9908708a396a40a8e15591f6e88b9ab23839da042fe95e3ea2028df4b5488a73",
+      "label": "fig:griesmer_separation",
+      "legends_count": 3,
+      "nodes_count": 1
+    },
+    "fig:self_dual_functor": {
+      "coords": [],
+      "coords_count": 0,
+      "digest": "ec43dd0fc41d1a791d1bf4e2d16e78d4865d5b71043ebc00c7ec737b61beb288",
+      "label": "fig:self_dual_functor",
+      "legends_count": 0,
+      "nodes_count": 2
+    }
+  },
+  "lean_source_digests": {
+    "SeamIsotropy.lean": "18ad73ddf744a89b667f3418d2c2a54ac548ee02e91e8988be501122d1757cca",
+    "SeamIsotropy/BitSpace.lean": "658fedfed6f6f1a69e7d7185fa9e93aaeb93ad5c973fbf5db540f08eea863983",
+    "SeamIsotropy/BucketSplice.lean": "3f3c2872bc353431f2c39207621d40ba55aa35f6b05044b9455e28005034325d",
+    "SeamIsotropy/LineCubicAllN.lean": "66cf1fb6a228cde5b4ffa3750d2e7e6eeb481d68b6bed223f38c1b27bea19b9a",
+    "SeamIsotropy/OP4Witnesses.lean": "57caad335cf928d37ab57b110b1e33881511bc5cfaacc98347623331b3f90533",
+    "SeamIsotropy/ParityMoments.lean": "06ed3f81e96a3490462536050322c9fdfc2f8aba925fa1bada24e88e506732b0",
+    "SeamIsotropy/QuadSplitting.lean": "09142e03aa236b3e527989987354df4fe9cd90646277dbbe9b528fabf0beadda",
+    "SeamIsotropy/RectGaussian.lean": "963b3fa4d039df64c49225c9810f0d14fe3e7a47b2955f5cc47baa5d8dcaf711",
+    "SeamIsotropy/SelfDualEmbedding.lean": "a95a724b9ccc4f9bf59bef035a4dc9ecec2532673af1c081f5b858eb18f845f2",
+    "SeamIsotropy/SliceRankGriesmer.lean": "2c3b51efad10fc267b8957798b635541f847449311d414f6b12eb07502fe1405",
+    "SeamIsotropy/TriorthogonalBridge.lean": "f660cbb3a97f3fb8fca2dc3887553742808677c71a79f0bfd811be0a9a7feb1f",
+    "SeamIsotropy/WireRankAndStrata.lean": "53c193c7b1bb008042e71c1aa5bcbe1068a0af6770dce4af6ca8e452978ffc1a",
+    "SeamIsotropy/WitnessCerts.lean": "6b7d2a27adabb5e10b8658fbf7636cd7bc48e8ea335ee61a06dcad446d15318f",
+    "SeamIsotropy/Z8Ring.lean": "a135e15af2cfbd3e4f23409292dae354b743fa4030451d589dcf3e7c7c0b9eb9"
+  },
+  "math_blocks": {
+    "00_title_abstract.tex::whole": "c954b71eccf003ae33f336aa44aebd7538b5fc41d5075b7436b2980d6e9e166b",
+    "01_introduction.tex::whole": "04a6a49baff8296c60e5cb16077a34d6b91773ae0e1c81c20390f651c9387278",
+    "02_preliminaries.tex::definition::def:moments_radicals": "925e891750c1bbd3c45634bf219d125b1f9258637eb398053edb582cd4b73e6b",
+    "02_preliminaries.tex::equation::eq:clean_ancilla": "904ad3dbb9a6fe7a0da92ecc5d2a767f194307a179889b40b772f54e45db5116",
+    "02_preliminaries.tex::equation::eq:delta_def": "4147cd6f9c136b2f90172159627431d27c5065f09a62c043d7610ffbd0ab0e74",
+    "02_preliminaries.tex::equation::eq:delta_op5": "4ebdab82ea6ea763046b2df07a176004fc3d578f2cf052b02d8dbc4e95c61801",
+    "02_preliminaries.tex::equation::eq:dickson": "916815ce13e34827713a98d57c64a07b7d6d363382d0db9e7360690677ecc0ba",
+    "02_preliminaries.tex::equation::eq:dickson_mod8": "01eb858288d1497cfbbdb09ea45be8b3ded1d31c51b4c2d6c2c373475b35e594",
+    "02_preliminaries.tex::equation::eq:interference_sum": "15dbc3f0988cac353273b67072fe95dd5774a00c446e67d7c9e528f83de1ec2c",
+    "02_preliminaries.tex::equation::eq:isotropy_floor_cubic": "ab657f6e92fe526a758d0700bb6d8a0b382b82fbdd5d8c7e51a767e1efac32ba",
+    "02_preliminaries.tex::equation::eq:isotropy_floor_gen": "6aab34a4d971ffe59d51522ee45f359e45a1df906003c04e0298be86e8cd44b1",
+    "02_preliminaries.tex::equation::eq:macwilliams": "cdd72cdf00a703a231923b630f3944aa6e9631513c6ac2b3c59b5b2c86962957",
+    "02_preliminaries.tex::equation::eq:mobius_moment": "2496e7b9c30a07b08176fb9c5207a87321da87072b3ecc98e00b9603fa7e9c14",
+    "02_preliminaries.tex::equation::eq:moment_def": "59c97385d64ed95f67603a77e2f488d13c10c3e0e466386c8fc7387feaebddb0",
+    "02_preliminaries.tex::equation::eq:pathsum": "e75b8f9ab78f8fd9083e53d4c885541d94505665873612686033a4af735af5d1",
+    "02_preliminaries.tex::equation::eq:phase_poly": "8d4f001b6dbca4f7d8e4794c92e60b8c4392124b9e9da60908db5d5353bb6d3d",
+    "02_preliminaries.tex::equation::eq:pless_mass": "e615e9f48ceecb1934e93a913042322cd1d62f418a6ce5f65a811f5ee4b3cbd1",
+    "02_preliminaries.tex::equation::eq:rank_counts": "775d6f26aebd903e4f3ffb30150baca2d2440e524c23a3ad8eb54fa7fb8899d3",
+    "02_preliminaries.tex::equation::eq:seam_rank_def": "71c33c9f942b339cb0041874ba9749be927dc1cef38314aef7bca940a3b775a8",
+    "02_preliminaries.tex::whole": "1de8ee802d27b22739ae657852992a54a3915f9026b8b6544c55db865eacec5c",
+    "03_self_dual_op5.tex::corollary::cor:golay": "d5fe1e02eeceda09a8c2a5c7249631abedc03644282e573775ee198e9b37b09c",
+    "03_self_dual_op5.tex::equation::eq:radical_schur": "df3ecacc4239a39320ce2482405e186063c6cf81e9f2587f2b3e6e90f241a10a",
+    "03_self_dual_op5.tex::fact::fact:census": "683373bcc09b55ccf2411bc7c4b2c331fe3b0c259dca58dca9ec3a4d34360604",
+    "03_self_dual_op5.tex::lemma::lem:canonical_quotient": "7c43ab1dc95a2f66edf775635b32028fb5692de603e7e1525d53552d38f48653",
+    "03_self_dual_op5.tex::proof::01": "3016635118e2e2f6e51ca67cd1802198b388084b31b6d9cc31b086f0582d0a74",
+    "03_self_dual_op5.tex::proof::02": "8baa73a72bef7930c9004ee7c5f9c06c6c0469a4e961a3da084fdea0cb4b0b28",
+    "03_self_dual_op5.tex::proof::03": "544618093936031a67365c86b77ef8ca6c382046acf6f557c823092fb35f426a",
+    "03_self_dual_op5.tex::proof::04": "f8943ecef471c7dbf53e67c36b7e22149742dce7d4746522343794050abe2ef6",
+    "03_self_dual_op5.tex::proof::05": "31df985757641c06ca2ba75bc50efb989ea4646d1a7bdf71da49d54388df7b53",
+    "03_self_dual_op5.tex::proposition::prop:self_dual_slice_rank": "df4770b5edd1bcbce0d4fc0e80f436378300b9e46a727707fc816e6521e9982f",
+    "03_self_dual_op5.tex::theorem::thm:oddness": "1e69fdff114ea77671ff1975644bee8e73106a80418f24cad9aa192aab9c2fde",
+    "03_self_dual_op5.tex::theorem::thm:self_dual_embedding": "3ce2d27aee6188d9305242ee0957486424f802112844cfc33ea557bfb0139634",
+    "03_self_dual_op5.tex::whole": "b3bcaf2a3b069d8f2eb50080bc329d131515fa8172719546cef9a9bfe6b319da",
+    "04_line_cubic_slice_rank.tex::equation::eq:line_cubic_def": "49dd8a96a1a4748081679408fd8236d1dc9ea3ec7d473c7b15b12f5e6c832af4",
+    "04_line_cubic_slice_rank.tex::equation::eq:line_invariant": "c80c8cb26f1fc993e456d011ef57af039cbd5bbb07ddaf05adf5475091c5a1a7",
+    "04_line_cubic_slice_rank.tex::equation::eq:shadow_lp": "5e248d638899aec7bb4685d0ec6d39639a3e94f090bfce9c795c686725036104",
+    "04_line_cubic_slice_rank.tex::fact::fact:mw_insufficiency": "ab4eb7a04adc7e3ba94c6070158060951c531d16fb8d0f911bfd660a390a42b4",
+    "04_line_cubic_slice_rank.tex::lemma::lem:slice_weight": "8a305e2b52bc659be6a53a3414b857ce77600de44d66fdda42629ed26372f089",
+    "04_line_cubic_slice_rank.tex::proof::01": "971d4e431021579dbcc50fddaae5837641cdf5e1f2d711db4ad27a572aa23b5d",
+    "04_line_cubic_slice_rank.tex::proof::02": "2636f9b6ce1b2ba13bf42bbb495fabd270c7d72a817d7c8ab4ffa74dd9df29a3",
+    "04_line_cubic_slice_rank.tex::proof::03": "79b482c6b9bbd73dfc50420e87f4f87782c75cddaacaa60af0be98194e3ec568",
+    "04_line_cubic_slice_rank.tex::proof::04": "55109fb5fb1cd892808c920c8217aa4d779fb6899ece3fed5cf78c631ecfa461",
+    "04_line_cubic_slice_rank.tex::proof::05": "42608378efa54de65ca8e786648f3514f018918e2fcd223a5ceeb079e68598c0",
+    "04_line_cubic_slice_rank.tex::proposition::prop:macwilliams_n6_n7": "b80aeeb5ea8f1225d71e7245408e40904510a09f24e35437faadb53480d7cdb1",
+    "04_line_cubic_slice_rank.tex::proposition::prop:triorthogonal_bridge": "d0bdaa38dc7f691450a95218b0a35feea8b9a0972add0ad5bf5a8e9528677b4e",
+    "04_line_cubic_slice_rank.tex::theorem::thm:line_cubic": "588333bd371b6e18c688562a64ebb11f3b5424e31ce4f631b67f24a6159607c1",
+    "04_line_cubic_slice_rank.tex::theorem::thm:omega_n_defect": "58c9e1ce4802bea14bf48e7a5844bd0c4103f803e141f50ec0ea6d6d69548711",
+    "04_line_cubic_slice_rank.tex::whole": "f81e814fa0ba5a1098f260fb049fd490fc9111c712a68284394d67124c0a9435",
+    "05_op4_wire_rank_stratum31.tex::equation::eq:joint_gram_31": "eee1f0ed188477392128c77e89b20dee13f17fd9db3e25c37707cdc4ce675619",
+    "05_op4_wire_rank_stratum31.tex::equation::eq:theta_block": "d9ed003f30c39fcee9ef2ea42925a7410c201cd047a287761328121910115819",
+    "05_op4_wire_rank_stratum31.tex::equation::eq:total_phase_h1": "98290762a2ce751c5a4d1e053dcb8130c03d4918df867f5a6061b0cb6bd3313c",
+    "05_op4_wire_rank_stratum31.tex::lemma::lem:bucket_splice": "b30aef9734d8cd7e56e8d66b7fafcb14369c78de4142d8501fbe1a56473ff89f",
+    "05_op4_wire_rank_stratum31.tex::lemma::lem:qomega_rigidity": "25ae74e9f8dcc7bf15fa3111da167cc020e33ed99fb9ec7d956994c8b544dba0",
+    "05_op4_wire_rank_stratum31.tex::proof::01": "f2c3e9ab4a5dc853d2fcbd710eeaf20c2b40d805d548cb4c056e15e1283e7844",
+    "05_op4_wire_rank_stratum31.tex::proof::02": "9751b4aa2c9f2ab1c911b2cd9ffed2e896525462b53dfd84c9a20d62a4d2079c",
+    "05_op4_wire_rank_stratum31.tex::proof::03": "236ac35d7b02d732bb36a91e6fd48b79b437f67b70f07108d52ae5c6772c5c61",
+    "05_op4_wire_rank_stratum31.tex::proof::04": "663dc2ed434a27351e6bfbbf216f8beaec2656ec7208a87b4dc0db837e43757f",
+    "05_op4_wire_rank_stratum31.tex::proof::05": "fe5a6f141ee582f927692f909eb2df6b1fc359d66c2f23956db87449c6d46a5c",
+    "05_op4_wire_rank_stratum31.tex::theorem::thm:stratum31_radical": "d6c3e49f00ddab5b3a82cdc5cb75b228075fcb3a8212fb520fec9191087e0b0c",
+    "05_op4_wire_rank_stratum31.tex::theorem::thm:stratum31_strong": "ee57aad058ef2c2361dac6675755bb838029571c82d836cafa4824dd098c667c",
+    "05_op4_wire_rank_stratum31.tex::theorem::thm:wire_rank": "92f888a742a0122ae28559cbd14470081919db93b1f68132f63c1224e3b9a751",
+    "05_op4_wire_rank_stratum31.tex::whole": "b0bfbad04ff3c80624608d27c8e16cafa502bc78ca7a05212bc1c56387b41308",
+    "06_op4_stratum41.tex::equation::eq:block_sub_shift": "66e36e695a455122701fd30487c770fd32131ae8f6627670b899cc1ed884bc22",
+    "06_op4_stratum41.tex::equation::eq:k2_cubic_tensor": "f916d118df66267354c2358f39efa77ce09d1cbc2ca8113bf9db76e0e8bc6d95",
+    "06_op4_stratum41.tex::equation::eq:k2_unified_bd": "f3d6732b34c42efc593c4ddd5ff41d417096dcc2d069f0e29c60f847384f801d",
+    "06_op4_stratum41.tex::lemma::lem:quad_splitting": "94fe9e6f9b2b00f63913770f97e298eeedff1c5c734efe2f598ad4fe51f0c6bf",
+    "06_op4_stratum41.tex::proof::01": "6a8fc2ecb95aa00db3b11d777fa448d25b2257ecf6303e64cd6f400b4945bbe2",
+    "06_op4_stratum41.tex::proof::02": "65b18fc57666926bd197de953ee4059bf7ac2ff68ed156ba41ef5cf480edd858",
+    "06_op4_stratum41.tex::proof::03": "e8d12ac1be0a25d296882098cdce1fc008ce8aa36ef2c6f623eeb81f24001fde",
+    "06_op4_stratum41.tex::proof::04": "9e49fd8c7577db91f37d782dcb26d0a29acd9cae1d90b9fbbe785575c7bc6018",
+    "06_op4_stratum41.tex::proposition::prop:stratum41_56": "7580ac273fe01b82935b6cb8dd4e5e518cea34b7a87e14823ed6f6f34ee8be48",
+    "06_op4_stratum41.tex::theorem::thm:stratum41_cases13": "1337610d3aa53bfced5a53259bdd9c251ba12144f96f5f54bc326056da0c3189",
+    "06_op4_stratum41.tex::theorem::thm:stratum41_k2": "d171a900af3297067dfe2e118adbde20f87acff5131d0cd3748c32f0861a60bb",
+    "06_op4_stratum41.tex::whole": "be33024a0f8dec01b72619dc8168890a37b7dec3d802d97eef8184df3468f5bd",
+    "07_op4_chromatic_ancilla.tex::corollary::cor:chi1": "49c6b308c28352252bcf0a987da7abfc2f83e105d739e60432b979053390b17d",
+    "07_op4_chromatic_ancilla.tex::equation::eq:bipartite_eq": "51b7d91a82fe16f6eecfed77147b96870d4c4f82b6805444358157dd178c190f",
+    "07_op4_chromatic_ancilla.tex::equation::eq:bipartite_form": "65866e2fa8324f77218e712d6f5b04b1347ee3840cf33a361ddeae8d67cfb456",
+    "07_op4_chromatic_ancilla.tex::equation::eq:sys_diag_1anc": "6d8e10d4bf393db70a30624a2352a4e25d8c7a309eab7e7cec002693dd4d93b1",
+    "07_op4_chromatic_ancilla.tex::fact::fact:ancilla_audit": "4162d7af28b4037551e2b7e748b6cfee8962824ab6dfca29276da23a4fe1f449",
+    "07_op4_chromatic_ancilla.tex::lemma::lem:seam_rank": "188db25957041f558c41d315f4e92e55458118c766b2b9dba7219f03c36186c7",
+    "07_op4_chromatic_ancilla.tex::proof::01": "4bd15b2ac1a65643e873d96faa6eb56b98d04656764d3a5af537f6d52a9c0682",
+    "07_op4_chromatic_ancilla.tex::proof::02": "75f5f84daf47a6a120264dd85b051c45e55080cd142c4eb97da90cb4b7b7d012",
+    "07_op4_chromatic_ancilla.tex::proof::03": "c54bd63bacf8f69478feec023bef509873a11369d3c685b9ab7b3a91a2a9ff7e",
+    "07_op4_chromatic_ancilla.tex::theorem::thm:bipartite_rank1": "007ac213ef5c39f3a7389d43592177741a782c13f87c26bb3dde4206484a8501",
+    "07_op4_chromatic_ancilla.tex::whole": "b870e1cc6e5f5e05fc4c04620175522c02deb93424a5fbadf90bec3d05a1529d",
+    "08_scope_open.tex::openproblem::op:higher_seam": "7d279756807dddd934d91a4971f955c8927331965a995c8ddd7f31b87bd74c42",
+    "08_scope_open.tex::openproblem::op:injectivity": "bdd5ff29b1b9d35672a6a372b7b839c05bc4cf9a148b8a5e9ac2a5e7b5577a23",
+    "08_scope_open.tex::openproblem::op:k2_slack": "5b80ef6aa60b17912a6b269772593ae0ddcd0a855595a1ae3a3ef4e9486265ca",
+    "08_scope_open.tex::whole": "b3783a2661aab5546d2df5e68ec2aaaead8751b9337f5b11fd8c5fa27ad2ae43",
+    "A_artifact_map.tex::whole": "10f2a3dc6fc5a542be61feafb642ab1a6512e3b50ef7b733881c1cf37dfc7d0c"
+  },
+  "md_sig": {
+    "digest": "21d6df102dcce01f7feda01fd31c1bab8d80e10fe6317dea05303d6ab348d017",
+    "proofs": 22,
+    "repro_cmds": [
+      "cd lean/seamisotropy && lake build && lake env lean axcheck.lean",
+      "cd ../..",
+      "python -B -X utf8 verification/run_all.py --verify",
+      "python -B -X utf8 verification/independent/rebuild_facts.py",
+      "python -B -X utf8 paper/verify_paper_numbers.py --mutate",
+      "python -B -X utf8 paper/build_paper.py --self-test",
+      "python -B -X utf8 paper/build_paper.py --compile-only"
+    ],
+    "results": 26,
+    "table_cols": [
+      3,
+      2,
+      13,
+      7,
+      4,
+      8,
+      8,
+      5,
+      3
+    ]
+  },
+  "tables": {
+    "tab:ancilla_witnesses": {
+      "file": "07_op4_chromatic_ancilla.tex",
+      "subtables": [
+        {
+          "header": [
+            "Witness",
+            "$n$",
+            "$a$",
+            "$h$",
+            "$t$",
+            "$\\delta(U)$",
+            "$\\dim$",
+            "Structural Role"
+          ],
+          "rows": [
+            [
+              "Witness~A (double-CCZ)",
+              "$5$",
+              "$1$",
+              "$4$",
+              "$12$",
+              "$11$",
+              "$64$",
+              "Sharp $(4, 1)$ Case~1 rank-$4$ bound $t = 2\\nu + 2$"
+            ],
+            [
+              "Witness~B (CCZ)",
+              "$3$",
+              "$1$",
+              "$3$",
+              "$11$",
+              "$7$",
+              "$16$",
+              "Sharp $(3, 1)$ $k = 1$ bound $t = 2\\nu + 5$"
+            ],
+            [
+              "Witness~C (commuting)",
+              "$3$",
+              "$2$",
+              "$4$",
+              "$8$",
+              "$7$",
+              "$32$",
+              "Entangled-frame $s = 0$ CCZ (Cor.~\\ref{cor:chi1})"
+            ],
+            [
+              "Witness~C (bipartite)",
+              "$3$",
+              "$2$",
+              "$5$",
+              "$11$",
+              "$7$",
+              "$32$",
+              "Entangled-frame $s = 1$ CCZ (Thm.~\\ref{thm:bipartite_rank1})"
+            ],
+            [
+              "Witness $k = 2$ cancel",
+              "$4$",
+              "$1$",
+              "$4$",
+              "$14$",
+              "$6$",
+              "$32$",
+              "Physical $(4, 1)$ rank-$4$ degree-$4$ cancellation (Thm.~\\ref{thm:stratum41_k2})"
+            ]
+          ]
+        },
+        {
+          "header": [
+            "$t_{\\mathrm{anc}}$",
+            "$X$-first words",
+            "$X$-first $\\Cliff_3$",
+            "$Z$-first $\\Cliff_3$",
+            "Cubic subs.",
+            "$\\max \\delta$",
+            "$\\max \\delta_{\\mathrm{cubic}}$",
+            "$\\max(\\delta - t_{\\mathrm{anc}})$"
+          ],
+          "rows": [
+            [
+              "$2$",
+              "$2$",
+              "$0$",
+              "$0$",
+              "$0$",
+              "$0$",
+              "$0$",
+              "---"
+            ],
+            [
+              "$3$",
+              "$8$",
+              "$2$",
+              "$4$",
+              "$0$",
+              "$1$",
+              "$0$",
+              "$-2$"
+            ],
+            [
+              "$4$",
+              "$26$",
+              "$14$",
+              "$8$",
+              "$0$",
+              "$2$",
+              "$0$",
+              "$-2$"
+            ],
+            [
+              "$5$",
+              "$80$",
+              "$34$",
+              "$60$",
+              "$5$",
+              "$3$",
+              "$1$",
+              "$-2$"
+            ],
+            [
+              "$6$",
+              "$242$",
+              "$386$",
+              "$128$",
+              "$23$",
+              "$4$",
+              "$2$",
+              "$-2$"
+            ],
+            [
+              "$7$",
+              "$728$",
+              "$706$",
+              "$1{,}140$",
+              "$223$",
+              "$5$",
+              "$3$",
+              "$-2$"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:census_2m": {
+      "file": "03_self_dual_op5.tex",
+      "subtables": [
+        {
+          "header": [
+            "$n$",
+            "$2m$",
+            "Code",
+            "Tight Cubic Representative",
+            "$\\delta$",
+            "$\\low$",
+            "Contraction Rank Spectrum"
+          ],
+          "rows": [
+            [
+              "$3$",
+              "$8$",
+              "$e_8$",
+              "$x_0 x_1 x_2$ (CCZ)",
+              "$7$",
+              "$7$",
+              "$\\{2:7\\}$"
+            ],
+            [
+              "$5$",
+              "$12$",
+              "$d_{12}$",
+              "$x_0(x_1 x_4 + x_2 x_3)$",
+              "$11$",
+              "$15$",
+              "$\\{2:15,\\; 4:16\\}$"
+            ],
+            [
+              "$6$",
+              "$14$",
+              "$(e_7^2)^+$",
+              "$x_0 x_4 x_5 + x_1 x_2 x_3$ ($D_2$)",
+              "$13$",
+              "$14$",
+              "$\\{2:14,\\; 4:49\\}$"
+            ],
+            [
+              "$7$",
+              "$16$",
+              "$d_{16}^+$",
+              "$x_0(x_1 x_2 + x_3 x_4 + x_5 x_6)$",
+              "$15$",
+              "$63$",
+              "$\\{2:63,\\; 6:64\\}$"
+            ],
+            [
+              "$7$",
+              "$16$",
+              "$f_{16}$",
+              "$f_7 = \\sum_{i=0}^4 x_i x_{i+1} x_{i+2}$",
+              "$15$",
+              "$13$",
+              "$\\{2:13,\\; 4:82,\\; 6:32\\}$"
+            ],
+            [
+              "$8$",
+              "$18$",
+              "$h_{18}$",
+              "$f_8 = \\sum_{i=0}^5 x_i x_{i+1} x_{i+2}$",
+              "$17$",
+              "$9$",
+              "$\\{2:9,\\; 4:102,\\; 6:144\\}$"
+            ],
+            [
+              "$8$",
+              "$18$",
+              "$i_{18,1}$",
+              "$x_0(x_1 x_2 + x_3 x_4) + x_5 x_6 x_7$",
+              "$17$",
+              "$22$",
+              "$\\{2:22,\\; 4:121,\\; 6:112\\}$"
+            ],
+            [
+              "$9$",
+              "$20$",
+              "$d_{20}^+$",
+              "$x_0(x_1 x_2 + x_3 x_4 + x_5 x_6 + x_7 x_8)$",
+              "$19$",
+              "$255$",
+              "$\\{2:255,\\; 8:256\\}$"
+            ],
+            [
+              "$9$",
+              "$20$",
+              "$c_{20,2}$",
+              "$D_3 = x_0 x_1 x_2 + x_3 x_4 x_5 + x_6 x_7 x_8$",
+              "$19$",
+              "$21$",
+              "$\\{2:21,\\; 4:147,\\; 6:343\\}$"
+            ],
+            [
+              "$9$",
+              "$20$",
+              "$c_{20,3}$",
+              "$x_0(x_1 x_2 + x_3 x_4 + x_5 x_6) + x_6 x_7 x_8$",
+              "$19$",
+              "$37$",
+              "$\\{2:37,\\; 4:218,\\; 6:128,\\; 8:128\\}$"
+            ],
+            [
+              "$9$",
+              "$20$",
+              "$c_{20,4}$",
+              "$x_0 x_1 x_2 + x_2 x_3 x_4 + x_4 x_5 x_6 + x_6 x_7 x_8$",
+              "$19$",
+              "$15$",
+              "$\\{2:15,\\; 4:144,\\; 6:288,\\; 8:64\\}$"
+            ],
+            [
+              "$9$",
+              "$20$",
+              "$c_{20,5}$",
+              "$f_9 \\cong x_0 x_1 x_2 + x_0 x_3 x_4 + x_1 x_5 x_6 + x_2 x_7 x_8$",
+              "$19$",
+              "$9$",
+              "$\\{2:9,\\; 4:111,\\; 6:327,\\; 8:64\\}$"
+            ],
+            [
+              "$9$",
+              "$20$",
+              "$c_{20,6}$",
+              "Pless $j_{20} = (d_4^5)^+$ pentagonal cubic",
+              "$19$",
+              "$5$",
+              "$\\{2:5,\\; 4:90,\\; 6:320,\\; 8:96\\}$"
+            ],
+            [
+              "$10$",
+              "$22$",
+              "$g_{22}$",
+              "Equal-coord.\\ subtracted Golay $\\overline{T}_{g_{22}}$",
+              "$21$",
+              "$0$",
+              "$\\{4:77,\\; 6:330,\\; 8:616\\}$"
+            ],
+            [
+              "$11$",
+              "$24$",
+              "$\\mathcal{G}_{24}$",
+              "Extended Golay cubic $\\overline{T}_{\\mathcal{G}_{24}}$",
+              "$23$",
+              "$0$",
+              "$\\{6:759,\\; 10:1288\\}$"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:lean_crosswalk": {
+      "file": "A_artifact_map.tex",
+      "subtables": [
+        {
+          "header": [
+            "Result",
+            "Submodule",
+            "Key Kernel Declarations",
+            "Status",
+            "Ax."
+          ],
+          "rows": [
+            [
+              "Thm.~\\ref{thm:oddness}",
+              "\\textsf{ParityMoments}",
+              "\\id{even_pure_cubic_shrink}, \\id{min_pure_cubic_length_odd}",
+              "K",
+              "PQ"
+            ],
+            [
+              "Lem.~\\ref{lem:canonical_quotient}",
+              "\\textsf{SelfDualEmbedding}",
+              "\\id{all_ones_in_radical}, \\id{canonical_quotient_puncture_independent}, \\id{decomposable_has_radical}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Thm.~\\ref{thm:self_dual_embedding}",
+              "\\textsf{SelfDualEmbedding}, \\textsf{RectGaussian}",
+              "\\id{self_dual_subspace_to_parity_set}, \\id{parity_set_to_self_dual_embedding}, \\id{op5_tight_iff_self_dual_d4}, \\id{universal_d4_of_minimal_tight}, \\id{minimal_parity_list_is_reduced}, \\id{rank_nullity_rect}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Prop.~\\ref{prop:self_dual_slice_rank}",
+              "\\textsf{SliceRankGriesmer}",
+              "\\id{self_dual_contract_rank_formula}, \\id{self_dual_contract_rank_saturation}",
+              "K",
+              "PQ"
+            ],
+            [
+              "Fact~\\ref{fact:census}, Fact~\\ref{fact:mw_insufficiency}",
+              "\\textsf{WitnessCerts}",
+              "\\id{cert_n6_D2}, \\id{cert_n6_GF4}, \\id{cert_n6_tri}, \\id{cert_n7_G2_octonion}, \\id{cert_n8_h18}, \\id{cert_n8_i18_1}, \\id{n8_f8_and_W_cross_ext_same_rank_hist}, \\id{cert_n9_j20}",
+              "K+T",
+              "P, PQ"
+            ],
+            [
+              "Cor.~\\ref{cor:golay}",
+              "\\textsf{WitnessCerts}",
+              "\\id{g22Code}, \\id{cert_golay_g22_dmin_ge_6}, \\id{cert_golay_g22_puncture_match}, \\id{cert_n10_golay_g22_parity_set}, \\id{G24Code}, \\id{cert_golay_G24_dmin_ge_8}, \\id{cert_golay_G24_puncture_match}, \\id{cert_n11_golay_G24_parity_set}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Thm.~\\ref{thm:line_cubic}",
+              "\\textsf{LineCubicAllN}",
+              "\\id{line_cubic_tight_all_n}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Lem.~\\ref{lem:slice_weight}",
+              "\\textsf{SliceRankGriesmer}, \\textsf{RectGaussian}",
+              "\\id{wt_ge_rank_add_two}, \\id{matRank_trans}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Prop.~\\ref{prop:macwilliams_n6_n7}",
+              "\\textsf{SliceRankGriesmer}",
+              "\\id{mod4_parity_dichotomy}, \\id{code_krawtchouk_k1_zero}, \\id{macwilliams_n6_a4_ge_10}, \\id{macwilliams_n7_a4_ge_9}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Thm.~\\ref{thm:omega_n_defect}",
+              "\\textsf{SliceRankGriesmer}",
+              "\\id{griesmer_bound_f2}, \\id{griesmerSum_exact_popCount}, \\id{uniform_rank_2k_defect_exact}, \\id{fieldTraceCubic_rank_ge_2k}, \\id{fieldTraceCubic_defect_lower_bound}, \\id{gf4_defect_lower_bound}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Prop.~\\ref{prop:triorthogonal_bridge}",
+              "\\textsf{TriorthogonalBridge}",
+              "\\id{iso3_iff_triorthogonal}, \\id{iso2_iff_schur_sq_in_dual}, \\id{iso2_iff_schur_sq_in_Cp}, \\id{wt4_disjoint_in_2iso}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Thm.~\\ref{thm:wire_rank}",
+              "\\textsf{WireRankAndStrata}",
+              "\\id{wire_rank_step}, \\id{wireRankTrace_sound}, \\id{rho_one_all_ranks_one}",
+              "K+T",
+              "PQ"
+            ],
+            [
+              "Lem.~\\ref{lem:qomega_rigidity}",
+              "\\textsf{Z8Ring}, \\textsf{WireRankAndStrata}",
+              "\\id{even_line_unit_sum_rigidity}, \\id{odd_line_unit_sum_rigidity}, \\id{classify_h2}, \\id{classify_h3}, \\id{h3_transfer_phase_law}",
+              "K+T",
+              "P, PQ"
+            ],
+            [
+              "Thm.~\\ref{thm:stratum31_radical}",
+              "\\textsf{WireRankAndStrata}, \\textsf{OP4Witnesses}",
+              "\\id{h3_k1_sharp_nu_bounds}, \\id{h3_k1_general_joint_gram_bound}, \\id{witnessB_exact_unitary}",
+              "K+T",
+              "P, PQ"
+            ],
+            [
+              "Lem.~\\ref{lem:bucket_splice}",
+              "\\textsf{BucketSplice}",
+              "\\id{bucket_parities_all_odd}, \\id{general_gadget_splice}, \\id{bucket_splice_all_n}, \\id{bucket_splice_pure_cubic_all_n}",
+              "K",
+              "PQ"
+            ],
+            [
+              "Thm.~\\ref{thm:stratum31_strong}",
+              "\\textsf{WireRankAndStrata}",
+              "\\id{h3_strong_op4_k0_all_n}, \\id{h3_strong_op4_k1_all_n}, \\id{h3_strong_op4_k1_general_moments}",
+              "K+T",
+              "P, PQ"
+            ],
+            [
+              "Prop.~\\ref{prop:stratum41_56}, Lem.~\\ref{lem:quad_splitting}",
+              "\\textsf{Z8Ring}, \\textsf{BucketSplice}, \\textsf{QuadSplitting}",
+              "\\id{classify_h4}, \\id{h4_parity_counts}, \\id{h4_case2_angle_law}, \\id{affine_xor_shift_phasePoly}, \\id{quad_split_rank2}, \\id{quad_split_rank4}, \\id{quad_split_rank_ge6}, \\id{quad_product_splitting_all_n}",
+              "K+T",
+              "P, PQ"
+            ],
+            [
+              "Thms.~\\ref{thm:stratum41_cases13}--\\ref{thm:stratum41_k2}",
+              "\\textsf{BucketSplice}, \\textsf{QuadSplitting}, \\textsf{WireRankAndStrata}, \\textsf{OP4Witnesses}",
+              "\\id{h4_nonconstant_affine_mod8_id}, \\id{h4_hybrid_switch_mod8_id}, \\id{case3_splice_all_n}, \\id{k3_parity_obstruction_all_n}, \\id{k2_deg4_cancel_cubic_all_n}, \\id{bucket_splice_rank4_all_n}, \\id{sylvester_rank_ineq}, \\id{joint_gram_rank_bound}, \\id{h4_case1_rank2k_sharp_nu_bound}, \\id{h4_k2_joint_gram_surpluses}, \\id{h4_k2_pf0_pf1_weak_op4_surpluses}, \\id{h4_case1_a2_zero_strong_op4}, \\id{h4_case2_k1_strong_op4}, \\id{h4_k2_deg4_cancel_splice_all_n}, \\id{h4_case3_strong_op4}, \\id{witnessA_exact_unitary}, \\id{witnessD_exact_unitary}, \\id{witnessE_pf0_gen_clean_action}, \\id{witnessF_pf0_pure_clean_action}, \\id{witnessG_pf1_gen_clean_action}, \\id{witnessH_pf1_pure_clean_action}, \\id{witnessEFGH_c3_nu6_ranks}",
+              "K+T",
+              "P, PQ"
+            ],
+            [
+              "Lem.~\\ref{lem:seam_rank}, Thm.~\\ref{thm:bipartite_rank1}, Cor.~\\ref{cor:chi1}",
+              "\\textsf{WireRankAndStrata}, \\textsf{OP4Witnesses}",
+              "\\id{seamRank}, \\id{seamRank_symp_invariant}, \\id{seamRank_le_hadamard_rank}, \\id{seamRank_zero_iff}, \\id{seamRank_one_hyperbolic_decomp}, \\id{theorem4_commuting_pointwise}, \\id{theorem4B_case_B1}, \\id{theorem4B_case_B2_phase_law}, \\id{witnessC_exact_unitary}",
+              "K+T",
+              "0, P, PQ"
+            ],
+            [
+              "Fact~\\ref{fact:ancilla_audit}",
+              "Replays",
+              "Exact $X$-first ($1{,}086$) and $Z$-first $1$-ancilla audits, $2$-ancilla AND, $(5,2)/(6,2)$ transfer, complete $1{,}040$-tensor $(3,1)$ RM census (Table~\\ref{tab:replays})",
+              "R",
+              "n/a"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:n7_atlas": {
+      "file": "03_self_dual_op5.tex",
+      "subtables": [
+        {
+          "header": [
+            "Orbit",
+            "Class",
+            "$|O|$",
+            "$d$",
+            "$\\nu$",
+            "$2\\nu+1$",
+            "$\\flmw$",
+            "$\\delta$",
+            "$\\DeltaOP$",
+            "$\\low$",
+            "$\\qwlin$",
+            "$\\alpha_2(\\#)$",
+            "Witness code"
+          ],
+          "rows": [
+            [
+              "$O_{7.1}$",
+              "$\\mathrm{CCZ}$ ($d=4$)",
+              "$11{,}811$",
+              "$4$",
+              "$3$",
+              "$7$",
+              "$7$",
+              "$7$",
+              "$0$",
+              "$127$",
+              "$1$",
+              "$5(7)$",
+              "$e_8$"
+            ],
+            [
+              "$O_{7.2}$",
+              "$\\mathrm{factor\\_sp6}$",
+              "$1{,}763{,}776$",
+              "$0$",
+              "$7$",
+              "$15$",
+              "$15$",
+              "$15$",
+              "$0$",
+              "$63$",
+              "$1$",
+              "$3(135)$",
+              "$d_{16}^+$"
+            ],
+            [
+              "$O_{7.3}$",
+              "$W_1$ ($d=2$)",
+              "$2{,}314{,}956$",
+              "$2$",
+              "$5$",
+              "$11$",
+              "$11$",
+              "$11$",
+              "$0$",
+              "$63$",
+              "$1$",
+              "$4(15)$",
+              "$d_{12}$"
+            ],
+            [
+              "$O_{7.4}$",
+              "$\\F_4$ ($d=1$)",
+              "$21{,}165{,}312$",
+              "$1$",
+              "$6$",
+              "$13$",
+              "$17$",
+              "$17$",
+              "$4$",
+              "$1$",
+              "$2$",
+              "$3(21)$",
+              "$h_{18}$ (codim $2$)"
+            ],
+            [
+              "$O_{7.5}$",
+              "$D_2$ ($d=1$)",
+              "$45{,}354{,}240$",
+              "$1$",
+              "$6$",
+              "$13$",
+              "$13$",
+              "$13$",
+              "$0$",
+              "$29$",
+              "$2$",
+              "$3(49)$",
+              "$(e_7^2)^+$"
+            ],
+            [
+              "$O_{7.6}$",
+              "$\\triangle$ ($d=1$)",
+              "$59{,}527{,}440$",
+              "$1$",
+              "$6$",
+              "$13$",
+              "$15$",
+              "$15$",
+              "$2$",
+              "$15$",
+              "$2$",
+              "$4(1)$",
+              "$f_{16}$ (codim $1$)"
+            ],
+            [
+              "$O_{7.7}$",
+              "$G_2$-Fano",
+              "$238{,}109{,}760$",
+              "$0$",
+              "$7$",
+              "$15$",
+              "$17$",
+              "$19$",
+              "$4$",
+              "$7$",
+              "$2$",
+              "$3(15)$",
+              "$c_{20,3}$ (codim $2$)"
+            ],
+            [
+              "$O_{7.8}$",
+              "$\\F_4$-ext",
+              "$444{,}471{,}552$",
+              "$0$",
+              "$7$",
+              "$15$",
+              "$17$",
+              "$19$",
+              "$4$",
+              "$1$",
+              "$2$",
+              "$3(5)$",
+              "$c_{20,6}$ (codim $2$)"
+            ],
+            [
+              "$O_{7.9}$",
+              "Line $f_7$",
+              "$2{,}222{,}357{,}760$",
+              "$0$",
+              "$7$",
+              "$15$",
+              "$15$",
+              "$15$",
+              "$0$",
+              "$13$",
+              "$2$",
+              "$3(9)$",
+              "$f_{16}$"
+            ],
+            [
+              "$O_{7.10}$",
+              "$G_2(2)$ octonion",
+              "$13{,}545{,}799{,}680$",
+              "$0$",
+              "$7$",
+              "$15$",
+              "$19$",
+              "$19$",
+              "$4$",
+              "$0$",
+              "$3$",
+              "$2(63)$",
+              "$c_{20,5}$ (codim $2$)"
+            ],
+            [
+              "$O_{7.11}$",
+              "$D_2$-ext$_2$",
+              "$17{,}778{,}862{,}080$",
+              "$0$",
+              "$7$",
+              "$15$",
+              "$17$",
+              "$17$",
+              "$2$",
+              "$3$",
+              "$2$",
+              "$3(1)$",
+              "$h_{18}$ (codim $1$)"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:notation": {
+      "file": "02_preliminaries.tex",
+      "subtables": [
+        {
+          "header": [
+            "Symbol",
+            "Definition"
+          ],
+          "rows": [
+            [
+              "$\\delta(U)$",
+              "Exact minimum Hadamard-free $\\{\\mathrm{CNOT}, T\\}$ $T$-count of diagonal $U \\in \\Cliff_3$"
+            ],
+            [
+              "$M_A(U)$, $Q$, $T$, $\\mathcal{M}_U$",
+              "Order-$|A|$ mod-$2$ moments ($1 \\le |A| \\le 3$), quadratic matrix $Q$, alternating tensor $T$, full slice $\\mathcal{M}_U(w)$"
+            ],
+            [
+              "$R$, $R^*$, $d$, $d^*$",
+              "Cubic radical $R$ ($\\dim d$) and full moment radical $R^*$ ($\\dim d^*$)"
+            ],
+            [
+              "$\\nu(U)$, $\\fl(U)$",
+              "Stabilizer nullity $\\nu = n - d^*$; isotropy floor $2\\nu - r$ (general) or $2\\nu + 1$ (non-Clifford pure-cubic)"
+            ],
+            [
+              "$\\DeltaOP(U_f)$",
+              "Tightness excess $\\delta(U_f) - (2\\nu(U_f) + 1) \\in 2\\Z_{\\ge 0}$ for non-Clifford pure-cubic $U_f$"
+            ],
+            [
+              "$N_{2r}(f)$, $\\low(f)$",
+              "Counts of nonzero $a \\in \\F_2^n$ with $\\rk_{\\F_2} T(a) = 2r$ and $\\rk_{\\F_2} T(a) \\le 2$"
+            ],
+            [
+              "$\\qwlin(f)$, $\\alpha_3$, $\\alpha_2$",
+              "Linear quadratization width $n - \\alpha_3$; max dims of $3$-isotropic $V$ and $2$-isotropic $W$"
+            ],
+            [
+              "$\\overline{T}_{\\widetilde{\\mathcal{C}}}$, $\\widetilde{\\mathcal{C}}[S]$",
+              "Canonical quotient cubic on $\\widetilde{\\mathcal{C}} / \\langle \\mathbf{1}_{2m} \\rangle$ and subcode supported inside $S = \\supp(u)$"
+            ],
+            [
+              "$(h, \\rho_G)$, $V$, $\\Nker$, $\\kappa$",
+              "Internal Hadamard count $h$, output rank $\\rho_G$, fiber kernel $V$, kernel-meeting count $\\Nker$, correction $\\kappa$"
+            ],
+            [
+              "$\\vec{\\Gamma}$, $s(A, B)$, $r(C_{\\mathrm{mid}})$",
+              "Ordered anticommutation DAG, intrinsic cross-commutation rank, and middle-Clifford Hadamard rank"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:replays": {
+      "file": "A_artifact_map.tex",
+      "subtables": [
+        {
+          "header": [
+            "Script",
+            "Scope",
+            "Exact Verified Outcome"
+          ],
+          "rows": [
+            [
+              "\\id{verify_self_dual_op5.py}",
+              "Fact~\\ref{fact:census} ($n \\le 7$), Thms.~\\ref{thm:oddness}--\\ref{thm:self_dual_embedding}",
+              "Pless mass certification ($2m = 8, \\dots, 20$); all $20$ nonzero orbits ($n = 3, \\dots, 7$; $n = 7$ sum $34{,}359{,}738{,}367$); exact $\\delta$ and parity sets"
+            ],
+            [
+              "\\id{verify_tight_census_golay.py}",
+              "Fact~\\ref{fact:census} ($n = 8, 9$), Prop.~\\ref{prop:self_dual_slice_rank}, Cor.~\\ref{cor:golay}, Prop.~\\ref{prop:triorthogonal_bridge}",
+              "All $13$ indecomposable self-dual codes ($2m \\le 20$) injective; $n = 8$ ($2$) and $n = 9$ ($6$, incl.\\ $j_{20}$) tight censuses; universal slice-rank check; Golay $g_{22}$ and $\\mathcal{G}_{24}$ $\\low = 0$ saturation ($1{,}023$ and $2{,}047$ cosets); exact $d_{16}^+/d_{20}^+$ Schur-square distributions"
+            ],
+            [
+              "\\id{verify_line_cubic_and_defect.py}",
+              "Thms.~\\ref{thm:line_cubic}, \\ref{thm:omega_n_defect}, Prop.~\\ref{prop:macwilliams_n6_n7}, Fact~\\ref{fact:mw_insufficiency}",
+              "Line cubic $f_n$ ($n = 3, \\dots, 30$); closed-form MacWilliams ($n = 6, 7$) and shadow necessity ($O_{7.10}$, $C^{(4)}$); exact rational $\\flmw$ on $n \\le 7$ ($9/9$ and $9/11$ exact); $W_{\\mathrm{cross,ext}}$ spectral match; exact digit-sum $g(k) = 7k + 1 - s_2(k)$ ($k \\le 499$)"
+            ],
+            [
+              "\\id{verify_op4_z8_transfer.py}",
+              "Thm.~\\ref{thm:wire_rank}, Lem.~\\ref{lem:qomega_rigidity}, Prop.~\\ref{prop:stratum41_56}, Thm.~\\ref{thm:stratum41_k2}",
+              "Exact $\\Z[\\zeta_8]$ transfer censuses ($h = 2, 3, 4, 5$: $2, 4, 56, 240$ solutions); $4$-$T$ CCZ measurement diagnostic; all $5$ core unitary witnesses plus all $4$ sharp $n = 6$ $k = 2$ witnesses ($t = 16, 19, 18, 23$)"
+            ],
+            [
+              "\\id{verify_op4_strata_splices.py}",
+              "Lems.~\\ref{lem:bucket_splice}, \\ref{lem:quad_splitting}, \\ref{lem:seam_rank}, Thms.~\\ref{thm:stratum31_radical}, \\ref{thm:stratum31_strong}, \\ref{thm:stratum41_cases13}, \\ref{thm:stratum41_k2}",
+              "$19$ zero-shared-tail $t' = 16$ bucket-splice checks + glued $n = 15$; complete $1{,}040$-tensor $(3, 1)$ RM census ($\\max = -4$) and sharp $(3, 1)$ $\\fl + 4$ check; quadratic-product splitting ($1{,}890$ pairs at $n = 4$); Case-$3$ splice ($65{,}536$ at $n = 3$ + $100$ at $n = 6$); $K_3$-parity ($0/32{,}768$); rank-$4$ splice ($120$ trials); $60$ intrinsic seam-rank trials; $256$ Pauli-linearity checks"
+            ],
+            [
+              "\\id{verify_op4_one_ancilla.py}",
+              "Fact~\\ref{fact:ancilla_audit}",
+              "All $X$-first ($1{,}086$) and $Z$-first ($1{,}086$) non-commuting $1$-ancilla words ($t_{\\mathrm{anc}} = 2, \\dots, 7$, $\\max(\\delta - t_{\\mathrm{anc}}) = -2$, $3{,}258$ total across all axes); basis-sensitivity check; $2$-ancilla joint AND ($\\ge 8$); $(5, 2)$ and $(6, 2)$ $2$-wire transfer ($0$ exotic flats, normal-form set equality)"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:stratum41": {
+      "file": "06_op4_stratum41.tex",
+      "subtables": [
+        {
+          "header": [
+            "Stratum $(4, 1)$ Class",
+            "Pointwise",
+            "Degree / Rank Constraint",
+            "Exact All-$n$ Bound"
+          ],
+          "rows": [
+            [
+              "Parity $(0, 1, 0)$",
+              "$16$",
+              "$g_1$ affine",
+              "Strong OP4 ($t \\ge \\delta(U)$, Prop.~\\ref{prop:stratum41_56})"
+            ],
+            [
+              "Parity $(1, 0, 1)$",
+              "$16$",
+              "$g_2$ affine",
+              "Strong OP4 ($t \\ge \\delta(U)$, Prop.~\\ref{prop:stratum41_56})"
+            ],
+            [
+              "Case~1 ($a_1 = a_2 = 0$)",
+              "$8$",
+              "$q_1 \\wedge q_2 = 0$, arbitrary $k$",
+              "Strong OP4 ($t \\ge \\delta(U)$; sharp $t \\ge 2\\nu+2$ for pure-cubic, affine $c_2$, $k \\ge 1$, Thm.~\\ref{thm:stratum41_cases13})"
+            ],
+            [
+              "Case~1/2 ($a_i$ nonconst., or $a_i = 1, k \\le 1$)",
+              "$16$ (+$8$ at $0$)",
+              "$k \\le 1$, $q_1 \\wedge q_2 = 0$",
+              "Strong OP4 ($t \\ge \\delta(U)$, Lem.~\\ref{lem:bucket_splice} + Thm.~\\ref{thm:stratum41_cases13})"
+            ],
+            [
+              "Case~3 ($a_1 = x_0, a_2 = 1 \\oplus x_0$)",
+              "(mix of $16$)",
+              "$(1\\oplus x_0)c_1, x_0 c_2 \\in \\RM(2)$",
+              "Strong OP4 ($t \\ge \\delta(U)$, $(0,\\alpha_1,\\alpha_2)$ splice, Thm.~\\ref{thm:stratum41_cases13})"
+            ],
+            [
+              "Case~1/2 ($a_i = 1, k = 2$)",
+              "(in $16$)",
+              "$k \\ge 3$ impossible ($K_3$-parity)",
+              "Sharp Weak OP4 ($t \\ge \\fl + 6 / 10$, pure-cubic $2\\nu + 7 / 11$); $t \\ge \\delta(U) - 2$ (Thm.~\\ref{thm:stratum41_k2})"
+            ]
+          ]
+        }
+      ]
+    },
+    "tab:summary": {
+      "file": "01_introduction.tex",
+      "subtables": [
+        {
+          "header": [
+            "Result",
+            "Scope",
+            "Exact Statement"
+          ],
+          "rows": [
+            [
+              "Thm.~\\ref{thm:oddness} (Oddness)",
+              "All $n \\ge 3$, non-Clifford pure-cubic",
+              "$\\delta(U_f)$ is always odd and $\\DeltaOP(U_f) \\in 2\\Z_{\\ge 0}$"
+            ],
+            [
+              "Thm.~\\ref{thm:self_dual_embedding}, Prop.~\\ref{prop:self_dual_slice_rank}",
+              "All $\\nu \\ge 3$, $k \\ge 0$",
+              "$\\delta(U_f) \\le 2\\nu + 1 + 2k \\iff T_{\\bar{f}} \\cong \\overline{T}_{\\widetilde{\\mathcal{C}}}|_{H^3}$ ($d \\ge 4$ at min $k$); $\\rk \\overline{T}_{\\widetilde{\\mathcal{C}}}([u]) = w - 2 \\dim \\widetilde{\\mathcal{C}}[S]$"
+            ],
+            [
+              "Fact~\\ref{fact:census}, Cor.~\\ref{cor:golay}",
+              "$n \\le 9$; $n = 10, 11$",
+              "Complete $11$-orbit $n=7$ $\\delta$-atlas; $13/13$ injective tight codes ($2m \\le 20$); Golay $\\low = 0$ tight gates"
+            ],
+            [
+              "Thm.~\\ref{thm:line_cubic} (Line cubic)",
+              "All $n \\ge 5$",
+              "$\\delta(U_{f_n}) = 2n + 1$ via two-step parity induction preserving $\\{e_0, e_0+e_1\\}$"
+            ],
+            [
+              "Lem.~\\ref{lem:slice_weight}, Thm.~\\ref{thm:omega_n_defect}",
+              "All $n$ ($a \\neq 0$), $k \\ge 1$",
+              "$\\wt(Ya) \\ge \\rk T(a) + 2$; $C^{(k)}$ ($n=3k$) obeys $g(k) = 7k + 1 - s_2(k)$ and $\\DeltaOP \\ge 2\\lceil(k - s_2(k))/2\\rceil$"
+            ],
+            [
+              "Prop.~\\ref{prop:triorthogonal_bridge} (Bridge)",
+              "All $n$, $t = 2n+1$",
+              "Isotropic $V \\iff$ triorthogonal $Y(V)$; $2$-isotropic $W \\iff Y(W)^{\\star 2} \\subseteq \\mathcal{C}_p$"
+            ],
+            [
+              "Thm.~\\ref{thm:wire_rank} (Wire rank)",
+              "All $h \\ge 1$, $a, n$",
+              "$1 = k_1 \\le \\dots \\le k_h = \\rho_G$; every $(h,1)$ collapses to $1$-qubit $\\Z[\\zeta_8]$ chain"
+            ],
+            [
+              "Thms.~\\ref{thm:stratum31_radical}, \\ref{thm:stratum31_strong}",
+              "$(3, 1)$, all $n, a, U$",
+              "Unconditional $\\delta(\\kappa) \\le \\Nker$ and $t \\ge \\delta(U)$; sharp $t \\ge 2\\nu + 5$ and $t \\ge \\fl + 4$ ($k = 1$)"
+            ],
+            [
+              "Thms.~\\ref{thm:stratum41_cases13}, \\ref{thm:stratum41_k2}",
+              "$(4, 1)$, all $n, a, U$",
+              "Unconditional Weak OP4 $t \\ge \\fl(U)$ (sharp $k = 2$ bounds); Strong OP4 except $k = 2$ ($t \\ge \\delta - 2$)"
+            ],
+            [
+              "Lem.~\\ref{lem:seam_rank}, Thm.~\\ref{thm:bipartite_rank1}",
+              "Ordered $2$-layer, $s \\le 1$",
+              "Intrinsic seam rank $s = \\min r(C_{\\mathrm{mid}}) \\le 1 \\implies t \\ge \\delta(U)$ for arbitrary $h, a, n, U$"
+            ],
+            [
+              "Fact~\\ref{fact:ancilla_audit} (Ancillas)",
+              "$1$-ancilla $t_{\\mathrm{anc}} \\le 7$; $(3,1),(5,2),(6,2)$",
+              "All $X$-first ($1{,}086$) and $Z$-first words obey $\\delta(U_{\\mathrm{anc}}) \\le t_{\\mathrm{anc}} - 2$; complete $1{,}040$-tensor rank-$2$ $(3,1)$ census"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

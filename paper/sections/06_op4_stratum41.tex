@@ -1,0 +1,200 @@
+\section[Classification of Stratum (4, 1)]{Complete All-\texorpdfstring{$n$}{n} Classification of Stratum \texorpdfstring{$(4, 1)$}{(4, 1)}}\label{sec:op4_41}
+
+Stratum $(h, \rho_G) = (4, 1)$ is the first even-Hadamard open stratum beyond Mazumder's maximal-output-rank regime $\rho_G = h/2$. In this section we classify all $56$ transfer-matrix solutions, prove a universal quadratic-product splitting lemma and an exact three-affine Case-$3$ splice closing Strong OP4 across every subcase outside the rank-$4$ degree-$4$ cancellation regime, rule out rank $\ge 6$ cancellation by a triangle-parity obstruction, and close the remaining rank-$4$ regime for unconditional Weak OP4 and $t \ge \delta(U) - 2$.
+
+\subsection{Transfer-matrix classification and Affine XOR-Shift}\label{sec:h4_56}
+
+\begin{proposition}[$(4, 1)$ classification and Affine XOR-Shift identity]\label{prop:stratum41_56}
+At $(h, \rho_G) = (4, 1)$, the one-qubit transfer equation $H Z(\theta_3) H Z(\theta_2) H Z(\theta_1) H |0\rangle = \omega^\gamma |b\rangle$ has exactly $56$ solutions among all $8^3 = 512$ triples $(\theta_1, \theta_2, \theta_3) \in \Z_8^3$, partitioning by $(\theta_1, \theta_2, \theta_3) \bmod 2$ into three parity patterns:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $\mathrm{parity} = (0, 1, 0)$ ($16$ solutions),
+\item $\mathrm{parity} = (1, 0, 1)$ ($16$ solutions),
+\item $\mathrm{parity} = (0, 0, 0)$ ($24$ solutions).
+\end{enumerate}
+Moreover, for any phase polynomial $F(x) = \sum_{j=1}^{t'} \alpha_j \ell_j(x)$ ($\alpha_j \in \Z_8$ odd) and any affine Boolean function $\ell \in \RM(1, n)$, the exact integer Affine XOR-Shift identity holds:
+\begin{equation}\label{eq:affine_xor_shift}
+\bigl(1 - 2\ell(x)\bigr) F(x) = \sum_{j=1}^{t'} \alpha_j \bigl(\ell_j(x) \oplus \ell(x)\bigr) - \left(\sum_{j=1}^{t'} \alpha_j\right) \ell(x),
+\end{equation}
+where the trailing term is Clifford modulo $8$ whenever $t'$ is even. Consequently, Strong OP4 ($t \ge \delta(U)$) and $\delta(\kappa) \le \Nker$ hold unconditionally across all $n, a, U$ for every circuit in parity patterns $(0, 1, 0)$ and $(1, 0, 1)$.
+\end{proposition}
+
+\begin{proof}
+Because $u \oplus v = u + v - 2 u v$ over $\Z$ for $u, v \in \{0, 1\}$, we have $(1 - 2\ell) \ell_j = \ell_j - 2 \ell \ell_j = (\ell_j \oplus \ell) - \ell$. Multiplying by $\alpha_j$ and summing over $j = 1, \dots, t'$ yields~\eqref{eq:affine_xor_shift}. When $t'$ is even, $\sum_{j=1}^{t'} \alpha_j$ is even and the subtracted term is a multiple of $2\ell(x)$, hence Clifford modulo $8$. More generally, for any parity count $t'$ (even or odd), substituting $w = \ell(x)$ into a block $P(x, w) = \sum_{j=1}^{t'} \alpha_j (\ell_j(x) \oplus w)$ with difference $\theta(x) = P(x, 1) - P(x, 0)$ satisfies the exact block-substitution identity
+\begin{equation}\label{eq:block_sub_shift}
+P(x, 0) + \ell(x) \theta(x) \equiv P\bigl(x, \ell(x)\bigr) \equiv \sum_{j=1}^{t'} \alpha_j \bigl(\ell_j(x) \oplus \ell(x)\bigr) + \mathrm{Clifford}(x) \pmod 8,
+\end{equation}
+because $P(x, w) = P(x, 0) + w \theta(x)$ holds identically for $w \in \{0, 1\}$, and setting $w = \ell(x)$ shifts every odd parity $\ell_j(x) \oplus w$ to $\ell_j(x) \oplus \ell(x)$ without increasing the odd-parity count.
+
+Direct evaluation of the $8^3 = 512$ angle triples in $\Z[\zeta_8]$ identifies all $56$ unit-modulus solutions.
+In pattern $(0, 1, 0)$ ($16$ solutions), $\theta_2$ is odd while $\theta_1 = 4 g_1$ and $\theta_3 = 4 g_3$ lie in $\{0, 4\}$, so $H Z(\theta_1) H |0\rangle = |g_1\rangle$, $Z(\theta_2) |g_1\rangle = \omega^{g_1 \theta_2} |g_1\rangle$, and $H Z(\theta_3) H |g_1\rangle = |g_1 \oplus g_3\rangle$. Thus $b = g_1 \oplus g_3$ and $\gamma \equiv g_1 \theta_2 \pmod 8$. Because $\theta_2 \equiv 1 \pmod 2$, membership of $g_1 \theta_2$ in $\Cliff_3$ forces the mod-$2$ part of $g_1 \theta_2$, namely $g_1(x)$, to have degree at most $1$ (any quadratic $g_1$ multiplied by odd $\theta_2$ produces a non-Clifford degree-$2$ term modulo $2$, violating $2^{|A|-1} \mid \phi_A$ in~\eqref{eq:mobius_moment}). Hence $g_1$ is affine, so $P_2(x, 0) + P_3(x, g_1) + P_4(x, 0)$ absorbs $\gamma$ via~\eqref{eq:block_sub_shift} in size at most $t'_2 + t'_3 + t'_4 = \Nker$, giving $\delta(\kappa) \le \Nker$.
+
+In pattern $(1, 0, 1)$ ($16$ solutions), $\theta_1, \theta_3$ are odd and $\theta_2 = 4 g_2 \in \{0, 4\}$. Using $H Z(4 g_2) H = X^{g_2}$ and $X^{g_2} Z(\theta_1) = \omega^{g_2 \theta_1} Z((-1)^{g_2}\theta_1) X^{g_2}$ yields $\theta_3 + (-1)^{g_2}\theta_1 \equiv 4 b \pmod 8$ and $\gamma \equiv g_2 \theta_1 \pmod 8$. Again $\theta_1 \equiv 1 \pmod 2$ and~\eqref{eq:mobius_moment} force $g_2 \in \RM(1, n)$ to be affine, so $P_2(x, g_2) + P_3(x, 0) + P_4(x, 0)$ realizes $\kappa$ modulo Cliffords using at most $t'_2 + t'_3 + t'_4 = \Nker$ odd parities, proving $\delta(\kappa) \le \Nker$ and $t \ge \delta(U)$.
+\end{proof}
+
+\subsection{Universal quadratic-product splitting and closure of Cases 1, 2, and 3}\label{sec:quad_split_cases}
+
+In the remaining pattern $\mathrm{parity} = (0, 0, 0)$ ($24$ pointwise solutions, eight each at $(a_1, a_2) \in \{(0, 0), (0, 1), (1, 0)\}$), write $\theta_j(x) \equiv 2 a_j(x) + 4 c_j(x) \pmod 8$ for $j \in \{1, 2, 3\}$, where each $a_j \in \RM(1, n)$ is affine by Theorem~\ref{thm:wire_rank} and each $c_j \in \RM(2, n)$ is quadratic. Evaluating the $24$ solutions shows $a_3 = a_1$ identically, with $(a_1(x), a_2(x)) \neq (1, 1)$ for every $x \in \F_2^n$. Because two affine functions over $\F_2$ never simultaneously equal $1$ if and only if at least one vanishes identically or they are complementary, the pair $(a_1, a_2)$ partitions into three strictly disjoint affine-function classes (Table~\ref{tab:stratum41}):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Case~1 ($a_1 = 0$, $a_2 \in \RM(1, n)$ arbitrary, including $a_1 = a_2 = 0$):} $\theta_1 = 4 g_1$, $\theta_2 = 2 a_2 + 4 c_2$, $\theta_3 = 4(g_1 \oplus b)$, and $\gamma \equiv 2 a_2 g_1 + 4 c_2 g_1 \pmod 8$ (up to Clifford).
+\item \emph{Case~2 ($a_2 = 0$, $a_1 \in \RM(1, n) \setminus \{0\}$):} $\theta_1 = 2 a_1 + 4 g_1$, $\theta_2 = 4 g_2$, $\theta_3 = 2 a_1 + 4(g_1 \oplus a_1(1 \oplus g_2) \oplus b)$, and $\gamma \equiv 2 a_1 g_2 + 4 g_1 g_2 \pmod 8$ (up to Clifford).
+\item \emph{Case~3 (Hybrid switch: $a_1$ nonconstant affine, $a_2 = 1 \oplus a_1$):} after an affine coordinate change aligning $a_1(x) = x_0$ and $a_2(x) = 1 \oplus x_0$, we have $\theta_1 = 2 x_0 + 4 c_1$, $\theta_2 = 2(1 - x_0) + 4 c_2$, $\theta_3 = 2 x_0 + 4(c_1 \oplus x_0(1 \oplus c_2) \oplus b)$, and $\gamma \equiv 2(1 - x_0) c_1 + 2 x_0 c_2 + 4 c_1 c_2 \pmod 8$.
+\end{itemize}
+
+To resolve the quadratic-times-quadratic products $4 g_1 c_2$ and $4 g_1 g_2$ across all $n \ge 1$, we prove the following general factoring lemma over $\F_2$.
+
+\begin{lemma}[Universal quadratic-product splitting lemma]\label{lem:quad_splitting}
+For every $n \ge 1$ and any two quadratic Boolean polynomials $g_1, g_2 \in \RM(2, n)$ with homogeneous quadratic parts $q_1, q_2 \in \Lambda^2((\F_2^n)^*)$, the product $g_1 g_2$ has algebraic degree at most $3$ if and only if $q_1 \wedge q_2 = 0$ in $\Lambda^4((\F_2^n)^*)$. Whenever $q_1 \wedge q_2 = 0$, there exist affine functions $\ell_1, \ell_2 \in \RM(1, n)$ such that
+\begin{equation}\label{eq:quad_split}
+g_1(x) g_2(x) \equiv \ell_1(x) g_1(x) \oplus \ell_2(x) g_2(x) \pmod{\RM(2, n)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $g_1 = q_1 \oplus m_1$ and $g_2 = q_2 \oplus m_2$ with $m_1, m_2 \in \RM(1, n)$. Then $g_1 g_2 = q_1 q_2 \oplus m_2 q_1 \oplus m_1 q_2 \oplus m_1 m_2$, whose degree-$4$ homogeneous component equals $q_1 \wedge q_2 \in \Lambda^4((\F_2^n)^*)$. Thus $\deg(g_1 g_2) \le 3 \iff q_1 \wedge q_2 = 0$.
+
+Assume $q_1 \wedge q_2 = 0$. By Dickson's theorem~\eqref{eq:dickson}, change basis to coordinates $y_1, \dots, y_n$ in which $q_1 = \sum_{i=1}^k y_{2i-1} y_{2i}$ has rank $2k$. It suffices to find $\lambda \in \RM(1, n)$ such that $q_1 q_2 \equiv \lambda q_1 \pmod{\RM(2, n)}$, for then setting $\ell_1 = \lambda \oplus m_2$ and $\ell_2 = m_1$ gives
+\[
+\ell_1 g_1 \oplus \ell_2 g_2 = (\lambda \oplus m_2)(q_1 \oplus m_1) \oplus m_1(q_2 \oplus m_2) \equiv \lambda q_1 \oplus m_2 q_1 \oplus m_1 q_2 \equiv g_1 g_2 \pmod{\RM(2, n)}.
+\]
+We construct $\lambda$ explicitly by cases on $k$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $k = 0$: $q_1 = 0$, so $\lambda = 0$ works trivially.
+\item $k = 1$ ($q_1 = y_1 y_2$): expanding $q_1 \wedge q_2 = 0$ eliminates every term $y_a y_b$ with $a, b \ge 3$, leaving $q_2 = c_{12} y_1 y_2 \oplus y_1 \alpha \oplus y_2 \beta$ with $\alpha, \beta$ linear in $y_3, \dots, y_n$. Since $y_1^2 = y_1$ and $y_2^2 = y_2$, we obtain $q_1 q_2 = c_{12} y_1 y_2 \oplus (\alpha \oplus \beta) y_1 y_2 \equiv (\alpha \oplus \beta) q_1 \pmod{\RM(2, n)}$, so $\lambda = \alpha \oplus \beta$.
+\item $k = 2$ ($q_1 = y_1 y_2 \oplus y_3 y_4$): every monomial of $q_2$ touching any $y_r$ ($r \ge 5$) wedges nontrivially with one of the two pairs of $q_1$, so $q_2$ is supported solely on $\{y_1, y_2, y_3, y_4\}$. The coefficient of $y_1 y_2 y_3 y_4$ in $q_1 \wedge q_2$ is $c_{12} \oplus c_{34} = 0$, so $q_2 = c_{12} q_1 \oplus c_{13} y_1 y_3 \oplus c_{14} y_1 y_4 \oplus c_{23} y_2 y_3 \oplus c_{24} y_2 y_4$. For every cross pair $(i, j) \in \{1, 2\} \times \{3, 4\}$, direct expansion using $y_r^2 = y_r$ yields
+\[
+(y_1 y_2 \oplus y_3 y_4) \cdot y_i y_j = y_1 y_2 y_j \oplus y_i y_3 y_4 \equiv (y_i \oplus y_j)(y_1 y_2 \oplus y_3 y_4) \pmod{\RM(2, n)}.
+\]
+Summing over the four cross pairs gives $q_1 q_2 \equiv \lambda q_1 \pmod{\RM(2, n)}$ with $\lambda = (c_{13} \oplus c_{14}) y_1 \oplus (c_{23} \oplus c_{24}) y_2 \oplus (c_{13} \oplus c_{23}) y_3 \oplus (c_{14} \oplus c_{24}) y_4$.
+\item $k \ge 3$: any monomial of $q_2$ touching $y_r$ ($r > 2k$) wedges nontrivially with $q_1$, and any cross monomial $y_i y_j$ connecting two distinct pairs wedges nontrivially with a third pair $y_{2s-1} y_{2s}$ of $q_1$. Finally, the coefficient of $y_{2i-1} y_{2i} y_{2j-1} y_{2j}$ in $q_1 \wedge q_2$ forces $c_{2i-1, 2i} = c_{2j-1, 2j}$ for all $1 \le i < j \le k$. Hence $q_2 \in \{0, q_1\}$, so $q_1 q_2 \in \{0, q_1\} \subseteq \RM(2, n)$ and $\lambda = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Strong OP4 for $(4, 1)$ Cases~1, 2 ($a_i \in \{0, x_0\}$ or $k \le 1$) and Case~3]\label{thm:stratum41_cases13}
+Let $W$ be a measurement-free clean-ancilla circuit in stratum $(h, \rho_G) = (4, 1)$ implementing a diagonal $\Cliff_3$ gate $U$ on $n$ qubits.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item In Case~1 whenever $a_2 = 0$, $a_2$ is nonconstant affine, or $a_2 = 1$ with $\rk(Q_{g_1}) \le 2$, and symmetrically in Case~2 whenever $a_1$ is nonconstant affine or $a_1 = 1$ with $\rk(Q_{g_2}) \le 2$, both $\delta(\kappa) \le \Nker$ and Strong OP4 ($t \ge \delta(U)$) hold unconditionally for all $n, a, U$. Moreover, in Case~1 with $a_2 = 0$ and affine $c_2 \in \RM(1, n)$, the quotient-radical bound gives $t \ge 2\nu(U) + 2$ for every non-Clifford pure-cubic gate at arbitrary symplectic rank $2k \ge 2$, and this bound is sharp: Witness~A ($n = 5, a = 1, h = 4, t = 12 = 2(5) + 2$) achieves it at rank $2k = 4$.
+\item In Case~3 (hybrid switch $a_1 = x_0$, $a_2 = 1 \oplus x_0$), both $\delta(\kappa) \le \Nker$ and Strong OP4 ($t \ge \delta(U)$) hold unconditionally for all $n, a, U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We examine each regime in turn.
+
+\emph{Case~1 ($a_1 = a_2 = 0$).} In Case~1 with $a_2 = 0$, $\gamma \equiv 4 g_1 c_2 \pmod 8$ has degree at most $3$ because $U \in \Cliff_3$. By Lemma~\ref{lem:quad_splitting}, there exist affine $\ell_1, \ell_2 \in \RM(1, n)$ with $4 g_1 c_2 \equiv 4 \ell_1 g_1 + 4 \ell_2 c_2 + \mathrm{Clifford} \pmod 8$. Substituting $w_1 = \ell_1(x)$ into $\widehat{P}_2(x, w_1)$ and $w_2 = \ell_2(x)$ into $\widehat{P}_3(x, w_2)$ (the stripped kernel-meeting blocks of Theorem~\ref{thm:stratum31_strong}) via~\eqref{eq:block_sub_shift} yields
+\begin{align*}
+\widehat{P}_2(x, \ell_1) + \widehat{P}_3(x, \ell_2) + \widehat{P}_4(x, 0)
+&\equiv \widehat{P}_2(x, 0) + \widehat{P}_3(x, 0) + \widehat{P}_4(x, 0) + 4 \ell_1 g_1 + 4 \ell_2 c_2 \\
+&\equiv \kappa(x) + \mathrm{Clifford} \pmod 8
+\end{align*}
+using at most $t'_2 + t'_3 + t'_4 = \Nker$ odd parities, proving $\delta(\kappa) \le \Nker$. For the sharp radical bound in Case~1 ($a_2 = 0$, $c_2 \in \RM(1, n)$ affine, $U$ pure-cubic, $\rk(Q_{g_1}) = 2k \ge 2$), the equality $Q(S_2) = Q(S_4) = Q_{g_1}$ gives quotient isotropic subspaces $\overline{I}_j = I_j / (I_j \cap \langle \mathbf{1}_{t'_j} \rangle)$ ($j \in \{2, 4\}$) of dimensions at most $(t'_j - 2k - 2)/2$ inside the $(t'_j - 2k - 2)$-dimensional symplectic quotient $E_j / \langle \mathbf{1}_{t'_j} \rangle$ orthogonal to $k$ hyperbolic pairs. Meanwhile $Q(S_0 \sqcup S_3) = 0$ makes the column space of $S_0 \sqcup S_3$ self-orthogonal of length $t_0 + t'_3$, hence of dimension at most $(t_0 + t'_3)/2$. Combining codimension $2k$ for $W_0$ (the $2k$-coordinate complement), $(t_0 + t'_3)/2$ for $S_0 \sqcup S_3$, $(t'_2 - 2k - 2)/2$ and $(t'_4 - 2k - 2)/2$ for $\overline{I}_2$ and $\overline{I}_4$, and $1$ for the merged $\mathbf{1}$-functional yields
+\[
+\nu(U) \le 2k + \frac{t_0 + t'_3}{2} + \frac{t'_2 - 2k - 2}{2} + \frac{t'_4 - 2k - 2}{2} + 1 = \frac{t - 2}{2} \implies t \ge 2\nu(U) + 2,
+\]
+in which $2k - k - k = 0$ cancels identically. Sharpness is achieved by Witness~A ($n = 5, a = 1, h = 4, t = 12 = 2(5) + 2$, rank-$4$ double-CCZ $x_0(x_1 x_2 + x_3 x_4)$, $t_0 = 0, t'_2 = 6, t'_3 = 0, t'_4 = 6$, verified by $64 \times 64$ exact $\Z[\zeta_8]$ multiplication in Table~\ref{tab:ancilla_witnesses}).
+
+\emph{Case~1 with $a_2$ nonconstant affine (and symmetrically Case~2 with $a_1$ nonconstant affine).} After an affine coordinate change set $x = x_0$ so that $a_2 = x$ (Case~1, with $g = g_1, c = c_2$) or $a_1 = x$ (Case~2, with $g = g_2, c = g_1$), giving $\gamma \equiv (2 x + 4 c) g \pmod 8$. Because $U \in \Cliff_3$, the degree-$3$ coefficient of $2$ in $2 x g$ vanishes modulo $4$ by~\eqref{eq:mobius_moment}, forcing the quadratic part of $g$ to factor through $x$. Absorbing any constant term of the cofactor into $\ell$ via $x \cdot 1 = x$ writes $g = \ell \oplus x m$ with $\ell \in \RM(1, n)$ and $m$ homogeneous linear independent of $x$. If $m = 0$, $g$ is affine and $\gamma$ is absorbed directly into the $(2x + 4c)$ block via~\eqref{eq:block_sub_shift}. Otherwise $x \wedge m \neq 0$, and the vanishing of the degree-$4$ part of $4 c g$ modulo $8$ gives $q_c \wedge (x \wedge m) = 0$, so $c = x h \oplus m j \oplus c_0$ with affine $h, j, c_0 \in \RM(1, n)$. Put $L := \ell \oplus m \in \RM(1, n)$. Then $x g = x L$ and $g \oplus L = (1 \oplus x) m$, so using $x(1 \oplus x) = 0$ and $m^2 = m$,
+\[
+c(g \oplus L) = (1 \oplus x) m (j \oplus c_0) = \bigl(g \oplus (m \oplus \ell)\bigr)(j \oplus c_0),
+\]
+which yields the exact mod-$8$ congruence
+\[
+(2 x + 4 c) g \equiv (2 x + 4 c) L + 4 g (j \oplus c_0) + 4(m \oplus \ell)(j \oplus c_0) \pmod 8.
+\]
+The trailing term $4(m \oplus \ell)(j \oplus c_0)$ is Clifford. Substituting $w_1 = j \oplus c_0$ and $w_2 = L$ (Case~1, where $\theta_1 = 4g$ and $\theta_2 = 2x + 4c$), or $w_1 = L$ and $w_2 = j \oplus c_0$ (Case~2, where $\theta_1 = 2x + 4c$ and $\theta_2 = 4g$), absorbs $\gamma$ via~\eqref{eq:block_sub_shift} directly into $P_2$ and $P_3$ in size at most $\Nker$.
+
+\emph{Case~1 ($a_2 = 1, k \le 1$) and Case~2 ($a_1 = 1, k \le 1$).} When $k = 0$, $g_1$ (resp.\ $g_2$) is affine, so $\gamma$ is absorbed by~\eqref{eq:block_sub_shift}. When $k = 1$, $2 g_1$ (resp.\ $2 g_2$) has zero degree-$4$ part by~\eqref{eq:dickson_mod8}, so $\deg(\gamma) \le 3$ forces $q_1 \wedge q_2 = 0$. By Lemma~\ref{lem:quad_splitting}, $4 c_2 g_1 \equiv 4 \ell_1 g_1 + 4 \ell_2 c_2$ (resp.\ $4 g_1 g_2 \equiv 4 \ell_1 g_1 + 4 \ell_2 g_2$). In Case~1 ($a_2 = 1$), $Q(S_2) = Q(S_4) = Q_{g_1}$ has rank $2$, so splicing $(S_2, S_4)$ via Lemma~\ref{lem:bucket_splice} absorbs $2 g_1 + 4 \ell_1 g_1$ in size at most $t'_2 + t'_4$ while $P_3(x, \ell_2)$ absorbs $4 \ell_2 c_2$ in size at most $t'_3$. In Case~2 ($a_1 = 1$), $Q(S_2) = Q_{g_1}$, $Q(S_3) = Q_{g_2}$, and $Q(S_4) = Q_{g_1} \oplus Q_{g_2}$, so the combined multiset $S_{24} = S_2^{\oplus \ell_1} \sqcup S_4$ has $M_1(S_{24}) = 0$ and $Q(S_{24}) = Q_{g_2}$ (rank $2$); splicing $(S_{24}, S_3)$ via Lemma~\ref{lem:bucket_splice} absorbs $2 g_2 + 4 \ell_2 g_2$ in size at most $(t'_2 + t'_4) + t'_3 = \Nker$. Thus $\delta(\kappa) \le \Nker$ and $t \ge \delta(U)$ in all these subcases.
+
+\emph{Case~3 (Hybrid switch: $a_1 = x_0, a_2 = 1 \oplus x_0$).} Because $\theta_3 = 2 x_0 + 4(c_1 \oplus x_0(1 \oplus c_2) \oplus b)$ arises from the $\Cliff_3$ block $P_4(x, w_3)$, the Boolean polynomial $x_0 c_2$ must have degree at most $2$, forcing $c_2(x) = x_0 u_2(x) \oplus \ell_2(x)$ with $u_2, \ell_2 \in \RM(1, n)$. Likewise, membership of $\gamma \equiv 2(1 - x_0) c_1 + 2 x_0 c_2 + 4 c_1 c_2 \pmod 8$ in $\Cliff_3$ forces $(1 \oplus x_0) c_1$ to have degree at most $2$ (by~\eqref{eq:mobius_moment} on degree-$3$ terms), so $c_1(x) = (1 \oplus x_0) u_1(x) \oplus \ell_1(x)$ with $u_1, \ell_1 \in \RM(1, n)$. Put $\alpha_1 = u_1 \oplus \ell_1$ and $\alpha_2 = u_2 \oplus \ell_2$, noting that $(1 \oplus x_0) c_1 = (1 \oplus x_0) \alpha_1$ and $x_0 c_2 = x_0 \alpha_2$. Substituting $(w_1, w_2, w_3) = (0, \alpha_1, \alpha_2)$ into $P_2, P_3, P_4$ via~\eqref{eq:block_sub_shift} yields over $\Z_8$ (using $\alpha_2 x_0 (1 \oplus c_2) = x_0 \alpha_2 (1 \oplus \alpha_2) = 0$):
+\begin{align*}
+\alpha_1 \theta_2 + \alpha_2 \theta_3
+&\equiv 2(1 - x_0)\alpha_1 + 2 x_0 \alpha_2 + 4 \alpha_1 c_2 + 4 \alpha_2\bigl(c_1 \oplus x_0(1 \oplus c_2) \oplus b\bigr) \\
+&\equiv 2(1 - x_0) c_1 + 2 x_0 c_2 + 4(\alpha_1 c_2 \oplus \alpha_2 c_1) + 4 \alpha_2 b \pmod 8.
+\end{align*}
+Evaluating at $x_0 = 0$ (where $c_1 = \alpha_1$) and $x_0 = 1$ (where $c_2 = \alpha_2$) verifies the Boolean identity $\alpha_1 c_2 \oplus \alpha_2 c_1 = c_1 c_2 \oplus \alpha_1 \alpha_2$, whence
+\[
+\alpha_1 \theta_2 + \alpha_2 \theta_3 - \gamma \equiv 4 \alpha_2 (\alpha_1 \oplus b) \pmod 8,
+\]
+which is Clifford. Therefore $P_2(x, 0) + P_3(x, \alpha_1) + P_4(x, \alpha_2) \equiv \kappa(x) + \mathrm{Clifford} \pmod 8$ uses at most $t'_2 + t'_3 + t'_4 = \Nker$ odd parities, proving $\delta(\kappa) \le \Nker$ and $t \ge \delta(U)$ for every Case-$3$ circuit.
+\end{proof}
+
+\subsection{\texorpdfstring{$K_3$}{K3}-parity obstruction and closure of the \texorpdfstring{$k = 2$}{k = 2} cancellation regime}\label{sec:k3_and_k2}
+
+The only remaining $(4, 1)$ subcase is Case~1 with $a_2 = 1$ and $\rk(Q_{g_1}) = 2k \ge 4$, together with its symmetric twin Case~2 with $a_1 = 1$ and $\rk(Q_{g_2}) = 2k \ge 4$. Unlike stratum $(3, 1)$, here the degree-$4$ term of $2 g \pmod 8$ can cancel against the degree-$4$ term of $4 c g \pmod 8$: for example, with $g = x_0 x_1 \oplus x_2 x_3$ ($k = 2$) and $c = x_0 x_1$, we have $2 g + 4 c g \equiv 6 x_0 x_1 + 2 x_2 x_3 \pmod 8$, which belongs to $\Cliff_3$. We prove that $k \ge 3$ is impossible for all $n$ and resolve $k = 2$ completely.
+
+\begin{theorem}[$K_3$-parity obstruction and closure of $k = 2$ at $(4, 1)$]\label{thm:stratum41_k2}
+In $(4, 1)$ Case~1 ($a_2 = 1$, $g = g_1$, $c = c_2$) and Case~2 ($a_1 = 1$, $g = g_2$, $c = g_1$), let $2k = \rk_{\F_2}(Q_g)$ and let $q, q_c \in \Lambda^2((\F_2^n)^*)$ be the homogeneous quadratic parts of $g$ and $c$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item ($K_3$-parity obstruction.) Membership of $\gamma \equiv 2g + 4cg \pmod 8$ in $\Cliff_3$ forces $k \in \{0, 1, 2\}$ for every $n \ge 1$.
+\item ($k = 2$ classification.) When $k = 2$ ($q = x_0 x_1 \oplus x_2 x_3$ in Dickson coordinates), $q_c$ is supported solely on $\{x_0, x_1, x_2, x_3\}$ with $c_{01} \oplus c_{23} = 1$, yielding exactly two $\GL_4(\F_2)$-orbits: Pfaffian $0$ ($Q_c = Q_{01}$, $Q \oplus Q_c = Q_{23}$, both rank $2$) and Pfaffian $1$ ($Q_c = Q_{01} \oplus Q_{02} \oplus Q_{13}$, $Q \oplus Q_c = Q_{23} \oplus Q_{02} \oplus Q_{13}$, both rank $4$).
+\item (Sharp unconditional Weak OP4 with surplus.) For every $k = 2$ circuit on all $n \ge 4$, $a \ge 0$, and $U \in \Cliff_3$ (in both Case~1 and Case~2):
+\begin{equation}\label{eq:k2_radical_bounds}
+t \ge \begin{cases}
+2\nu(U) + 7 \text{ (pure-cubic; } +8 \text{ if } t_0 \text{ even)}, \; \fl(U) + 6 \text{ (general } \Cliff_3\text{)} & (\Pf = 0), \\
+2\nu(U) + 11 \text{ (pure-cubic; } +12 \text{ if } t_0 \text{ even)}, \; \fl(U) + 10 \text{ (general } \Cliff_3\text{)} & (\Pf = 1).
+\end{cases}
+\end{equation}
+All four primary bounds ($2\nu + 7$, $\fl + 6$, $2\nu + 11$, $\fl + 10$) are sharp, attained by explicit $n = 6$ ($a = 1, h = 4$) circuits at $t = 19, 16, 23, 18$ respectively. Combined with Proposition~\ref{prop:stratum41_56} and Theorem~\ref{thm:stratum41_cases13}, Weak OP4 ($t \ge \fl(U)$) holds unconditionally for every $(4, 1)$ circuit across all $n, a, U$, and Strong OP4 holds at $k = 2$ for every pure-cubic gate with $\DeltaOP(U) \le 6$ (Pfaffian $0$) or $\DeltaOP(U) \le 10$ (Pfaffian $1$), including every $n \le 7$ orbit.
+\item (Universal rank-$4$ splice bound.) For every $k = 2$ circuit across all $n, a, U$, constructive rank-$4$ bucket splicing satisfies $\delta(\kappa) \le \Nker + 2$, hence $t \ge \delta(U) - 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), put $g = \sum_{i=1}^k y_{2i-1} y_{2i} \oplus \ell_g$ in Dickson coordinates~\eqref{eq:dickson}. By~\eqref{eq:dickson_mod8}, the degree-$4$ part of $2g + 4cg \pmod 8$ vanishes if and only if in $\Lambda^4((\F_2^n)^*)$,
+\[
+q_c \wedge q = \sum_{1 \le i < j \le k} (y_{2i-1} \wedge y_{2i}) \wedge (y_{2j-1} \wedge y_{2j}).
+\]
+Let $c_i \in \F_2$ be the coefficient of $y_{2i-1} y_{2i}$ in $q_c$. Comparing the coefficient of $(y_{2i-1} \wedge y_{2i}) \wedge (y_{2j-1} \wedge y_{2j})$ on both sides yields $c_i \oplus c_j = 1$ for all $1 \le i < j \le k$. If $k \ge 3$, summing these three equations over the triangle $\{1, 2, 3\}$ gives $0 = (c_1 \oplus c_2) \oplus (c_2 \oplus c_3) \oplus (c_1 \oplus c_3) = 1 \oplus 1 \oplus 1 = 1$ in $\F_2$, a contradiction. Thus $k \le 2$ for all $n$.
+
+For~(2), when $k = 2$ ($q = x_0 x_1 \oplus x_2 x_3$), any monomial of $q_c$ touching $x_r$ ($r \ge 4$) wedges nontrivially with $q$ and cannot cancel against $x_0 \wedge x_1 \wedge x_2 \wedge x_3$. Thus $q_c$ is supported on $\{x_0, x_1, x_2, x_3\}$ with $c_{01} \oplus c_{23} = 1$. Up to swapping $(0,1) \leftrightarrow (2,3)$, assume $c_{01} = 1, c_{23} = 0$. The $16$ choices for the four cross coefficients $(c_{02}, c_{03}, c_{12}, c_{13})$ split under the symplectic stabilizer $\mathrm{Sp}_4(\F_2)$ of $x_0 x_1 \oplus x_2 x_3$ in $\GL_4(\F_2)$ according to the Pfaffian $\Pf(Q_c) = c_{01} c_{23} \oplus c_{02} c_{13} \oplus c_{03} c_{12} = c_{02} c_{13} \oplus c_{03} c_{12} \in \{0, 1\}$, into $10$ rank-$2$ forms ($\Pf = 0$, mapped to $Q_{01}$ by symplectic transvections fixing $q$) and $6$ rank-$4$ forms ($\Pf = 1$, permuted transitively by $\mathrm{Sp}_4(\F_2)$ to $Q_{01} \oplus Q_{02} \oplus Q_{13}$), with $\Pf(Q \oplus Q_c) = \Pf(Q_c)$. Direct expansion over $\Z_8$ yields the exact cubic tensor
+\begin{equation}\label{eq:k2_cubic_tensor}
+T(\gamma) = (\ell_g \oplus \ell_c) \wedge Q \oplus (\ell_g \oplus \sigma) \wedge Q_c \oplus \sigma \wedge Q_{01},
+\end{equation}
+where $\sigma = x_0 \oplus x_1 \oplus x_2 \oplus x_3$ and $\ell_g, \ell_c$ are the linear parts of $g, c$.
+
+For~(3), collect all kernel-free odd parities across all five blocks into $S_0$ ($|S_0| = t_0$, parity matrix $Y_0$) so $t = t_0 + t'_2 + t'_3 + t'_4$, and set $W_0 = \{ w \in \F_2^n : w_0 = w_1 = w_2 = w_3 = 0 \}$ (codimension $4$). For the three even-size kernel-meeting blocks $S_2, S_3, S_4$ ($M_1 = 0$), the quadratic matrices are $(Q, Q_c, Q)$ in Case~1 and $(Q_c, Q, Q \oplus Q_c)$ in Case~2. For any even-size block $S_j$ of quadratic rank $2 r_j$, the quotient isotropic space $\overline{I}_j = I_j / (I_j \cap \langle \mathbf{1}_{t'_j} \rangle)$ has dimension at most $(t'_j - 2 r_j - 2)/2$. Put $B := \sum_{j=2}^4 (2 r_j + 2)$. On the kernel of $\Phi : W_0 \to Y_0(W_0) \times \overline{I}_2 \times \overline{I}_3 \times \overline{I}_4$, every full moment slice $\mathcal{M}_U(w)$ lies in the $2$-dimensional matrix span $\langle Q, Q_c \rangle$, imposing at most $2$ linear constraints to place $w \in R^*(U)$.
+
+Now write $Q(U) = Q(S_0) \oplus D$, where $D = Q \oplus Q_c$ in Case~1 and $D = Q$ in Case~2, with rank $d_D = \rk_{\F_2}(D)$ and coordinate projection $J_D : \F_2^n \to \F_2^{d_D}$ satisfying $W_0 \subseteq \ker J_D$. Applying the joint Gram-rank argument of Theorem~\ref{thm:stratum31_radical} to $F(x) = (Y_0 x, J_D x) \in \F_2^{t_0} \oplus \F_2^{d_D}$ (with non-degenerate bilinear sum $\beta = \langle \cdot, \cdot \rangle \oplus \Omega_{d_D}$) yields $2\dim I \le t_0 + d_D + r$ and $\dim I = \dim Y_0(\ker J_D) + d_D$, hence
+\[
+2 \dim Y_0(W_0) \le 2 \dim Y_0(\ker J_D) \le t_0 + r - d_D.
+\]
+Summing codimensions ($4$ for $W_0$, $(t_0 + r - d_D)/2$ for $Y_0(W_0)$, $(t'_2 + t'_3 + t'_4 - B)/2$ for $\overline{I}_2 \times \overline{I}_3 \times \overline{I}_4$, and $2$ for the $\langle Q, Q_c \rangle$ functionals) yields the unified bound
+\begin{equation}\label{eq:k2_unified_bd}
+\nu(U) \le 4 + \frac{t_0 + r - d_D}{2} + \frac{t'_2 + t'_3 + t'_4 - B}{2} + 2 = \frac{t + r + 12 - (B + d_D)}{2}.
+\end{equation}
+Evaluating $(B, d_D)$ across both cases gives the identical invariant sum $B + d_D$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Pfaffian $0$:} Case~1 has $(2r_2, 2r_3, 2r_4) = (4, 2, 4)$ ($B = 16$) and $D = Q_{23}$ ($d_D = 2$), while Case~2 has $(2, 4, 2)$ ($B = 14$) and $D = Q$ ($d_D = 4$). Both give $B + d_D = 18$, so~\eqref{eq:k2_unified_bd} yields $t \ge \fl(U) + 6$ for general $\Cliff_3$. For pure-cubic $U$ ($r = 0$), odd $t_0$ tightens $2\dim Y_0(W_0) \le t_0 - d_D$ to $t_0 - d_D - 1$ (giving $t \ge 2\nu(U) + 7$), while even $t_0$ quotients $Y_0(W_0)$ by $Y_0(W_0) \cap \langle \mathbf{1}_{t_0} \rangle$ via $(\mathbf{1}_{t_0}, 0) \in I^{\perp_\beta}$ (merging $\alpha_0(w) D \in \langle Q, Q_c \rangle$ into the same $2$ constraints) to give $2\dim(Y_0(W_0)/(Y_0(W_0)\cap\langle\mathbf{1}_{t_0}\rangle)) \le t_0 - d_D - 2$ and $t \ge 2\nu(U) + 8$.
+\item \emph{Pfaffian $1$:} Both Case~1 and Case~2 have $(2r_2, 2r_3, 2r_4) = (4, 4, 4)$ ($B = 18$) and $d_D = 4$, giving $B + d_D = 22$. Thus~\eqref{eq:k2_unified_bd} yields $t \ge \fl(U) + 10$ (general $\Cliff_3$), $t \ge 2\nu(U) + 11$ (pure-cubic, odd $t_0$), and $t \ge 2\nu(U) + 12$ (pure-cubic, even $t_0$).
+\end{itemize}
+For sharpness at $n = 6$ ($a = 1, h = 4, \nu = 6$), take $g = x_0 x_1 \oplus x_2 x_3 \oplus x_4$ with $c = x_0 x_1 \oplus x_5$ ($\Pf = 0$) or $c = x_0(x_1 \oplus x_2) \oplus x_1 x_3 \oplus x_5$ ($\Pf = 1$). Setting $t_0 = 0$ yields general $\Cliff_3$ Case-1 witnesses at $t = 6 + 4 + 6 = 16 = \fl + 6$ ($\Pf = 0$, $r = 2$) and $t = 6 + 6 + 6 = 18 = \fl + 10$ ($\Pf = 1$, $r = 4$). Adding minimal outer blocks $S_0$ cancelling $Q \oplus Q_c$ ($t_0 = 3$ for $\Pf = 0$, and $t_0 = 5$ with masks $\{13, 9, 6, 12, 14\}$ for $\Pf = 1$) yields pure-cubic witnesses at $t = 19 = 2(6) + 7$ ($\Pf = 0$) and $t = 23 = 2(6) + 11$ ($\Pf = 1$), all verified by exact $128 \times 128$ $\Z[\zeta_8]$ checks.
+
+For~(4), define the explicit $6$-row gadget on $\{x_0, x_1, x_2, x_3\}$:
+\[
+K_6^\sigma := \bigl\{\, \mathbf{0},\; e_2,\; e_3,\; e_0 \oplus e_2 \oplus e_3,\; e_1 \oplus e_2 \oplus e_3,\; e_0 \oplus e_1 \oplus e_2 \oplus e_3 \,\bigr\}.
+\]
+Direct computation verifies $M_1(K_6^\sigma) = 0$, $Q(K_6^\sigma) = Q_{01} \oplus Q_{23} = Q$, and $T(K_6^\sigma) = \sigma \wedge Q_{01}$. Given any two even-size multisets $A, B \subseteq \F_2^n$ with $M_1(A) = M_1(B) = 0$ and $Q(A) = Q(B) = Q$, choose two distinct elements $a_0, a_1 \in A$ (existing since $Q(A) \neq 0$), two distinct elements $k_0, k_1 \in K_6^\sigma$, and any $b_0 \in B$. Define $y := a_0 \oplus a_1 \neq \mathbf{0}$, $s := y \oplus k_0$, $z := k_1 \oplus s$ ($z \neq y$ since $k_0 \neq k_1$), and $w := b_0 \oplus z$. Then $y \in A^{\oplus a_0} \cap (K_6^\sigma)^{\oplus s}$ and $z \in (K_6^\sigma)^{\oplus s} \cap B^{\oplus w}$. Deleting the matched pair $\{y, y\}$ and the matched pair $\{z, z\}$ from $A^{\oplus a_0} \sqcup (K_6^\sigma)^{\oplus s} \sqcup B^{\oplus w}$ produces an even-size multiset $\widehat{S}$ of cardinality $|A| + |B| + |K_6^\sigma| - 4 = |A| + |B| + 2$ with $M_1(\widehat{S}) = 0$, $Q(\widehat{S}) = Q$, and $T(\widehat{S}) = T(A) \oplus T(B) \oplus (\sigma \wedge Q_{01}) \oplus (a_0 \oplus s \oplus w) \wedge Q$. An unrestricted final translation $\widehat{S}^{\oplus \Delta}$ with $\Delta := \Delta_{\mathrm{target}} \oplus a_0 \oplus s \oplus w$ preserves $M_1 = 0$ and $Q = Q$ while adjusting $T$ by $\Delta \wedge Q$ to match $T(A) \oplus T(B) \oplus (\sigma \wedge Q_{01}) \oplus (\Delta_{\mathrm{target}} \wedge Q)$. In Case~1, applying this $3$-translation splice to $(A, B) = (S_2, S_4)$ with $\Delta_{\mathrm{target}} = \ell_g \oplus \ell_c$ and adjoining $S_3^{\oplus (\ell_g \oplus \sigma)}$ yields a representation of $\kappa$ of size at most $t'_2 + t'_3 + t'_4 + 2 = \Nker + 2$. In Case~2, applying the same splice to $(A, B) = (S_2^{\oplus (\ell_g \oplus \sigma)} \sqcup S_4,\, S_3)$ gives size at most $\Nker + 2$. Hence $\delta(\kappa) \le \Nker + 2$ and $t \ge \delta(U) - 2$ for every $k = 2$ circuit.
+\end{proof}
+
+Table~\ref{tab:stratum41} summarizes the complete $(4, 1)$ classification across all $56$ transfer-matrix solutions.
+
+\begin{table}[tbp]
+\centering
+\caption{Complete all-$n$ classification of all $56$ pointwise transfer-matrix solutions ($16 + 16 + 24$) and affine-function classes in stratum $(h, \rho_G) = (4, 1)$.}\label{tab:stratum41}
+\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\linewidth}{@{}L{.25\linewidth}R{.09\linewidth}L{.21\linewidth}Y@{}}
+\toprule
+Stratum $(4, 1)$ Class & Pointwise & Degree / Rank Constraint & Exact All-$n$ Bound \\
+\midrule
+Parity $(0, 1, 0)$ & $16$ & $g_1$ affine & Strong OP4 ($t \ge \delta(U)$, Prop.~\ref{prop:stratum41_56}) \\
+Parity $(1, 0, 1)$ & $16$ & $g_2$ affine & Strong OP4 ($t \ge \delta(U)$, Prop.~\ref{prop:stratum41_56}) \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Parity $(0, 0, 0)$ ($24$ pointwise: $8$ each at $(a_1, a_2) \in \{(0,0),(0,1),(1,0)\}$), by affine functions:}} \\
+Case~1 ($a_1 = a_2 = 0$) & $8$ & $q_1 \wedge q_2 = 0$, arbitrary $k$ & Strong OP4 ($t \ge \delta(U)$; sharp $t \ge 2\nu+2$ for pure-cubic, affine $c_2$, $k \ge 1$, Thm.~\ref{thm:stratum41_cases13}) \\
+Case~1/2 ($a_i$ nonconst., or $a_i = 1, k \le 1$) & $16$ (+$8$ at $0$) & $k \le 1$, $q_1 \wedge q_2 = 0$ & Strong OP4 ($t \ge \delta(U)$, Lem.~\ref{lem:bucket_splice} + Thm.~\ref{thm:stratum41_cases13}) \\
+Case~3 ($a_1 = x_0, a_2 = 1 \oplus x_0$) & (mix of $16$) & $(1\oplus x_0)c_1, x_0 c_2 \in \RM(2)$ & Strong OP4 ($t \ge \delta(U)$, $(0,\alpha_1,\alpha_2)$ splice, Thm.~\ref{thm:stratum41_cases13}) \\
+Case~1/2 ($a_i = 1, k = 2$) & (in $16$) & $k \ge 3$ impossible ($K_3$-parity) & Sharp Weak OP4 ($t \ge \fl + 6 / 10$, pure-cubic $2\nu + 7 / 11$); $t \ge \delta(U) - 2$ (Thm.~\ref{thm:stratum41_k2}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier

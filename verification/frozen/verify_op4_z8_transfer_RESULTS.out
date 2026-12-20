@@ -1,0 +1,35 @@
+=== [1] Z[zeta_8] RING IDENTITIES & PATH-SUM EQUIVALENCE ===
+  Verified exact Z[zeta_8, 1/2] ring & (1-w)-adic valuation identities [PASS].
+
+=== [2] MAZUMDER SUPPLEMENT TABLE 1 REPRODUCTION (n <= 6) ===
+  [TABLE 1] n=3 CCZ         : n=3, nu=3, floor= 7, delta= 7, W= 7 [MATCH]
+  [TABLE 1] n=4 CCZ         : n=4, nu=3, floor= 7, delta= 7, W= 7 [MATCH]
+  [TABLE 1] n=5 shared      : n=5, nu=5, floor=11, delta=11, W=12 [MATCH]
+  [TABLE 1] n=5 deg CCZ     : n=5, nu=3, floor= 7, delta= 7, W= 7 [MATCH]
+  [TABLE 1] n=6 D_2         : n=6, nu=6, floor=13, delta=13, W=14 [MATCH]
+  [TABLE 1] n=6 triangle    : n=6, nu=6, floor=13, delta=15, W=15 [MATCH]
+  [TABLE 1] n=6 GF(4)/C_6   : n=6, nu=6, floor=13, delta=17, W=17 [MATCH]
+
+=== [3] 4-T JONES/GIDNEY MEASUREMENT-ASSISTED CCZ VS OBSTRUCTION ===
+  [4-T CCZ] Exact Z[zeta_8] measurement-assisted CCZ (t=4, h=3, a=1, prob=1/2) & v_pi=-2 obstruction [PASS].
+
+=== [4] EXACT 1-QUBIT TRANSFER-MATRIX CLASSIFICATIONS (h = 2..5, rho_G = 1) ===
+  (h=2, rho_G=1):   2 /    8 solutions, parity breakdown = {'0': 2} [EXACT]
+  (h=3, rho_G=1):   4 /   64 solutions, parity breakdown = {'00': 4} [EXACT]
+  (h=4, rho_G=1):  56 /  512 solutions, parity breakdown = {'000': 24, '010': 16, '101': 16} [EXACT]
+  (h=5, rho_G=1): 240 / 4096 solutions, parity breakdown = {'0000': 80, '0010': 32, '0100': 32, '0101': 32, '1001': 32, '1010': 32} [EXACT]
+
+=== [5] EXACT Z[zeta_8] FULL-UNITARY WITNESS VERIFICATIONS ===
+  [WITNESS A] 64x64 (n=5, a=1, h=4, t=12=2*nu+2, delta=11, phi0=0) [EXACT UNITARY PASS]
+  [WITNESS B] 16x16 (n=3, a=1, h=3, t=11=2*nu+5, delta=7, phi0=1) [EXACT UNITARY PASS]
+  [WITNESS C] 32x32 (n=3, a=2, h=5, t=11, Thm 4B entangled-frame CCZ, phi0=1) [EXACT UNITARY PASS]
+  [WITNESS C_comm] 32x32 (n=3, a=2, h=4, t=8, Thm 4 chi=1 CCZ, phi0=0) [EXACT UNITARY PASS]
+  [WITNESS k=2] 32x32 (n=4, a=1, h=4, t=14, delta=6, deg-4 cancel CS*CS, phi0=0) [EXACT UNITARY PASS]
+
+=== [6] ALL 4 SHARP (4,1) k=2 RADICAL WITNESSES (n=6, a=1, h=4) ===
+  [k=2 SHARP pf0_general] 128x128 full unitary (n=6, a=1, h=4, Pf=0, nu=6, r=2, pure=False, t=16 == bound=16) [EXACT Z[zeta_8] PASS]
+  [k=2 SHARP pf0_pure   ] 128x128 full unitary (n=6, a=1, h=4, Pf=0, nu=6, r=0, pure=True, t=19 == bound=19) [EXACT Z[zeta_8] PASS]
+  [k=2 SHARP pf1_general] 128x128 full unitary (n=6, a=1, h=4, Pf=1, nu=6, r=4, pure=False, t=18 == bound=18) [EXACT Z[zeta_8] PASS]
+  [k=2 SHARP pf1_pure   ] 128x128 full unitary (n=6, a=1, h=4, Pf=1, nu=6, r=0, pure=True, t=23 == bound=23) [EXACT Z[zeta_8] PASS]
+FACT4_JSON: {"diag_4t_ccz": {"a": 1, "h": 3, "leakage_v_pi": -2, "m0_exact": true, "m1_exact": true, "measurement_free_ok": false, "t": 4}, "k2_sharpness_witnesses": {"pf0_general": {"a": 1, "bound": 16, "h": 4, "is_pure_cubic": false, "n": 6, "nu": 6, "pf": 0, "r": 2, "t": 16}, "pf0_pure": {"a": 1, "bound": 19, "h": 4, "is_pure_cubic": true, "n": 6, "nu": 6, "pf": 0, "r": 0, "t": 19}, "pf1_general": {"a": 1, "bound": 18, "h": 4, "is_pure_cubic": false, "n": 6, "nu": 6, "pf": 1, "r": 4, "t": 18}, "pf1_pure": {"a": 1, "bound": 23, "h": 4, "is_pure_cubic": true, "n": 6, "nu": 6, "pf": 1, "r": 0, "t": 23}}, "mazumder_table1": [{"canonical_weight": 7, "delta": 7, "floor": 7, "label": "n=3 CCZ", "n": 3, "nu": 3}, {"canonical_weight": 7, "delta": 7, "floor": 7, "label": "n=4 CCZ", "n": 4, "nu": 3}, {"canonical_weight": 12, "delta": 11, "floor": 11, "label": "n=5 shared", "n": 5, "nu": 5}, {"canonical_weight": 7, "delta": 7, "floor": 7, "label": "n=5 deg CCZ", "n": 5, "nu": 3}, {"canonical_weight": 14, "delta": 13, "floor": 13, "label": "n=6 D_2", "n": 6, "nu": 6}, {"canonical_weight": 15, "delta": 15, "floor": 13, "label": "n=6 triangle", "n": 6, "nu": 6}, {"canonical_weight": 17, "delta": 17, "floor": 13, "label": "n=6 GF(4)/C_6", "n": 6, "nu": 6}], "transfer_1q_counts": {"h2": {"by_parity": {"0": 2}, "space": 8, "total": 2}, "h3": {"by_parity": {"00": 4}, "space": 64, "total": 4}, "h4": {"by_parity": {"000": 24, "010": 16, "101": 16}, "space": 512, "total": 56}, "h5": {"by_parity": {"0000": 80, "0010": 32, "0100": 32, "0101": 32, "1001": 32, "1010": 32}, "space": 4096, "total": 240}}, "unitary_witnesses": {"witness_A": {"a": 1, "delta": 11, "dim": 64, "h": 4, "n": 5, "phi0": 0, "rho_G": 1, "t": 12}, "witness_B": {"a": 1, "delta": 7, "dim": 16, "h": 3, "n": 3, "phi0": 1, "rho_G": 1, "t": 11}, "witness_C_bipartite": {"a": 2, "delta": 7, "dim": 32, "h": 5, "n": 3, "phi0": 1, "t": 11}, "witness_C_commuting": {"a": 2, "delta": 7, "dim": 32, "h": 4, "n": 3, "phi0": 0, "t": 8}, "witness_k2_cancel": {"a": 1, "delta": 6, "dim": 32, "h": 4, "n": 4, "phi0": 0, "rho_G": 1, "t": 14}}}
+verify_op4_z8_transfer PASSED.

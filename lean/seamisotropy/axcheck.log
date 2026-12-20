@@ -1,0 +1,805 @@
+'SeamIsotropy.Mat' does not depend on any axioms
+'SeamIsotropy.Vec' does not depend on any axioms
+'SeamIsotropy.beqFin' does not depend on any axioms
+'SeamIsotropy.beqFin_comm' depends on axioms: [propext]
+'SeamIsotropy.beqFin_false_iff' depends on axioms: [propext]
+'SeamIsotropy.beqFin_self' depends on axioms: [propext]
+'SeamIsotropy.beqFin_true_iff' depends on axioms: [propext]
+'SeamIsotropy.countFin' does not depend on any axioms
+'SeamIsotropy.countFin_congr' does not depend on any axioms
+'SeamIsotropy.countFin_delta' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_false' does not depend on any axioms
+'SeamIsotropy.countFin_le' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_le_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_or_le' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_true' does not depend on any axioms
+'SeamIsotropy.findFin' does not depend on any axioms
+'SeamIsotropy.findFin_none' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.findFin_some' does not depend on any axioms
+'SeamIsotropy.unitVec' does not depend on any axioms
+'SeamIsotropy.vand' does not depend on any axioms
+'SeamIsotropy.vbeq' does not depend on any axioms
+'SeamIsotropy.vbeq_false_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vbeq_true_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vdot' does not depend on any axioms
+'SeamIsotropy.vdot_comm' does not depend on any axioms
+'SeamIsotropy.vdot_one_left' does not depend on any axioms
+'SeamIsotropy.vdot_self' does not depend on any axioms
+'SeamIsotropy.vdot_vxor_left' does not depend on any axioms
+'SeamIsotropy.vdot_vxor_right' does not depend on any axioms
+'SeamIsotropy.vone' does not depend on any axioms
+'SeamIsotropy.vtriple' does not depend on any axioms
+'SeamIsotropy.vtriple_eq_vdot_vand' does not depend on any axioms
+'SeamIsotropy.vtriple_one_left' does not depend on any axioms
+'SeamIsotropy.vtriple_symm_12' does not depend on any axioms
+'SeamIsotropy.vtriple_symm_23' does not depend on any axioms
+'SeamIsotropy.vtriple_vxor_left' does not depend on any axioms
+'SeamIsotropy.vweight' does not depend on any axioms
+'SeamIsotropy.vweight_vand_add_vxor' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vxor' does not depend on any axioms
+'SeamIsotropy.vxor_assoc' depends on axioms: [Quot.sound]
+'SeamIsotropy.vxor_comm' depends on axioms: [Quot.sound]
+'SeamIsotropy.vxor_self' depends on axioms: [Quot.sound]
+'SeamIsotropy.vxor_zero_left' depends on axioms: [Quot.sound]
+'SeamIsotropy.vxor_zero_right' depends on axioms: [Quot.sound]
+'SeamIsotropy.vzero' does not depend on any axioms
+'SeamIsotropy.xorFin' does not depend on any axioms
+'SeamIsotropy.xorFin_and_left' does not depend on any axioms
+'SeamIsotropy.xorFin_and_right' does not depend on any axioms
+'SeamIsotropy.xorFin_congr' does not depend on any axioms
+'SeamIsotropy.xorFin_delta_left' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_delta_right' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_eq_countFin_mod2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_false' does not depend on any axioms
+'SeamIsotropy.xorFin_swap' does not depend on any axioms
+'SeamIsotropy.xorFin_xor' does not depend on any axioms
+'SeamIsotropy.Alt3Form' does not depend on any axioms
+'SeamIsotropy.Alt3Form.alt12' does not depend on any axioms
+'SeamIsotropy.Alt3Form.eval' does not depend on any axioms
+'SeamIsotropy.Alt3Form.mk' does not depend on any axioms
+'SeamIsotropy.Alt3Form.sym12' does not depend on any axioms
+'SeamIsotropy.Alt3Form.sym23' does not depend on any axioms
+'SeamIsotropy.IsNonClifford' does not depend on any axioms
+'SeamIsotropy.IsPureCubicList' does not depend on any axioms
+'SeamIsotropy.RepresentsMoments' does not depend on any axioms
+'SeamIsotropy.RepresentsPureCubic' does not depend on any axioms
+'SeamIsotropy.dropZero' does not depend on any axioms
+'SeamIsotropy.dropZero_cons_zero_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.dropZero_length_le' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.even_pure_cubic_shrink' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.min_pure_cubic_length_odd' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment1' does not depend on any axioms
+'SeamIsotropy.moment1_append' does not depend on any axioms
+'SeamIsotropy.moment1_dropZero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment1_shift' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2' does not depend on any axioms
+'SeamIsotropy.moment2_append' does not depend on any axioms
+'SeamIsotropy.moment2_diag' does not depend on any axioms
+'SeamIsotropy.moment2_dropZero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2_shift' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment3' does not depend on any axioms
+'SeamIsotropy.moment3_append' does not depend on any axioms
+'SeamIsotropy.moment3_diag_12' does not depend on any axioms
+'SeamIsotropy.moment3_dropZero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment3_shift' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.non_clifford_nonempty' does not depend on any axioms
+'SeamIsotropy.oddBool' does not depend on any axioms
+'SeamIsotropy.oddBool_even' does not depend on any axioms
+'SeamIsotropy.oddBool_succ' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.oddBool_zero' does not depend on any axioms
+'SeamIsotropy.shiftList' does not depend on any axioms
+'SeamIsotropy.shiftList_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.shift_preserves_pure_cubic_even' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.shrinkEvenPureCubic' does not depend on any axioms
+'SeamIsotropy.KernelCert' does not depend on any axioms
+'SeamIsotropy.KernelCert.basis' does not depend on any axioms
+'SeamIsotropy.KernelCert.basis_free_diag' does not depend on any axioms
+'SeamIsotropy.KernelCert.basis_support_pivot' does not depend on any axioms
+'SeamIsotropy.KernelCert.coord' does not depend on any axioms
+'SeamIsotropy.KernelCert.coord_def' does not depend on any axioms
+'SeamIsotropy.KernelCert.coord_left_inverse' does not depend on any axioms
+'SeamIsotropy.KernelCert.free' does not depend on any axioms
+'SeamIsotropy.KernelCert.freeCols' does not depend on any axioms
+'SeamIsotropy.KernelCert.freeCols_inj' does not depend on any axioms
+'SeamIsotropy.KernelCert.freeCols_not_pivot' does not depend on any axioms
+'SeamIsotropy.KernelCert.isPivot' does not depend on any axioms
+'SeamIsotropy.KernelCert.kernel_complete' does not depend on any axioms
+'SeamIsotropy.KernelCert.kernel_sound' does not depend on any axioms
+'SeamIsotropy.KernelCert.mk' does not depend on any axioms
+'SeamIsotropy.KernelCert.pivot_count' does not depend on any axioms
+'SeamIsotropy.KernelCert.rank' does not depend on any axioms
+'SeamIsotropy.KernelCert.rank_le_rows' does not depend on any axioms
+'SeamIsotropy.KernelCert.size_eq' does not depend on any axioms
+'SeamIsotropy.countFin_clear_true' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_ge_of_inj' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_set_true' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.extendKernelCert' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.idMat' does not depend on any axioms
+'SeamIsotropy.kernelCertZero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matMulRect' does not depend on any axioms
+'SeamIsotropy.matMulRect_assoc' depends on axioms: [Quot.sound]
+'SeamIsotropy.matMulRect_id_left' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matMulRect_id_right' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matMulRect_vec' depends on axioms: [Quot.sound]
+'SeamIsotropy.matNullity' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_le_cols' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_le_rows' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_mul_le_right' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_trans' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_trans_le' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matTrans' does not depend on any axioms
+'SeamIsotropy.matVecMul' does not depend on any axioms
+'SeamIsotropy.matVecMul_id' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matVecMul_vxor' depends on axioms: [Quot.sound]
+'SeamIsotropy.matVecMul_zero' depends on axioms: [Quot.sound]
+'SeamIsotropy.rank_le_of_kernel_sub' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rank_nullity_rect' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rref_kernel_basis' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.skipFin' does not depend on any axioms
+'SeamIsotropy.skipFin_inj' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.skipFin_ne' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_skip' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.zeroMat' does not depend on any axioms
+'SeamIsotropy.Alt3Form.evalLin' does not depend on any axioms
+'SeamIsotropy.HasMinDualDistGe4' does not depend on any axioms
+'SeamIsotropy.IsNonDegenerate' does not depend on any axioms
+'SeamIsotropy.IsReducedParityList' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.IsSelfOrthogonal' does not depend on any axioms
+'SeamIsotropy.SelfDualCode' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.SelfDualCode.G' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.SelfDualCode.HasMinDistGe4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.SelfDualCode.full_rank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.SelfDualCode.mk' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.SelfDualCode.self_orth' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.all_ones_in_radical' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.appendRow' does not depend on any axioms
+'SeamIsotropy.blockDiagMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.canonical_quotient_puncture_independent' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.codeForm' does not depend on any axioms
+'SeamIsotropy.codeForm_shift_c1' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.coeffInRowSpan' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.coeffInRowSpan_sound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.decomposable_has_radical' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.evalLin_from_parity_list' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.exists_nonzero_ker' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.exists_skipFin_eq' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.extend_self_orth_multi' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.extend_self_orth_step' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.in_rowSpan_of_rank_eq' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ker_appendRow_sub' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.kernel_trivial_of_nullity_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.listToMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_le_appendRow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matToList' does not depend on any axioms
+'SeamIsotropy.matToList_get' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matToList_length' does not depend on any axioms
+'SeamIsotropy.minimal_parity_list_is_reduced' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment1_eq_xorFin_listToMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment1_matToList' does not depend on any axioms
+'SeamIsotropy.moment1_removeAt' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2_eq_xorFin_listToMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2_matToList' does not depend on any axioms
+'SeamIsotropy.moment2_removeAt' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment3_eq_xorFin_listToMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment3_matToList' does not depend on any axioms
+'SeamIsotropy.moment3_removeAt' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.nondegenerate_full_col_rank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.op5_tight_iff_self_dual_d4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.parity_set_to_self_dual_embedding' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.punctureVec' does not depend on any axioms
+'SeamIsotropy.removeAt' does not depend on any axioms
+'SeamIsotropy.removeAt_get_lt' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.removeAt_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rowCombo' does not depend on any axioms
+'SeamIsotropy.rowCombo_unit' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rowCombo_vxor' depends on axioms: [Quot.sound]
+'SeamIsotropy.rowCombo_zero' depends on axioms: [Quot.sound]
+'SeamIsotropy.self_dual_contains_vone' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_dual_min_dist_codeword' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_dual_rowCombo_inj' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_dual_rowSpan_eq_ker' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_dual_subspace_to_parity_set' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_orth_ker' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_orth_rowCombo' does not depend on any axioms
+'SeamIsotropy.self_orth_vone_in_ker' depends on axioms: [Quot.sound]
+'SeamIsotropy.solve_rect_full_rank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.universal_d4_of_minimal_tight' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vdot_rowCombo_left' does not depend on any axioms
+'SeamIsotropy.vdot_vxor_two_units' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vweight_two_indices' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vweight_vxor_two_units' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_cast' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_cons' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_eq_zero_of_len_zero' does not depend on any axioms
+'SeamIsotropy.xorFin_support_two' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.InCubicRadical' does not depend on any axioms
+'SeamIsotropy.LineCert' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.LineCert.len_eq' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.LineCert.mk' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.LineCert.parities' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.LineCert.parities_len' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.LineCert.rep' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.LineCert.tailRest' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.buildLineCert' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ccz7' does not depend on any axioms
+'SeamIsotropy.det3Bool' does not depend on any axioms
+'SeamIsotropy.embed2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.embed2List' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.embed2List_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.isConsecTriple' does not depend on any axioms
+'SeamIsotropy.isConsecTriple_alt12' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.isConsecTriple_shift2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.isConsecTriple_sym12' does not depend on any axioms
+'SeamIsotropy.isConsecTriple_sym23' does not depend on any axioms
+'SeamIsotropy.isConsecTriple_true_iff' depends on axioms: [propext]
+'SeamIsotropy.lineCert3' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.lineCert6' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.lineCubic' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.lineCubic_radical_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.line_cubic_tight_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment1_ccz7' does not depend on any axioms
+'SeamIsotropy.moment1_embed2List' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2_ccz7' does not depend on any axioms
+'SeamIsotropy.moment2_embed2List' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment3_ccz7' does not depend on any axioms
+'SeamIsotropy.moment3_embed2List' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.stepLineCert' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.DivisionAlg' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mk' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul_assoc' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul_comm' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul_xor_left' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul_xor_right' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul_zero_left' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.mul_zero_right' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.no_zero_div' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.tr' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.tr_mul_zero_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.DivisionAlg.tr_nondeg' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.tr_xor' does not depend on any axioms
+'SeamIsotropy.DivisionAlg.tr_zero' depends on axioms: [Quot.sound]
+'SeamIsotropy.activeList' does not depend on any axioms
+'SeamIsotropy.activeList_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.activeList_true' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.activeList_true_nat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.block0' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.block1' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.block2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ceilDiv2' does not depend on any axioms
+'SeamIsotropy.ceilLog2' does not depend on any axioms
+'SeamIsotropy.ceilLog2Aux' does not depend on any axioms
+'SeamIsotropy.ceilLog2Aux_le' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ceilLog2Aux_pow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ceilLog2_le_of_pow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ceilLog2_pos' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.ceilLog2_pow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.codeContractMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.code_krawtchouk_k1_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.contractMat' does not depend on any axioms
+'SeamIsotropy.contractMat_fieldTrace_vec' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.contractMat_from_parity_list' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countFin_activeList' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countVecBool' does not depend on any axioms
+'SeamIsotropy.countVecBool_add_not' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countVecBool_congr' does not depend on any axioms
+'SeamIsotropy.countVecBool_false' does not depend on any axioms
+'SeamIsotropy.countVecBool_true' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countVecBool_xor_shift' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.existsVec' does not depend on any axioms
+'SeamIsotropy.existsVec_none' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.existsVec_some' does not depend on any axioms
+'SeamIsotropy.exists_min_weight_codeword' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceCubic' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceCubic_defect_lower_bound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceCubic_rank_ge_2k' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceEval' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceLin' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceLin_sym13' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceLin_xor_left' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.fieldTraceLin_zero_left' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.floorDiv2Sum' does not depend on any axioms
+'SeamIsotropy.floorDiv2Sum_exact_popCount' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.floorDiv2Sum_zero' does not depend on any axioms
+'SeamIsotropy.gf4Alg' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.gf4_defect_lower_bound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum' does not depend on any axioms
+'SeamIsotropy.griesmerSum_exact_popCount' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum_ge_len' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum_ge_two_mul_sub_two' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum_mono' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum_split' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum_succ_eq_floorDiv2Sum' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.griesmerSum_zero_d' does not depend on any axioms
+'SeamIsotropy.griesmer_bound_f2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.linear_vec_expand' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.macwilliams_n6_a4_eq_10' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.macwilliams_n6_a4_ge_10' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.macwilliams_n7_a4_ge_9' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.mod4_parity_dichotomy' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.nat_le_two_pow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.popCountAux' does not depend on any axioms
+'SeamIsotropy.popCountAux_extra_fuel' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.popCountAux_ge' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.popCountNat' does not depend on any axioms
+'SeamIsotropy.popCountNat_le' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.popCountNat_succ' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.popCountNat_two_mul_add_one' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.popCountNat_zero' does not depend on any axioms
+'SeamIsotropy.rank_lt_of_strict_kernel_sub' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_dual_contract_rank_formula' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.self_dual_contract_rank_saturation' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.subcodeSuppMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sumVecInt' does not depend on any axioms
+'SeamIsotropy.sumVecInt_add' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sumVecInt_char_nonzero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sumVecInt_char_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sumVecInt_congr' does not depend on any axioms
+'SeamIsotropy.two_k_add_1_lt_pow_3k' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.two_k_add_2_le_pow_k_add_1' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.uniform_rank_2k_defect' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.uniform_rank_2k_defect_exact' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vcons' does not depend on any axioms
+'SeamIsotropy.vweight_add_vxor_split' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vweight_vxor_mod4_of_orth' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.wt_ge_rank_add_two' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.wt_ge_rank_add_two_of_nonzero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_activeList' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.IsIsotropic2' does not depend on any axioms
+'SeamIsotropy.IsIsotropic3' does not depend on any axioms
+'SeamIsotropy.IsTriorthogonalCode' does not depend on any axioms
+'SeamIsotropy.imgCode' does not depend on any axioms
+'SeamIsotropy.iso2_iff_schur_sq_in_Cp' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.iso2_iff_schur_sq_in_dual' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.iso3_iff_triorthogonal' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.pure_cubic_colCode_self_orth' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rowCombo_imgCode' depends on axioms: [Quot.sound]
+'SeamIsotropy.wt4_disjoint_in_2iso' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.G24Code' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.G24_gens' does not depend on any axioms
+'SeamIsotropy.addHist' does not depend on any axioms
+'SeamIsotropy.allFin' does not depend on any axioms
+'SeamIsotropy.allFin_true_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.bitOf' does not depend on any axioms
+'SeamIsotropy.cert_golay_G24_dmin_ge_8' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_golay_G24_puncture_match' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_golay_g22_dmin_ge_6' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_golay_g22_puncture_match' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n10_golay_g22_parity_set' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n11_golay_G24_parity_set' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n6_D2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n6_GF4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n6_tri' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n7_D2_ext2' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n7_Fano' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n7_G2_octonion' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n7_GF4_ext' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n7_factor_sp6' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n7_line' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n8_h18' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n8_i18_1' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n9_D3' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n9_c20_3' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n9_c20_4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n9_d20_plus' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n9_j20' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.cert_n9_line' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.checkPunctureMatch' depends on axioms: [propext]
+'SeamIsotropy.checkPureCubicMask' does not depend on any axioms
+'SeamIsotropy.checkReducedMask' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.checkRepMask' does not depend on any axioms
+'SeamIsotropy.checkRowsDiv4' depends on axioms: [propext]
+'SeamIsotropy.checkSelfOrthGens' depends on axioms: [propext]
+'SeamIsotropy.checkSysIdent' depends on axioms: [propext]
+'SeamIsotropy.checkSysWeights123' depends on axioms: [propext]
+'SeamIsotropy.contractMat_W_cross_ext' does not depend on any axioms
+'SeamIsotropy.contractMat_f8' does not depend on any axioms
+'SeamIsotropy.edgesToAlt3' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.edges_n6_D2' does not depend on any axioms
+'SeamIsotropy.edges_n6_GF4' does not depend on any axioms
+'SeamIsotropy.edges_n6_tri' does not depend on any axioms
+'SeamIsotropy.edges_n7_D2ext2' does not depend on any axioms
+'SeamIsotropy.edges_n7_Fano' does not depend on any axioms
+'SeamIsotropy.edges_n7_G2' does not depend on any axioms
+'SeamIsotropy.edges_n7_GF4ext' does not depend on any axioms
+'SeamIsotropy.edges_n7_factor' does not depend on any axioms
+'SeamIsotropy.edges_n7_line' does not depend on any axioms
+'SeamIsotropy.edges_n8_W_cross_ext' does not depend on any axioms
+'SeamIsotropy.edges_n8_h18' does not depend on any axioms
+'SeamIsotropy.edges_n8_i18_1' does not depend on any axioms
+'SeamIsotropy.edges_n9_D3' does not depend on any axioms
+'SeamIsotropy.edges_n9_c20_3' does not depend on any axioms
+'SeamIsotropy.edges_n9_c20_4' does not depend on any axioms
+'SeamIsotropy.edges_n9_d20p' does not depend on any axioms
+'SeamIsotropy.edges_n9_j20' does not depend on any axioms
+'SeamIsotropy.edges_n9_line' does not depend on any axioms
+'SeamIsotropy.g22Code' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.g22_gens' does not depend on any axioms
+'SeamIsotropy.gensToMat' depends on axioms: [propext]
+'SeamIsotropy.histOfRank' does not depend on any axioms
+'SeamIsotropy.isPureCubic_of_checkMask' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.isReduced_of_checkMask' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.isSelfOrth_of_checkGens' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.isSysIdent_of_check' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.listRowRankAux' depends on axioms: [propext]
+'SeamIsotropy.maskListToVecList' does not depend on any axioms
+'SeamIsotropy.maskListToVecList_get' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.maskListToVecList_length' does not depend on any axioms
+'SeamIsotropy.maskToVec' does not depend on any axioms
+'SeamIsotropy.maskToVec_eq_iff_mod' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.mask_n10_g22' does not depend on any axioms
+'SeamIsotropy.mask_n11_G24' does not depend on any axioms
+'SeamIsotropy.mask_n6_D2' does not depend on any axioms
+'SeamIsotropy.mask_n6_GF4' does not depend on any axioms
+'SeamIsotropy.mask_n6_tri' does not depend on any axioms
+'SeamIsotropy.mask_n7_D2ext2' does not depend on any axioms
+'SeamIsotropy.mask_n7_Fano' does not depend on any axioms
+'SeamIsotropy.mask_n7_G2' does not depend on any axioms
+'SeamIsotropy.mask_n7_GF4ext' does not depend on any axioms
+'SeamIsotropy.mask_n7_factor' does not depend on any axioms
+'SeamIsotropy.mask_n7_line' does not depend on any axioms
+'SeamIsotropy.mask_n8_h18' does not depend on any axioms
+'SeamIsotropy.mask_n8_i18_1' does not depend on any axioms
+'SeamIsotropy.mask_n9_D3' does not depend on any axioms
+'SeamIsotropy.mask_n9_c20_3' does not depend on any axioms
+'SeamIsotropy.mask_n9_c20_4' does not depend on any axioms
+'SeamIsotropy.mask_n9_d20p' does not depend on any axioms
+'SeamIsotropy.mask_n9_j20' does not depend on any axioms
+'SeamIsotropy.mask_n9_line' does not depend on any axioms
+'SeamIsotropy.memTriple' does not depend on any axioms
+'SeamIsotropy.moment1Mask' does not depend on any axioms
+'SeamIsotropy.moment1_maskList' does not depend on any axioms
+'SeamIsotropy.moment2Mask' does not depend on any axioms
+'SeamIsotropy.moment2_maskList' does not depend on any axioms
+'SeamIsotropy.moment2_sym12' does not depend on any axioms
+'SeamIsotropy.moment3Mask' does not depend on any axioms
+'SeamIsotropy.moment3_maskList' does not depend on any axioms
+'SeamIsotropy.moment3_sym12' does not depend on any axioms
+'SeamIsotropy.moment3_sym23' does not depend on any axioms
+'SeamIsotropy.n8_f8_and_W_cross_ext_same_rank_hist' depends on axioms: [propext]
+'SeamIsotropy.nat_beq_comm' depends on axioms: [propext]
+'SeamIsotropy.popWeightMask' does not depend on any axioms
+'SeamIsotropy.punctureMatch_of_check' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rankHistBool8' depends on axioms: [propext]
+'SeamIsotropy.representsPureCubic_of_checkMask' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rows_div4_of_check' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sort3' does not depend on any axioms
+'SeamIsotropy.sort3_sym12' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sort3_sym23' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sysIdent_full_rank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sys_doubly_even_dmin_ge_8' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sys_self_dual_dmin_ge_6' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sys_weights_of_check' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vdotMask' does not depend on any axioms
+'SeamIsotropy.vweight_one_eq_unit' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.vweight_three_decomp' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.xorFin_eq_moment3Mask' depends on axioms: [propext]
+'SeamIsotropy.xorRows' does not depend on any axioms
+'SeamIsotropy.Z8' does not depend on any axioms
+'SeamIsotropy.Z8.a0' does not depend on any axioms
+'SeamIsotropy.Z8.a1' does not depend on any axioms
+'SeamIsotropy.Z8.a2' does not depend on any axioms
+'SeamIsotropy.Z8.a3' does not depend on any axioms
+'SeamIsotropy.Z8.add' does not depend on any axioms
+'SeamIsotropy.Z8.add_assoc' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.add_comm' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.add_mul' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.add_neg_self' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.add_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.classify_h2' depends on axioms: [propext]
+'SeamIsotropy.Z8.classify_h3' depends on axioms: [propext]
+'SeamIsotropy.Z8.classify_h4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.classify_h4_opt' depends on axioms: [propext]
+'SeamIsotropy.Z8.conj' does not depend on any axioms
+'SeamIsotropy.Z8.countFin8' does not depend on any axioms
+'SeamIsotropy.Z8.countH4ByParity' depends on axioms: [propext]
+'SeamIsotropy.Z8.decode4Omega' depends on axioms: [propext]
+'SeamIsotropy.Z8.decode4Omega_eq_some_iff' depends on axioms: [propext]
+'SeamIsotropy.Z8.decodeBasis4' depends on axioms: [propext]
+'SeamIsotropy.Z8.decodeBasis4_eq_some_iff' depends on axioms: [propext]
+'SeamIsotropy.Z8.evalH2' does not depend on any axioms
+'SeamIsotropy.Z8.evalH3' does not depend on any axioms
+'SeamIsotropy.Z8.evalH4' does not depend on any axioms
+'SeamIsotropy.Z8.even_line_unit_sum_rigidity' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.h4SpecOpt' depends on axioms: [propext]
+'SeamIsotropy.Z8.h4_case2_angle_law' depends on axioms: [propext]
+'SeamIsotropy.Z8.h4_parity_counts' depends on axioms: [propext]
+'SeamIsotropy.Z8.isValidH4Spec' depends on axioms: [propext]
+'SeamIsotropy.Z8.mk' does not depend on any axioms
+'SeamIsotropy.Z8.mk_eq' does not depend on any axioms
+'SeamIsotropy.Z8.mul' does not depend on any axioms
+'SeamIsotropy.Z8.mulOmega' does not depend on any axioms
+'SeamIsotropy.Z8.mulOmega_eq_mul' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_add' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_assoc' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_comm' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_ofInt4_omegaPow_ne_zero' does not depend on any axioms
+'SeamIsotropy.Z8.mul_omegaPow_cancel' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_omegaPow_cancel_rev' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_omegaPow_sumOmega' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_one' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_scaleInt_sqrt2_omegaPow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.mul_zero' depends on axioms: [propext]
+'SeamIsotropy.Z8.neg' does not depend on any axioms
+'SeamIsotropy.Z8.normSq' does not depend on any axioms
+'SeamIsotropy.Z8.odd_line_all_17' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.odd_line_unit_sum_rigidity' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.ofInt' does not depend on any axioms
+'SeamIsotropy.Z8.omega' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow_a0_eq_one_iff' depends on axioms: [propext]
+'SeamIsotropy.Z8.omegaPow_a0_le_one' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow_add' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow_conj' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow_inv_mul' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow_mul_inv' does not depend on any axioms
+'SeamIsotropy.Z8.omegaPow_normSq' does not depend on any axioms
+'SeamIsotropy.Z8.omega_pow4' does not depend on any axioms
+'SeamIsotropy.Z8.one' does not depend on any axioms
+'SeamIsotropy.Z8.one_mul' depends on axioms: [propext]
+'SeamIsotropy.Z8.pi_mul_cofactor' does not depend on any axioms
+'SeamIsotropy.Z8.projSqrt2' does not depend on any axioms
+'SeamIsotropy.Z8.projSqrt2_add' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.projSqrt2_omegaPow_eq_one_iff' depends on axioms: [propext]
+'SeamIsotropy.Z8.projSqrt2_omegaPow_le_one' does not depend on any axioms
+'SeamIsotropy.Z8.projSqrt2_sumOmega_le_len' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.scaleInt' does not depend on any axioms
+'SeamIsotropy.Z8.scaleInt_eq_mul_ofInt' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.scaleInt_mul_omegaPow' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.sqrt2' does not depend on any axioms
+'SeamIsotropy.Z8.sqrt2_sq' does not depend on any axioms
+'SeamIsotropy.Z8.stepH' does not depend on any axioms
+'SeamIsotropy.Z8.stepZ' does not depend on any axioms
+'SeamIsotropy.Z8.sub' does not depend on any axioms
+'SeamIsotropy.Z8.sumOmega' does not depend on any axioms
+'SeamIsotropy.Z8.sumOmega_a0_le_len' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.sumOmega_a1_eq_count1' depends on axioms: [propext]
+'SeamIsotropy.Z8.sumOmega_eq_ofInt_len_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.targetBasis' does not depend on any axioms
+'SeamIsotropy.Z8.two_term_sqrt2_iff' depends on axioms: [propext]
+'SeamIsotropy.Z8.two_term_two_iff' does not depend on any axioms
+'SeamIsotropy.Z8.two_term_zero_iff' depends on axioms: [propext]
+'SeamIsotropy.Z8.valsOfParity' depends on axioms: [propext]
+'SeamIsotropy.Z8.zero' does not depend on any axioms
+'SeamIsotropy.Z8.zero_add' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.Z8.zero_mul' depends on axioms: [propext]
+'SeamIsotropy.instDecidableEqZ8' does not depend on any axioms
+'SeamIsotropy.instDecidableEqZ8.decEq' does not depend on any axioms
+'SeamIsotropy.instReprZ8' depends on axioms: [propext]
+'SeamIsotropy.instReprZ8.repr' depends on axioms: [propext]
+'SeamIsotropy.affine_xor_shift_bit' does not depend on any axioms
+'SeamIsotropy.affine_xor_shift_phasePoly' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.base4' does not depend on any axioms
+'SeamIsotropy.base4_moments' depends on axioms: [propext]
+'SeamIsotropy.boolToInt' does not depend on any axioms
+'SeamIsotropy.bucketParity' does not depend on any axioms
+'SeamIsotropy.bucketParity_relations' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.bucketSplice' depends on axioms: [propext]
+'SeamIsotropy.bucketSpliceRank4' depends on axioms: [propext]
+'SeamIsotropy.bucket_parities_all_odd' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.bucket_splice_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.bucket_splice_pure_cubic_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.bucket_splice_rank4_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.classify4' depends on axioms: [propext]
+'SeamIsotropy.coeffSum' does not depend on any axioms
+'SeamIsotropy.even_nonzero_moment2_ge2' does not depend on any axioms
+'SeamIsotropy.gadgetSplice' depends on axioms: [propext]
+'SeamIsotropy.general_gadget_splice' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.k6Plain' does not depend on any axioms
+'SeamIsotropy.k6Plain_moments' depends on axioms: [propext]
+'SeamIsotropy.k6Sigma' does not depend on any axioms
+'SeamIsotropy.k6Sigma_moments' depends on axioms: [propext]
+'SeamIsotropy.linear_xor_shift_phasePoly' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment1_shift_even' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2_shift_even' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment2_shift_even_m1_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.moment3_shift_even_m1_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.negateSignedList' does not depend on any axioms
+'SeamIsotropy.negateSignedList_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.phasePoly' does not depend on any axioms
+'SeamIsotropy.qPair' does not depend on any axioms
+'SeamIsotropy.qPair_diag' depends on axioms: [propext]
+'SeamIsotropy.qPair_self' depends on axioms: [propext]
+'SeamIsotropy.qPair_symm' does not depend on any axioms
+'SeamIsotropy.qRank4' does not depend on any axioms
+'SeamIsotropy.qRank4_diag' depends on axioms: [propext]
+'SeamIsotropy.qRank4_i0_i1' depends on axioms: [propext]
+'SeamIsotropy.qRank4_symm' does not depend on any axioms
+'SeamIsotropy.shiftSignedList' does not depend on any axioms
+'SeamIsotropy.shiftSignedList_length' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sigma4' does not depend on any axioms
+'SeamIsotropy.wedge12' does not depend on any axioms
+'SeamIsotropy.wedge12_congr_Q' does not depend on any axioms
+'SeamIsotropy.wedge12_vxor_Q' does not depend on any axioms
+'SeamIsotropy.wedge12_vxor_left' does not depend on any axioms
+'SeamIsotropy.wedge12_zero_left' does not depend on any axioms
+'SeamIsotropy.Distinct3' does not depend on any axioms
+'SeamIsotropy.Distinct4' does not depend on any axioms
+'SeamIsotropy.SymAlt2' does not depend on any axioms
+'SeamIsotropy.SymAlt2.diag' does not depend on any axioms
+'SeamIsotropy.SymAlt2.eval' does not depend on any axioms
+'SeamIsotropy.SymAlt2.mk' does not depend on any axioms
+'SeamIsotropy.SymAlt2.symm' does not depend on any axioms
+'SeamIsotropy.case3GammaQ' does not depend on any axioms
+'SeamIsotropy.case3GammaT' does not depend on any axioms
+'SeamIsotropy.case3PairCoeff' does not depend on any axioms
+'SeamIsotropy.case3Splice' does not depend on any axioms
+'SeamIsotropy.case3_splice_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_hybrid_switch_mod8_id' depends on axioms: [propext]
+'SeamIsotropy.h4_nonconstant_affine_mod8_id' depends on axioms: [propext]
+'SeamIsotropy.k2_deg4_cancel_cubic_all_n' depends on axioms: [propext]
+'SeamIsotropy.k2_deg4_cancel_mod8' does not depend on any axioms
+'SeamIsotropy.k3_parity_obstruction_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.prodDeg3' does not depend on any axioms
+'SeamIsotropy.prodDeg3_sym12' does not depend on any axioms
+'SeamIsotropy.prodDeg3_sym23' does not depend on any axioms
+'SeamIsotropy.qDickson' does not depend on any axioms
+'SeamIsotropy.qDickson_diag' does not depend on any axioms
+'SeamIsotropy.qDickson_false_of_ne_block' does not depend on any axioms
+'SeamIsotropy.qDickson_one' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.qDickson_pair_true' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.qDickson_symm' does not depend on any axioms
+'SeamIsotropy.qDickson_two' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.qDickson_unique_partner' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.qDickson_zero' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.qStar' does not depend on any axioms
+'SeamIsotropy.qStarDiag' does not depend on any axioms
+'SeamIsotropy.quadSplitWitness' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.quad_product_splitting_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.quad_split_rank2' depends on axioms: [propext]
+'SeamIsotropy.quad_split_rank4' depends on axioms: [propext]
+'SeamIsotropy.quad_split_rank_ge6' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rank4_support_of_wedge22_out' depends on axioms: [propext]
+'SeamIsotropy.rank4_supported_prodDeg3_master' depends on axioms: [propext]
+'SeamIsotropy.splitEllRank2' does not depend on any axioms
+'SeamIsotropy.two_mul_xor_int' does not depend on any axioms
+'SeamIsotropy.wedge12_sym12' does not depend on any axioms
+'SeamIsotropy.wedge12_sym23' does not depend on any axioms
+'SeamIsotropy.wedge22' does not depend on any axioms
+'SeamIsotropy.HasRank' does not depend on any axioms
+'SeamIsotropy.countVec' does not depend on any axioms
+'SeamIsotropy.countVec_congr' does not depend on any axioms
+'SeamIsotropy.countVec_false' does not depend on any axioms
+'SeamIsotropy.countVec_partition' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.countVec_shift_inv' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.crossCommMat' does not depend on any axioms
+'SeamIsotropy.crossCommMat_entry' does not depend on any axioms
+'SeamIsotropy.findVec' does not depend on any axioms
+'SeamIsotropy.findVec_none' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.findVec_some' depends on axioms: [propext]
+'SeamIsotropy.h3_k1_general_joint_gram_bound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h3_k1_sharp_nu_bounds' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h3_strong_op4_k0_all_n' depends on axioms: [propext]
+'SeamIsotropy.h3_strong_op4_k1_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h3_strong_op4_k1_general_moments' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h3_transfer_phase_law' depends on axioms: [propext]
+'SeamIsotropy.h4_case1_a2_zero_strong_op4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_case1_rank2k_sharp_nu_bound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_case2_k1_strong_op4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_case3_strong_op4' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_k2_deg4_cancel_splice_all_n' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_k2_joint_gram_surpluses' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.h4_k2_pf0_pf1_weak_op4_surpluses' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.hadamardWireUpdate' does not depend on any axioms
+'SeamIsotropy.initVec' does not depend on any axioms
+'SeamIsotropy.initVec_snoc' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.initWireMat' does not depend on any axioms
+'SeamIsotropy.initWireMat_rank_one' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.joint_gram_rank_bound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.kerSize' does not depend on any axioms
+'SeamIsotropy.matRank_eq_cols_of_inj' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_eq_cols_of_left_inv' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matRank_mul_le_left' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matTrans_mul' depends on axioms: [Quot.sound]
+'SeamIsotropy.matVec' does not depend on any axioms
+'SeamIsotropy.matVecMul_vstackMat_zero_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matVec_hadamardWireUpdate' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.matVec_vxor' depends on axioms: [Quot.sound]
+'SeamIsotropy.omegaPow_inj' does not depend on any axioms
+'SeamIsotropy.rank_one_outer_product' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.rho_one_all_ranks_one' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.seamRank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.seamRank_le_hadamard_rank' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.seamRank_one_hyperbolic_decomp' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.seamRank_symp_invariant' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.seamRank_zero_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.snocVec' does not depend on any axioms
+'SeamIsotropy.snocVec_init' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.snocVec_last' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.snocVec_vxor' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sylvester_rank_ineq' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sympInner' does not depend on any axioms
+'SeamIsotropy.sympInner_comm' does not depend on any axioms
+'SeamIsotropy.sympInner_vxor_left' does not depend on any axioms
+'SeamIsotropy.sympInner_vxor_right' does not depend on any axioms
+'SeamIsotropy.sympInner_zero_left' does not depend on any axioms
+'SeamIsotropy.sympInner_zero_right' does not depend on any axioms
+'SeamIsotropy.sympJ' does not depend on any axioms
+'SeamIsotropy.sympJ_diag' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.sympJ_symm' does not depend on any axioms
+'SeamIsotropy.theorem4B_case_B1' does not depend on any axioms
+'SeamIsotropy.theorem4B_case_B2_phase_law' depends on axioms: [propext]
+'SeamIsotropy.theorem4_commuting_pointwise' does not depend on any axioms
+'SeamIsotropy.vstackMat' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.wireRankTrace' does not depend on any axioms
+'SeamIsotropy.wireRankTrace_sound' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.wireStepRank' does not depend on any axioms
+'SeamIsotropy.wire_rank_monotone_aux' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.wire_rank_step' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.zeroOffWire' does not depend on any axioms
+'SeamIsotropy.zeroOffWire_true_iff' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.OP4Witnesses.AncGate' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.AncGate.ctorElim' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.AncGate.ctorElimType' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.AncGate.czSysAnc' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.AncGate.hAnc' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.AncGate.parityP8' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.State2Anc' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.blk_ccz' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.c1_ccz' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.cczPhase' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.csCsPhase' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.doubleCCZPhase' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.evalCircuit1Anc' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.evalCircuit2Anc' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.evalSignedPhase6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.fullMomentBit6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.fullMomentRadTrivial6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.gateHCount' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.gateTCount' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.hCount' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.instDecidableEqAncGate' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.instDecidableEqAncGate.decEq' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.instReprAncGate' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.instReprAncGate.repr' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.isC3Mobius6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.maskParity6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.mobius6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.mobiusPass6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.popcount6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.quadMat6' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.s43_block_c_pf0' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.s43_block_c_pf1' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.s43_block_g' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.s43_out_pf0' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.s43_out_pf1' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.stepGate1Anc' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.stepGate2Anc' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.tCount' does not depend on any axioms
+'SeamIsotropy.OP4Witnesses.testBit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessA_c2' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessA_c4' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessA_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessA_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessA_exact_unitary' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessB_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessB_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessB_exact_unitary' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessC_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessC_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessC_exact_unitary' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessD_c2' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessD_c3' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessD_c4' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessD_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessD_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessD_exact_unitary' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessEFGH_c3_nu6_ranks' depends on axioms: [propext, Quot.sound]
+'SeamIsotropy.OP4Witnesses.witnessE_pf0_gen_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessE_pf0_gen_clean_action' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessE_pf0_gen_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessE_phase' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessF_pf0_pure_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessF_pf0_pure_clean_action' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessF_pf0_pure_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessF_phase' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessG_pf1_gen_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessG_pf1_gen_clean_action' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessG_pf1_gen_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessG_phase' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessH_pf1_pure_circuit' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessH_pf1_pure_clean_action' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessH_pf1_pure_counts' depends on axioms: [propext]
+'SeamIsotropy.OP4Witnesses.witnessH_phase' depends on axioms: [propext]
+ENV_SWEEP_PASS: total_declarations=2507, public_listed=804 (479 theorems, 325 defs/types), disallowed=0, axioms_used=[Quot.sound, propext]

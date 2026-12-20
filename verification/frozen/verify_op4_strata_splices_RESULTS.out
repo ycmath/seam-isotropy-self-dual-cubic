@@ -1,0 +1,23 @@
+=== [1] BUCKET-SPLICE LEMMA (THEOREM 2B) & SUPP. OP3 CENSUS ===
+  [BUCKET-SPLICE] ZST threshold (0,0 -> 49,70) & 19 t'=16 ZST splices (glued n=15 |S|=32<=32) [PASS].
+  [SUPP. OP3 COMPLETE CENSUS] n=4 (16/16, dist={'-5': 13, '-4': 3}, max=-4), n=5 (1024/1024, dist={'-5': 933, '-4': 91}, max=-4), total=1040 [PASS].
+
+=== [2] QUADRATIC-PRODUCT SPLITTING (THEOREM 3B) & K_3-PARITY OBSTRUCTION ===
+  [QUAD-SPLIT] n=4, rank(q1)=2: 32 kernel forms 100% split [PASS].
+  [QUAD-SPLIT] n=4, rank(q1)=4: 32 kernel forms 100% split [PASS].
+  [QUAD-SPLIT] n=5, rank(q1)=2: 128 kernel forms 100% split [PASS].
+  [QUAD-SPLIT] n=5, rank(q1)=4: 32 kernel forms 100% split [PASS].
+  [QUAD-SPLIT] n=6, rank(q1)=2: 512 kernel forms 100% split [PASS].
+  [QUAD-SPLIT] n=6, rank(q1)=4: 32 kernel forms 100% split [PASS].
+  [QUAD-SPLIT] n=6, rank(q1)=6: 2 kernel forms 100% split [PASS].
+  [K_3-PARITY] n=6, k=3: 0 / 32,768 quadratic forms cancel deg-4 of 2*g [PASS].
+
+=== [3] CASE 2c/2d, CASE 3 HYBRID-SWITCH, RANK-4 BUCKET-SPLICE, (3,1) +4 & SEAM RANK ===
+  [CASE 2c/2d] Verified 60 Bucket-Splice trials on n=6 [PASS].
+  [CASE 3] Verified 100 n=6 splice trials, 46 symbolic shift hits, and 65536 n=3 configs (max=-4) [PASS].
+  [RANK-4 SPLICE] Verified 60 Pf=0 + 60 Pf=1 trials (delta <= N_ker + 2) [PASS].
+  [STRATUM (3,1) +4] Joint-rank inequality verified across 60 F_2 trials; sharp n=3 general witness attains t=8 == 2*nu-r+4 (nu=3, r=2) [PASS].
+  [SEAM RANK S4.5 & A1-11] Bloch (R_X R_Z R_X)[1][1]=-1/2+sqrt(2)/4; basis invariance & hyperbolic normal form verified across 60 trials (s in [0, 1, 2, 3]) [PASS].
+  [THM 4B CASE B2] Verified Pauli phase-difference linearity identity across all 256 configurations [PASS].
+FACT5_JSON: {"bipartite_pauli_linearity_checked": 256, "bucket_splice_zst_cases": 19, "case2cd_splice_trials": 60, "case3_splice": {"n3_max_excess": -4, "n3_realizable_total": 65536, "n6_trials": 100, "symbolic_shift_hits": 46}, "glued_n15_budget": 32, "glued_n15_final_size": 32, "k3_parity_obstruction": {"hits": 0, "k": 3, "n": 6, "total_forms": 32768}, "op3_h3_census": {"n4_excess_dist": {"-4": 3, "-5": 13}, "n4_max_excess": -4, "n4_tested": 16, "n5_excess_dist": {"-4": 91, "-5": 933}, "n5_max_excess": -4, "n5_tested": 1024, "total_tested": 1040}, "ordered_bipartite_seam_rank": {"basis_invariance_trials": 60, "bloch_rxrzrx_11_rat_den": 2, "bloch_rxrzrx_11_rat_num": -1, "bloch_rxrzrx_11_sqrt2_den": 4, "bloch_rxrzrx_11_sqrt2_num": 1, "normal_form_trials": 60, "tested_ranks": [0, 1, 2, 3]}, "quad_product_splitting": {"n4_quad_quad_c3_pairs": 1890, "n4_rk2": 32, "n4_rk4": 32, "n5_rk2": 128, "n5_rk4": 32, "n6_rk2": 512, "n6_rk4": 32, "n6_rk6": 2}, "rank4_bucket_splice": {"max_overhead": 2, "pf0_trials": 60, "pf1_trials": 60, "total_trials": 120}, "stratum31_general_plus4": {"joint_rank_trials": 60, "sharp_witness_fl": 4, "sharp_witness_n": 3, "sharp_witness_nu": 3, "sharp_witness_r": 2, "sharp_witness_t": 8}, "zst_threshold": {"d12_wt2_free": 0, "d16_plus_wt2_free": 70, "e7_sq_plus_wt2_free": 0, "e8_sq_wt2_free": 49}}
+verify_op4_strata_splices PASSED.

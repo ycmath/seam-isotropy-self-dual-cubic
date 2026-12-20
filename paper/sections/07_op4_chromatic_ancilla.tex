@@ -1,0 +1,131 @@
+\section[Bipartite Commutation Seams]{Bipartite Commutation Seams and Exhaustive Ancilla Strata}\label{sec:op4_bipartite}
+
+Strata $(h, \rho_G) = (3, 1)$ and $(4, 1)$ fix the total number of internal Hadamards $h$ and restrict the output rank to $\rho_G = 1$. In this section we remove all restrictions on $h$, $\rho_G$, and the clean ancilla count $a$ by working directly with ordered two-layer commuting Pauli-gadget factorizations, proving that the intrinsic cross-commutation rank $s(A, B)$ equals the minimum middle-Clifford Hadamard rank and establishes unconditional Strong OP4 whenever $s(A, B) \le 1$. We then record the exact finite-search Facts for system-diagonal $1$-ancilla circuits up to $t_{\mathrm{anc}} = 7$ (both $X$-first and $Z$-first), $2$-ancilla coupled transfer strata, and the complete $1{,}040$-tensor $(3, 1)$ RM census.
+
+\subsection{Intrinsic cross-commutation rank and grand rank-\texorpdfstring{$1$}{1} seam theorem}\label{sec:bipartite_rank1}
+
+Consider any measurement-free Clifford+$T$ circuit $W$ on $q = n + a$ qubits whose Pauli-gadget presentation splits into two chronologically ordered commuting layers (layer~$1$ followed by layer~$2$, spanning isotropic subspaces $A, B \le \F_2^{2q}$ of the symplectic Pauli phase space; equivalently, the ordered anticommutation DAG $\vec{\Gamma}$ has longest directed path length at most $1$). Simultaneously diagonalizing each commuting layer by Clifford frames casts $W$ into the two-layer form
+\begin{equation}\label{eq:bipartite_form}
+W = C_2 D_2 C_{\mathrm{mid}} D_1 C_0,
+\end{equation}
+where $D_1$ and $D_2$ are diagonal $T$-layers (containing $t_1$ and $t_2$ $T$-gates, $t = t_1 + t_2$), and $C_0, C_{\mathrm{mid}}, C_2$ are arbitrary Clifford unitaries on $q = n + a$ qubits. By the symplectic Bruhat decomposition~\cite{Yang17}, $C_{\mathrm{mid}}$ has Hadamard rank $r(C_{\mathrm{mid}}) = \rk_{\F_2}(B_{\mathrm{mid}})$, where $B_{\mathrm{mid}}$ is the $Z$-to-$X$ block of its symplectic matrix. Because the diagonalizing frames $C_0, C_2$ are non-unique, $r(C_{\mathrm{mid}})$ depends on the choice of frames, whereas its minimum is a basis-independent symplectic invariant of the ordered pair $(A, B)$.
+
+\begin{lemma}[Intrinsic cross-commutation rank]\label{lem:seam_rank}
+Let $A, B \le \F_2^{2q}$ be the isotropic subspaces spanned by two ordered commuting Pauli-gadget layers of $W$, and define their cross-commutation rank
+\begin{equation}\label{eq:seam_rank_lem}
+s(A, B) := \rk_{\F_2}\bigl(\langle a, b \rangle_{\mathrm{symp}}\bigr)_{a \in A,\, b \in B}.
+\end{equation}
+Then $s(A, B)$ is invariant under global Clifford conjugation and equals $\min r(C_{\mathrm{mid}})$ over all two-layer Clifford factorizations~\eqref{eq:bipartite_form} whose frames diagonalize the fixed ordered Pauli-gadget presentation $(A, B)$.
+\end{lemma}
+
+\begin{proof}
+Global Clifford conjugation acts by symplectic automorphisms of $\F_2^{2q}$ and therefore preserves $s(A, B)$. In any factorization $W = C_2 D_2 C_{\mathrm{mid}} D_1 C_0$ diagonalizing $(A, B)$, conjugating layer~$1$ into the computational Lagrangian $Z^q$ and layer~$2$ into $C_{\mathrm{mid}}^{-1}(Z^q)$ maps the cross-pairing matrix onto $R_A B_{\mathrm{mid}} R_B^\top$ (where the rows of $R_A, R_B$ express bases of $A, B$ in the respective $Z^q$ frames), whence $s(A, B) = \rk_{\F_2}(R_A B_{\mathrm{mid}} R_B^\top) \le \rk_{\F_2}(B_{\mathrm{mid}}) = r(C_{\mathrm{mid}})$.
+
+Conversely, put $s = s(A, B)$, $K_A = A \cap B^\perp$, and $K_B = B \cap A^\perp$, and choose complements $A = K_A \oplus A_0$ and $B = K_B \oplus B_0$ with $\dim A_0 = \dim B_0 = s$. Because the symplectic form pairs $A_0$ and $B_0$ non-degenerately, $U_0 = A_0 \oplus B_0$ is a $2s$-dimensional symplectic subspace admitting a symplectic basis $(e_1, \dots, e_s; f_1, \dots, f_s)$ with $A_0 = \operatorname{span}(e_i)$, $B_0 = \operatorname{span}(f_i)$, and $\langle e_i, f_j \rangle_{\mathrm{symp}} = \delta_{ij}$. Inside the $(2q - 2s)$-dimensional symplectic complement $U_0^\perp$, the sum $K_A + K_B$ is isotropic (since $A, B$ are isotropic and $K_A \perp B$, $K_B \perp A$) and therefore extends to a Lagrangian $L_0 \le U_0^\perp$ of dimension $q - s$. Then $L_A = A_0 \oplus L_0$ and $L_B = B_0 \oplus L_0$ are Lagrangians containing $A$ and $B$ respectively, intersecting in $L_0$. Choosing Clifford frames $C_0, C_2$ mapping $L_A$ and $L_B$ onto $Z^q$ with $L_0$ on wires $s + 1, \dots, q$ and $(e_i, f_i)$ mapped to $Z_i$ yields $C_{\mathrm{mid}} = \prod_{i=1}^s H^{(i)}$ up to Hadamard-free Cliffords, achieving $r(C_{\mathrm{mid}}) = s$.
+\end{proof}
+
+\begin{theorem}[Grand rank-$1$ ordered bipartite seam theorem]\label{thm:bipartite_rank1}
+Let $W$ be any measurement-free Clifford+$T$ circuit on $n + a$ qubits implementing a diagonal $\Cliff_3$ gate $U$ on $|x, 0^a\rangle$ that admits two ordered commuting Pauli-gadget layers of intrinsic cross-commutation rank $s(A, B) \le 1$ (equivalently, by Lemma~\ref{lem:seam_rank}, a factorization $W = C_2 D_2 C_{\mathrm{mid}} D_1 C_0$ with arbitrary outer Cliffords $C_0, C_2$ and $r(C_{\mathrm{mid}}) \le 1$, for arbitrary total internal Hadamard count $h$ and ancilla count $a$). Then Strong OP4 holds unconditionally:
+\begin{equation}\label{eq:bipartite_strong}
+t = t_1 + t_2 \ge \delta(U).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the Bruhat decomposition~\cite{Yang17}, any Clifford unitary $C_{\mathrm{mid}}$ with $r(C_{\mathrm{mid}}) \le 1$ factors as $C_{\mathrm{mid}} = L_2 H^{(r)} L_1$ (if $r(C_{\mathrm{mid}}) = 1$) or $C_{\mathrm{mid}} = L_1$ (if $r(C_{\mathrm{mid}}) = 0$), where $L_1, L_2$ are Hadamard-free $\{\mathrm{CNOT}, X, S, Z, \mathrm{CZ}\}$ Cliffords and $H^{(r)}$ is a single Hadamard gate on wire $r$. Absorbing $L_1$ into $D_1$ and $C_0$ (which permutes computational basis states and conjugates diagonal $T$-gates to diagonal $T$-gates without raising $t_1$) and absorbing $L_2$ into $D_2$ and $C_2$ (without raising $t_2$) reduces the circuit either to $C_2 D_2 D_1 C_0$ (the $\chi(\Gamma) = 1$ case) or to $C_2 D_2 H^{(r)} D_1 C_0$.
+
+Write the stabilizer-state actions of $C_0$ and $C_2^\dagger$ on computational basis inputs $|x, 0^a\rangle$ in affine quadratic character form~\cite{Yang16}:
+\begin{align*}
+C_0 |x, 0^a\rangle &= 2^{-d_0/2} \sum_{z \in L_0(x) + V_0} \omega^{Q_0(x, z)} |z\rangle, \\
+C_2^\dagger |x, 0^a\rangle &= 2^{-d_2/2} \sum_{y \in L_2(x) + V_2} \omega^{Q_2(x, y)} |y\rangle,
+\end{align*}
+where $V_0, V_2 \le \F_2^{n+a}$ are linear subspaces of dimensions $d_0, d_2$ independent of $x$, $L_0(x), L_2(x) \in \F_2^{n+a}$ are affine in $x$, and $Q_0, Q_2$ are quadratic Clifford phase polynomials (valued in $2\Z_4 \subset \Z_8$ up to a constant phase). Let $\Phi_1(z)$ and $\Phi_2(y)$ denote the phase polynomials of $D_1$ and $D_2$ (with $t_1$ and $t_2$ odd parities). Diagonality $W|x, 0^a\rangle = \omega^{\phi(x)} |x, 0^a\rangle$ is equivalent to
+\begin{equation}\label{eq:bipartite_eq}
+D_2 H^{(r)} D_1 C_0 |x, 0^a\rangle = \omega^{\phi(x)} C_2^\dagger |x, 0^a\rangle \qquad \text{for all } x \in \F_2^n.
+\end{equation}
+If $r(C_{\mathrm{mid}}) = 0$ (no $H^{(r)}$), the left-hand side has computational basis support $L_0(x) + V_0$ with uniform magnitude $2^{-d_0/2}$. Equality with the right-hand side forces $L_0(x) + V_0 = L_2(x) + V_2$, so $z = L_0(x)$ lies in both supports for every $x$. Equating phases at $z = L_0(x)$ yields $\phi(x) \equiv \Phi_1(L_0(x)) + \Phi_2(L_0(x)) + Q_0(x, L_0(x)) - Q_2(x, L_0(x)) \pmod 8$. Because $L_0(x)$ is affine in $x$ and $Q_0, Q_2$ are quadratic Cliffords, $\Phi_1(L_0(x)) + \Phi_2(L_0(x))$ gives an explicit Hadamard-free representation of $U$ with at most $t_1 + t_2$ odd parities, proving $t \ge \delta(U)$.
+
+Now assume $r(C_{\mathrm{mid}}) = 1$, with $H^{(r)}$ acting on wire $r$. There are three cases according to whether the unit vector $e_r$ lies in $V_0$ and $V_2$.
+
+\emph{Case~A ($e_r \notin V_0$).} Applying $H^{(r)}$ to $D_1 C_0 |x, 0^a\rangle$ splits each basis state $|z\rangle$ ($z \in L_0(x) + V_0$) into the two states $|z\rangle$ and $|z \oplus e_r\rangle$ without interference, because $(L_0(x) + V_0) \cap (L_0(x) + e_r + V_0) = \varnothing$. Thus the left-hand side of~\eqref{eq:bipartite_eq} has support $(L_0(x) + V_0) \sqcup (L_0(x) + e_r + V_0)$ with uniform amplitude magnitude $2^{-(d_0 + 1)/2}$. Equating phases pointwise at $y = L_0(x)$ yields $\phi(x) \equiv \Phi_1(L_0(x)) + \Phi_2(L_0(x)) + \mathrm{Clifford}(x) \pmod 8$, giving $t_1 + t_2 \ge \delta(U)$.
+
+\emph{Case~B1 ($e_r \in V_0$, $e_r \notin V_2$).} Because $e_r \in V_0$, we may choose the affine section $L_0(x)$ with $(L_0(x))_r = 0$. For each $z \in L_0(x) + V_0$ with $z_r = 0$, $H^{(r)}$ interferes the pair $\{z, z \oplus e_r\}$ to produce amplitudes
+\[
+\frac{1}{\sqrt{2}} \Bigl(\omega^{\Phi_1(z) + Q_0(x, z)} + (-1)^b \omega^{\Phi_1(z \oplus e_r) + Q_0(x, z \oplus e_r)}\Bigr)
+\]
+on $|z \oplus b e_r\rangle$ ($b \in \{0, 1\}$). Because $e_r \notin V_2$, at most one of $L_0(x)$ and $L_0(x) \oplus e_r$ lies in the support $L_2(x) + V_2$, and its affine bit $b(x) \in \RM(1, n)$ is uniquely determined by $L_2(x)$ and $V_2$. For the non-surviving bit $1 \oplus b(x)$, the amplitude must vanish identically, which forces the two interfering phases at $z = L_0(x)$ to differ by $4 b(x) \pmod 8$ (constructive interference on $b(x)$ and destructive cancellation on $1 \oplus b(x)$). Therefore the surviving amplitude at $y = L_0(x) \oplus b(x) e_r$ has phase $\Phi_1(L_0(x)) + \Phi_2(L_0(x) \oplus b(x) e_r) + \mathrm{Clifford}(x)$ modulo $8$, proving $t_1 + t_2 \ge \delta(U)$.
+
+\emph{Case~B2 ($e_r \in V_0$, $e_r \in V_2$).} Choose the affine section $L_0(x)$ with $(L_0(x))_r = 0$ and evaluate~\eqref{eq:bipartite_eq} on the two basis states $y_0 = L_0(x)$ and $y_1 = L_0(x) \oplus e_r$, both lying in $L_2(x) + V_2$ with equal magnitude $2^{-d_2/2}$ (forcing $d_2 = d_0$). First we prove that the Clifford phase differences $\Delta Q_0(x) = Q_0(x, L_0(x) \oplus e_r) - Q_0(x, L_0(x))$ and $\Delta Q_2(x) = Q_2(x, L_0(x) \oplus e_r) - Q_2(x, L_0(x))$ are congruent modulo $8$ to $2 s_j + 4 \ell_j(x)$ with constant $s_j \in \Z_4$ and affine $\ell_j \in \RM(1, n)$ (never $2 \ell(x)$!). Indeed, $C_0 |x, 0^a\rangle = (C_0 X^x C_0^\dagger) C_0 |0^{n+a}\rangle$, and since $C_0 X^x C_0^\dagger = \pm i^c X^{u(x)} Z^{v(x)}$ is a Pauli operator whose $Z$-part contributes $4(v(x) \cdot z) \pmod 8$ to $Q_0(x, z)$, shifting $z$ by $e_r$ changes the $x$-dependent part of $Q_0(x, z)$ strictly by a multiple of $4$ (an affine function of $x$ times $4$), while the $x$-independent stabilizer state $C_0 |0^{n+a}\rangle$ contributes a constant $2 s_0 \pmod 8$ plus $4$ times an affine function of $L_0(x)$. The same holds for $Q_2$.
+
+Define the phase difference across wire $r$ in layer $1$ as $\theta_1(x) = \Phi_1(L_0(x) \oplus e_r) - \Phi_1(L_0(x)) + \Delta Q_0(x) \pmod 8$, and in layer $2$ as $\theta_2(x) = \Phi_2(L_0(x) \oplus e_r) - \Phi_2(L_0(x)) - \Delta Q_2(x) \pmod 8$. Equating the amplitudes at $y_0$ and $y_1$ in~\eqref{eq:bipartite_eq} requires
+\[
+\frac{1 + \omega^{\theta_1(x)}}{\sqrt{2}} = \omega^{\gamma(x)}, \qquad
+\omega^{\theta_2(x)} \frac{1 - \omega^{\theta_1(x)}}{\sqrt{2}} = \omega^{\gamma(x)},
+\]
+where $\gamma(x) \equiv \phi(x) - \Phi_1(L_0(x)) - \Phi_2(L_0(x)) - Q_0(x, L_0(x)) + Q_2(x, L_0(x)) \pmod 8$. Because $|1 + \omega^{\theta_1}| = |1 - \omega^{\theta_1}| = \sqrt{2}$, we must have $\theta_1(x) \in \{2, 6\}$ modulo $8$, and $(1 + \omega^{\theta_1})/(1 - \omega^{\theta_1}) = \omega^{\theta_2}$ forces $\theta_2(x) \equiv \theta_1(x) \pmod 8$ (up to adding $4 b_2$ from a constant sign), reproducing the exact $(3, 1)$ equations~\eqref{eq:h3_sols}:
+\begin{align*}
+\theta_1(x) &\equiv 2 + 4 g(x) \pmod 8, \qquad \theta_2(x) \equiv 2 + 4 g(x) \pmod 8, \\
+\gamma(x) &\equiv 1 - 2 g(x) \pmod 8,
+\end{align*}
+with $g \in \RM(2, n)$ of symplectic rank $2k \in \{0, 2\}$ by Dickson's degree-$4$ obstruction~\eqref{eq:dickson_mod8}. Furthermore, splitting the $t_1$ odd parities of $\Phi_1(L_0(x) \oplus w_1 e_r)$ into $S_{1,0}$ (independent of $w_1$) and $S_1$ (touching $w_1$, even size $t'_1$) and similarly splitting $\Phi_2$ into $S_{2,0}$ and $S_2$ (even size $t'_2$), the linearity of $\Delta Q_0$ and $\Delta Q_2$ modulo $4$ implies $M_1(S_1) = M_1(S_2) = 0$ and $Q(S_1) = Q(S_2) = Q_g$. Applying the Constructive Bucket-Splice Lemma (Lemma~\ref{lem:bucket_splice}) to $(S_1, S_2)$ absorbs $-2 g(x)$ in size at most $t'_1 + t'_2$ (and trivially when $k = 0$), yielding an explicit Hadamard-free representation of $U$ with at most $|S_{1,0}| + |S_{2,0}| + t'_1 + t'_2 \le t_1 + t_2$ odd parities. Hence $t \ge \delta(U)$ unconditionally.
+\end{proof}
+
+\begin{corollary}[Commuting Pauli-gadget theorem ($s = 0$)]\label{cor:chi1}
+Every measurement-free Clifford+$T$ circuit with clean ancillas whose Pauli-gadget operators pairwise commute ($s(A, B) = 0$) obeys $t \ge \delta(U)$ for arbitrary $h, a, n$ and every diagonal $U \in \Cliff_3$.
+\end{corollary}
+
+\begin{proof}
+This is the specialization $s(A, B) = 0$ ($r(C_{\mathrm{mid}}) = 0$) of Theorem~\ref{thm:bipartite_rank1}, covering all single-layer commuting Pauli-gadget compilations and all parallel multi-ancilla compute-CZ-uncompute circuits whose Pauli-gadget operators pairwise commute.
+\end{proof}
+
+\subsection{Exhaustive \texorpdfstring{$1$}{1}-ancilla Pauli-gadget audit and \texorpdfstring{$2$}{2}-ancilla strata}\label{sec:ancilla_audit}
+
+Beyond the analytically closed strata $(3, 1)$, $(4, 1)$, and ordered rank-$1$ seams, we probe higher-depth and multi-ancilla circuits by exact $\Z[\zeta_8]$ enumeration. Consider the system-diagonal $1$-ancilla Pauli-gadget class
+\begin{equation}\label{eq:sys_diag_1anc}
+W = C \left(\prod_{j=1}^{t_{\mathrm{anc}}} T_{Z^{u_j} \otimes Q_j}\right) D_0(x), \qquad Q_j \in \{X, Y, Z\}, \; u_j \in \F_2^n,
+\end{equation}
+where $D_0(x)$ is an arbitrary Hadamard-free diagonal subcircuit on the system (contributing $t_{\mathrm{sys}}$ $T$-gates, so $t = t_{\mathrm{sys}} + t_{\mathrm{anc}}$), $C$ is a final uncomputing Clifford on the ancilla and system, and no ancilla-to-system CNOT back-action occurs before uncomputation. For any fixed word $Q = (Q_1, \dots, Q_{t_{\mathrm{anc}}}) \in \{X, Y, Z\}^{t_{\mathrm{anc}}}$, the ancilla evolves by the $1$-qubit rotation $M_Q(s) = \prod_{j=1}^{t_{\mathrm{anc}}} T_{(-1)^{s_j} Q_j} |0\rangle$ parameterized by the affine vector $s(x) = (u_1 \cdot x, \dots, u_{t_{\mathrm{anc}}} \cdot x) \in \F_2^{t_{\mathrm{anc}}}$. Clean uncomputation by an arbitrary $(n + 1)$-qubit final Clifford $C$ holds on an affine subspace $A \subseteq \F_2^{t_{\mathrm{anc}}}$ if and only if $M_Q(s)$ lies in a single stabilizer eigenbasis (of a fixed Pauli axis $P \in \{X, Y, Z\}$) whose eigenvalue bit $b(s) \in \{0, 1\}$ is affine on $A$. Indeed, pulling back the clean-ancilla stabilizer $I^{\otimes n} \otimes Z_{\mathrm{anc}}$ through $C$ yields a fixed Pauli operator $P_{\mathrm{sys}} \otimes P_{\mathrm{anc}} = \pm C^\dagger (I^{\otimes n} \otimes Z_{\mathrm{anc}}) C$ stabilizing $|x\rangle \otimes M_Q(s(x))$ for every $x \in \F_2^n$. Because $|x\rangle$ is a computational basis state, $P_{\mathrm{sys}}$ must be purely $Z$-type ($P_{\mathrm{sys}} = \pm Z^v$), and $P_{\mathrm{anc}} \neq I$ since $C^\dagger(I^{\otimes n} \otimes Z_{\mathrm{anc}})C \neq \pm I$, forcing $P_{\mathrm{anc}} M_Q(s(x)) = (-1)^{v \cdot x \oplus c} M_Q(s(x))$ with affine eigenvalue bit $b(x) = v \cdot x \oplus c$. Because any leading $Z$-prefix in $Q$ acts diagonally on $|0\rangle$ and is absorbed into $D_0(x)$, canonical non-commuting words start with $X$ (up to $X \leftrightarrow Y$ symmetry by $S$ conjugation), while $Z$-first non-commuting words can also be audited directly. By subadditivity $\delta(U) \le t_{\mathrm{sys}} + \delta(U_{\mathrm{anc}})$, establishing $\delta(U_{\mathrm{anc}}) \le t_{\mathrm{anc}} - 2$ forces $\delta(U) \le t - 2$ for every non-commuting ancilla word.
+
+\begin{fact}[Exhaustive system-diagonal $1$-ancilla audit ($t_{\mathrm{anc}} \le 7$), $2$-ancilla strata, and complete $(3, 1)$ RM census]\label{fact:ancilla_audit}
+Exact $\Z[\zeta_8]$ computation establishes the following finite-stratum results (summarized with the exact unitary witnesses in Table~\ref{tab:ancilla_witnesses}).
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Across all $1{,}086$ canonical $X$-first non-commuting Pauli words $Q \in \{X, Y, Z\}^{t_{\mathrm{anc}}}$ for $2 \le t_{\mathrm{anc}} \le 7$ (counts $2, 8, 26, 80, 242, 728$), every maximal stabilizer-axis subspace lies in $\Cliff_3$ ($0, 2, 14, 34, 386, 706$ subspaces respectively), and every single subspace obeys the strict $+2$ non-commuting tax $\delta(U_{\mathrm{anc}}) \le t_{\mathrm{anc}} - 2$ (attained with $\max(\delta - t_{\mathrm{anc}}) = -2$ at each $t_{\mathrm{anc}} \in \{3, 4, 5, 6, 7\}$). In our deterministic basis representation of each subspace, nonzero cubic moments first appear at $t_{\mathrm{anc}} = 5$ ($5$ subspaces, $\max \delta_{\mathrm{cubic}} = 1$), followed by $23$ subspaces at $t_{\mathrm{anc}} = 6$ ($\max \delta_{\mathrm{cubic}} = 2$) and $223$ at $t_{\mathrm{anc}} = 7$ ($\max \delta_{\mathrm{cubic}} = 3$). Auditing all $Z$-first non-commuting words independently across $2 \le t_{\mathrm{anc}} \le 7$ yields $0, 4, 8, 60, 128, 1{,}140$ maximal $\Cliff_3$ subspaces, again with zero violations of $\delta(U_{\mathrm{anc}}) \le t_{\mathrm{anc}} - 2$. Combined with Corollary~\ref{cor:chi1}, no circuit in the class~\eqref{eq:sys_diag_1anc} with $t_{\mathrm{anc}} \le 7$ can achieve $t < \delta(U)$ at any $h \ge 0$ and any $n \ge 1$.
+\item Within the $2$-ancilla parity-phase moment model (implementing $4 y_1 g_1(x) + 4 y_2 g_2(x) \pmod 8$ on ancilla bits $(y_1, y_2)$ before Hadamards), every pair of non-affine quadratic functions $g_1, g_2 \in \RM(2, n)$ with distinct nonzero alternating forms $Q_{g_1} \neq Q_{g_2}$ requires $t_{\mathrm{anc}} \ge 8$ for all $n \ge 3$ (verified independently by exact meet-in-the-middle search for shared-control $|x_0 x_1, x_0 x_2\rangle$ and disjoint-control $|x_0 x_1, x_2 x_3\rangle$). Indeed, partitioning the ancilla-touching parities into the three buckets $S_{10}, S_{01}, S_{11}$ by $(y_1, y_2)$-support forces each bucket to have even size, $M_1(S_{ab}) = 0$, and $Q(S_{10}) \oplus Q(S_{11}) = Q_{g_1}$, $Q(S_{01}) \oplus Q(S_{11}) = Q_{g_2}$. Distinct nonzero $Q_{g_1}, Q_{g_2}$ force at least two of $Q(S_{10}), Q(S_{01}), Q(S_{11})$ to be nonzero alternating matrices (each requiring at least $4$ parities by four-bucket oddness), yielding $t_{\mathrm{anc}} \ge 4 + 4 = 8$.
+\item Exhaustive evaluation of all $512$ two-qubit transfer-matrix configurations at $(h, \rho_G) = (5, 2)$ ($32$ flat solutions, $16$ coupled) and $(6, 2)$ ($40$ flat solutions, $36$ coupled, $4$ product) confirms by explicit normal-form set equality that all $16$ coupled flats at $(5, 2)$ reduce to pure Clifford $\mathrm{CZ}$ coupling and that the $36$ coupled flats at $(6, 2)$ partition into $28$ pure Clifford $\mathrm{CZ}$-coupled solutions and $8$ single-parity wire-collapse solutions ($y_1 \oplus y_2$).
+\item Exhaustive $\RM$ decoding of the complete all-block-length census of $1{,}040$ distinct $(S_2, S_3)$ kappa-tensors on the normalized rank-$2$ ($k = 1$) branch of $(3, 1)$ for $n = 4$ ($16$ tensors, $13$ at $-5$ and $3$ at $-4$) and $n = 5$ ($1{,}024$ tensors, $933$ at $-5$ and $91$ at $-4$) confirms the sharp bound $\max(\delta(\kappa) - \Nker) = -4$.
+\end{enumerate}
+\end{fact}
+
+\begin{table}[tbp]
+\centering
+\caption{Exact $\Z[\zeta_8]$ unitary witnesses for Part~II (top) and exhaustive system-diagonal $1$-ancilla audit across $2 \le t_{\mathrm{anc}} \le 7$ (bottom, where \emph{Cubic subspaces} and $\max \delta_{\mathrm{cubic}}$ record deterministic-basis statistics).}\label{tab:ancilla_witnesses}
+\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}rrrrrrY@{}}
+\toprule
+Witness & $n$ & $a$ & $h$ & $t$ & $\delta(U)$ & $\dim$ & Structural Role \\
+\midrule
+Witness~A (double-CCZ) & $5$ & $1$ & $4$ & $12$ & $11$ & $64$ & Sharp $(4, 1)$ Case~1 rank-$4$ bound $t = 2\nu + 2$ \\
+Witness~B (CCZ) & $3$ & $1$ & $3$ & $11$ & $7$ & $16$ & Sharp $(3, 1)$ $k = 1$ bound $t = 2\nu + 5$ \\
+Witness~C (commuting) & $3$ & $2$ & $4$ & $8$ & $7$ & $32$ & Entangled-frame $s = 0$ CCZ (Cor.~\ref{cor:chi1}) \\
+Witness~C (bipartite) & $3$ & $2$ & $5$ & $11$ & $7$ & $32$ & Entangled-frame $s = 1$ CCZ (Thm.~\ref{thm:bipartite_rank1}) \\
+Witness $k = 2$ cancel & $4$ & $1$ & $4$ & $14$ & $6$ & $32$ & Physical $(4, 1)$ rank-$4$ degree-$4$ cancellation (Thm.~\ref{thm:stratum41_k2}) \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$t_{\mathrm{anc}}$ & $X$-first words & $X$-first $\Cliff_3$ & $Z$-first $\Cliff_3$ & Cubic subs. & $\max \delta$ & $\max \delta_{\mathrm{cubic}}$ & $\max(\delta - t_{\mathrm{anc}})$ \\
+\midrule
+$2$ & $2$ & $0$ & $0$ & $0$ & $0$ & $0$ & --- \\
+$3$ & $8$ & $2$ & $4$ & $0$ & $1$ & $0$ & $-2$ \\
+$4$ & $26$ & $14$ & $8$ & $0$ & $2$ & $0$ & $-2$ \\
+$5$ & $80$ & $34$ & $60$ & $5$ & $3$ & $1$ & $-2$ \\
+$6$ & $242$ & $386$ & $128$ & $23$ & $4$ & $2$ & $-2$ \\
+$7$ & $728$ & $706$ & $1{,}140$ & $223$ & $5$ & $3$ & $-2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier

@@ -1,0 +1,109 @@
+\section[Artifact Map and Replays]{Artifact Map, Core Lean 4 Mechanization, and Exact Replays}\label{app:artifacts}
+
+This appendix documents the standalone verification artifacts accompanying the manuscript: a dependency-minimal Lean~4 formalization, a deterministic standard-library Python exact-arithmetic replay suite, and an independent clean-room fact-rebuilding suite.
+
+\subsection{Pure-core Lean 4 library and axiom audit}\label{app:lean}
+
+The Lean~4 package \id{seamisotropy} (\id{lean/seamisotropy/}, pinned to toolchain \id{leanprover/lean4:v4.35.0}) uses pure core Lean~4 with zero external packages (\id{mathlib}-free), zero \id{sorry} or \id{admit} placeholders, zero user-declared \id{axiom} constants, zero \id{native_decide} evaluation, and zero uses of \id{Classical.choice}. Across $13$ library submodules ($13{,}078$ lines) plus the root re-export \id{SeamIsotropy.lean} ($25$ lines), the library comprises $13{,}103$ lines excluding the standalone audit script \id{axcheck.lean}.
+
+A clean build (\texttt{lake clean \&\& lake build}) completes with zero errors and zero warnings across all $16$ Lake build targets. The audit script \id{axcheck.lean} runs \texttt{\#print axioms} across all $804$ public declarations ($479$ public theorems plus $325$ public definitions, structures, and types), recording $345$ axiom-free declarations (\texttt{0}), $118$ within \texttt{[propext]} (\texttt{P}), $16$ within \texttt{[Quot.sound]} (\texttt{Q}), and $325$ within \texttt{[propext, Quot.sound]} (\texttt{PQ}), frozen in \id{lean/seamisotropy/axcheck.log}. The trailing environment-wide \id{Lean.collectAxioms} sweep dynamically inventories all $2{,}507$ public, private, and compiler-auxiliary declarations in namespace \id{SeamIsotropy}, verifying exact bijection against the $804$ listed public declarations and confirming zero disallowed axioms and zero occurrences of \id{Classical.choice}, \id{sorryAx}, or \id{Lean.ofReduceBool}.
+
+Table~\ref{tab:lean_crosswalk} maps every mathematical result and computational Fact in Sections~\ref{sec:self_dual}--\ref{sec:op4_bipartite} to its verification status, separating exact kernel-verified statements (\texttt{K}) from statements pairing a kernel-verified algebraic core with a textual or finite-field bridge (\texttt{K+T}) and exact computational censuses rebuilt independently (\texttt{R}).
+
+\begingroup
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.02}
+\begin{longtable}{@{}L{.14\linewidth}L{.21\linewidth}L{.46\linewidth}L{.06\linewidth}L{.06\linewidth}@{}}
+\caption{Theorem-to-Lean crosswalk across all $13$ submodules of \texttt{SeamIsotropy}. Status codes: \texttt{K} (exact statement kernel-proved), \texttt{K+T} (algebraic/parametric core kernel-proved, with finite-field or circuit-frame bridge in text), \texttt{R} (computational Fact verified by primary replay and independent clean-room rebuild). Axiom codes: \texttt{0} (none), \texttt{P} (\texttt{[propext]}), \texttt{Q} (\texttt{[Quot.sound]}), \texttt{PQ} (\texttt{[propext, Quot.sound]}).}\label{tab:lean_crosswalk}\\
+\toprule
+Result & Submodule & Key Kernel Declarations & Status & Ax. \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\emph{Table~\ref{tab:lean_crosswalk} (continued).}}\\
+\toprule
+Result & Submodule & Key Kernel Declarations & Status & Ax. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\footnotesize\emph{Continued on next page.}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Thm.~\ref{thm:oddness} & \textsf{ParityMoments} & \id{even_pure_cubic_shrink}, \id{min_pure_cubic_length_odd} & K & PQ \\
+Lem.~\ref{lem:canonical_quotient} & \textsf{SelfDualEmbedding} & \id{all_ones_in_radical}, \id{canonical_quotient_puncture_independent}, \id{decomposable_has_radical} & K+T & PQ \\
+Thm.~\ref{thm:self_dual_embedding} & \textsf{SelfDualEmbedding}, \textsf{RectGaussian} & \id{self_dual_subspace_to_parity_set}, \id{parity_set_to_self_dual_embedding}, \id{op5_tight_iff_self_dual_d4}, \id{universal_d4_of_minimal_tight}, \id{minimal_parity_list_is_reduced}, \id{rank_nullity_rect} & K+T & PQ \\
+Prop.~\ref{prop:self_dual_slice_rank} & \textsf{SliceRankGriesmer} & \id{self_dual_contract_rank_formula}, \id{self_dual_contract_rank_saturation} & K & PQ \\
+Fact~\ref{fact:census}, Fact~\ref{fact:mw_insufficiency} & \textsf{WitnessCerts} & \id{cert_n6_D2}, \id{cert_n6_GF4}, \id{cert_n6_tri}, \id{cert_n7_G2_octonion}, \id{cert_n8_h18}, \id{cert_n8_i18_1}, \id{n8_f8_and_W_cross_ext_same_rank_hist}, \id{cert_n9_j20} & K+T & P, PQ \\
+Cor.~\ref{cor:golay} & \textsf{WitnessCerts} & \id{g22Code}, \id{cert_golay_g22_dmin_ge_6}, \id{cert_golay_g22_puncture_match}, \id{cert_n10_golay_g22_parity_set}, \id{G24Code}, \id{cert_golay_G24_dmin_ge_8}, \id{cert_golay_G24_puncture_match}, \id{cert_n11_golay_G24_parity_set} & K+T & PQ \\
+\addlinespace[2pt]
+Thm.~\ref{thm:line_cubic} & \textsf{LineCubicAllN} & \id{line_cubic_tight_all_n} & K+T & PQ \\
+Lem.~\ref{lem:slice_weight} & \textsf{SliceRankGriesmer}, \textsf{RectGaussian} & \id{wt_ge_rank_add_two}, \id{matRank_trans} & K+T & PQ \\
+Prop.~\ref{prop:macwilliams_n6_n7} & \textsf{SliceRankGriesmer} & \id{mod4_parity_dichotomy}, \id{code_krawtchouk_k1_zero}, \id{macwilliams_n6_a4_ge_10}, \id{macwilliams_n7_a4_ge_9} & K+T & PQ \\
+Thm.~\ref{thm:omega_n_defect} & \textsf{SliceRankGriesmer} & \id{griesmer_bound_f2}, \id{griesmerSum_exact_popCount}, \id{uniform_rank_2k_defect_exact}, \id{fieldTraceCubic_rank_ge_2k}, \id{fieldTraceCubic_defect_lower_bound}, \id{gf4_defect_lower_bound} & K+T & PQ \\
+Prop.~\ref{prop:triorthogonal_bridge} & \textsf{TriorthogonalBridge} & \id{iso3_iff_triorthogonal}, \id{iso2_iff_schur_sq_in_dual}, \id{iso2_iff_schur_sq_in_Cp}, \id{wt4_disjoint_in_2iso} & K+T & PQ \\
+\addlinespace[2pt]
+Thm.~\ref{thm:wire_rank} & \textsf{WireRankAndStrata} & \id{wire_rank_step}, \id{wireRankTrace_sound}, \id{rho_one_all_ranks_one} & K+T & PQ \\
+Lem.~\ref{lem:qomega_rigidity} & \textsf{Z8Ring}, \textsf{WireRankAndStrata} & \id{even_line_unit_sum_rigidity}, \id{odd_line_unit_sum_rigidity}, \id{classify_h2}, \id{classify_h3}, \id{h3_transfer_phase_law} & K+T & P, PQ \\
+Thm.~\ref{thm:stratum31_radical} & \textsf{WireRankAndStrata}, \textsf{OP4Witnesses} & \id{h3_k1_sharp_nu_bounds}, \id{h3_k1_general_joint_gram_bound}, \id{witnessB_exact_unitary} & K+T & P, PQ \\
+Lem.~\ref{lem:bucket_splice} & \textsf{BucketSplice} & \id{bucket_parities_all_odd}, \id{general_gadget_splice}, \id{bucket_splice_all_n}, \id{bucket_splice_pure_cubic_all_n} & K & PQ \\
+Thm.~\ref{thm:stratum31_strong} & \textsf{WireRankAndStrata} & \id{h3_strong_op4_k0_all_n}, \id{h3_strong_op4_k1_all_n}, \id{h3_strong_op4_k1_general_moments} & K+T & P, PQ \\
+\addlinespace[2pt]
+Prop.~\ref{prop:stratum41_56}, Lem.~\ref{lem:quad_splitting} & \textsf{Z8Ring}, \textsf{BucketSplice}, \textsf{QuadSplitting} & \id{classify_h4}, \id{h4_parity_counts}, \id{h4_case2_angle_law}, \id{affine_xor_shift_phasePoly}, \id{quad_split_rank2}, \id{quad_split_rank4}, \id{quad_split_rank_ge6}, \id{quad_product_splitting_all_n} & K+T & P, PQ \\
+Thms.~\ref{thm:stratum41_cases13}--\ref{thm:stratum41_k2} & \textsf{BucketSplice}, \textsf{QuadSplitting}, \textsf{WireRankAndStrata}, \textsf{OP4Witnesses} & \id{h4_nonconstant_affine_mod8_id}, \id{h4_hybrid_switch_mod8_id}, \id{case3_splice_all_n}, \id{k3_parity_obstruction_all_n}, \id{k2_deg4_cancel_cubic_all_n}, \id{bucket_splice_rank4_all_n}, \id{sylvester_rank_ineq}, \id{joint_gram_rank_bound}, \id{h4_case1_rank2k_sharp_nu_bound}, \id{h4_k2_joint_gram_surpluses}, \id{h4_k2_pf0_pf1_weak_op4_surpluses}, \id{h4_case1_a2_zero_strong_op4}, \id{h4_case2_k1_strong_op4}, \id{h4_k2_deg4_cancel_splice_all_n}, \id{h4_case3_strong_op4}, \id{witnessA_exact_unitary}, \id{witnessD_exact_unitary}, \id{witnessE_pf0_gen_clean_action}, \id{witnessF_pf0_pure_clean_action}, \id{witnessG_pf1_gen_clean_action}, \id{witnessH_pf1_pure_clean_action}, \id{witnessEFGH_c3_nu6_ranks} & K+T & P, PQ \\
+\addlinespace[2pt]
+Lem.~\ref{lem:seam_rank}, Thm.~\ref{thm:bipartite_rank1}, Cor.~\ref{cor:chi1} & \textsf{WireRankAndStrata}, \textsf{OP4Witnesses} & \id{seamRank}, \id{seamRank_symp_invariant}, \id{seamRank_le_hadamard_rank}, \id{seamRank_zero_iff}, \id{seamRank_one_hyperbolic_decomp}, \id{theorem4_commuting_pointwise}, \id{theorem4B_case_B1}, \id{theorem4B_case_B2_phase_law}, \id{witnessC_exact_unitary} & K+T & 0, P, PQ \\
+Fact~\ref{fact:ancilla_audit} & Replays & Exact $X$-first ($1{,}086$) and $Z$-first $1$-ancilla audits, $2$-ancilla AND, $(5,2)/(6,2)$ transfer, complete $1{,}040$-tensor $(3,1)$ RM census (Table~\ref{tab:replays}) & R & n/a \\
+\end{longtable}
+\endgroup
+
+Clarifications on \texttt{K+T} entries in Table~\ref{tab:lean_crosswalk}:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Lemma~\ref{lem:canonical_quotient} formalizes $\mathbf{1}_{2m}$ radical membership, puncture independence, and the implication from code decomposability to radical existence in \textsf{SelfDualEmbedding}. The converse splitting from a radical Schur multiplier remains textual.
+\item Theorem~\ref{thm:self_dual_embedding} kernel-proves both directions of the embedding at arbitrary $k \ge 0$, the exact $k = 0$ biconditional \id{op5_tight_iff_self_dual_d4}, and universal $d \ge 4$ for every tight realizing code (\id{universal_d4_of_minimal_tight}). Radical reduction $\delta(U_f) = \delta(U_{\bar{f}})$ and universal $d \ge 4$ for arbitrary realizing codes at minimal $k \ge 1$ remain textual.
+\item Facts~\ref{fact:census} and~\ref{fact:mw_insufficiency} kernel-verify every explicit non-degenerate orbit witness for $n \in \{6, 7, 8, 9\}$ and the $W_{\mathrm{cross,ext}}$ vs.\ $f_8$ rank-histogram coincidence in \textsf{WitnessCerts} (where the auxiliary evaluator \id{listRowRankAux} computes $\F_2$ row rank directly while equivalence to \id{matRank} remains textual), and full Pless-mass orbit exhaustion and rational simplex evaluation of $\flmw$ are replayed in Table~\ref{tab:replays}.
+\item Corollary~\ref{cor:golay} kernel-verifies minimum distances ($d \ge 6$ for $g_{22}$, $d \ge 8$ for $\mathcal{G}_{24}$), puncture-to-mask bit equality (\id{cert_golay_g22_puncture_match}, \id{cert_golay_G24_puncture_match}), tight parity sets ($|\mathcal{S}| = 21, 23$), and the general $w < 2d$ saturation theorem (\id{self_dual_contract_rank_saturation}), while the weight enumerator multiplicities of $g_{22}$ and $\mathcal{G}_{24}$ are replayed in \id{verify_tight_census_golay.py}.
+\item Theorem~\ref{thm:line_cubic} kernel-proves all $n \ge 5$ (zero radical and exact $2n + 1$ parity set) in \textsf{LineCubicAllN}, while the degenerate $n = 4$ and base $n = 3$ remarks remain textual.
+\item Lemma~\ref{lem:slice_weight} formalizes the exact rank inequality $\wt(Ya) \ge \rk T(a) + 2$ in \textsf{SliceRankGriesmer}, while cumulative weight-enumerator counting~\eqref{eq:weight_dominance} follows textually.
+\item Proposition~\ref{prop:macwilliams_n6_n7} kernel-proves the Mod-$4$ parity dichotomy, the first Krawtchouk identity \id{code_krawtchouk_k1_zero}, and the exact MacWilliams linear-system deductions \id{macwilliams_n6_a4_ge_10} and \id{macwilliams_n7_a4_ge_9}, while the general MacWilliams code-to-equations identities (including the $A_{12} = 1$ zero-row case) remain textual.
+\item Theorem~\ref{thm:omega_n_defect} formalizes the Griesmer bound, exact binary-digit-sum identity $g(k) = 7k + 1 - s_2(k)$, uniform rank-$2k$ defect bound, general \id{DivisionAlg} contraction rank $\ge 2k$ (\id{fieldTraceCubic_rank_ge_2k}), end-to-end defect lower bound (\id{fieldTraceCubic_defect_lower_bound}), and concrete $\F_4$ instantiation \id{gf4_defect_lower_bound} in \textsf{SliceRankGriesmer}. Existence of $\F_{2^k}$ for every $k \ge 1$ remains standard textbook algebra.
+\item Proposition~\ref{prop:triorthogonal_bridge} kernel-proves the triple-overlap, dual Schur-square, strict $\mathcal{C}_p$ Schur-square, and weight-$4$ disjointness equivalences in \textsf{TriorthogonalBridge}, while the dimension/$d \ge 4$ code-parameter packaging of \id{IsTriorthogonalCode} and reducedness of minimal parity matrices (\id{hred}) remain textual bridges.
+\item Theorems~\ref{thm:wire_rank}--\ref{thm:bipartite_rank1}, Lemmas~\ref{lem:qomega_rigidity} and~\ref{lem:seam_rank}, and Proposition~\ref{prop:stratum41_56} formalize wire-rank monotonicity, exact $\Z[\zeta_8]$ transfer classifications, Case-$2$ angle law, Dickson-rank splitting, nonconstant-affine and hybrid-switch mod-$8$ identities, $K_3$-parity obstruction, constructive Sylvester and joint Gram-rank inequalities (\id{joint_gram_rank_bound}), sharp radical bounds, splice constructions (pure-cubic and general outer moments), intrinsic ordered seam-rank invariance and rank-$1$ hyperbolic splitting, bipartite Case~A/B1/B2 algebraic laws, and all eight kernel-verified clean-input $\Z[\zeta_8]$ witness certificates (\id{witnessA}--\id{witnessH}) across \textsf{Z8Ring}, \textsf{BucketSplice}, \textsf{QuadSplitting}, \textsf{WireRankAndStrata}, and \textsf{OP4Witnesses}. Passage from arbitrary gate-level Clifford circuits to the path-sum and Bruhat normal forms, the $(\Phi, \lambda)$ radical-inclusion counting step feeding the \id{hnu} hypotheses, and the even-$t_0$ quotient step remain textual, and full $2^{n+a} \times 2^{n+a}$ matrix unitarity of the core witnesses is additionally checked in \id{verify_op4_z8_transfer.py}.
+\end{itemize}
+
+\subsection{Deterministic exact-arithmetic replays and clean-room Facts}\label{app:replays}
+
+Six standalone Python standard-library scripts (\id{int}, \id{fractions.Fraction}, zero floating-point acceptance checks, zero \id{assert} statements, executed under \texttt{PYTHONOPTIMIZE=1 python -B -X utf8 -W error}) verify all finite witnesses, exact rational MacWilliams--Shadow floors, and computational Facts~\ref{fact:census}, \ref{fact:mw_insufficiency}, and~\ref{fact:ancilla_audit}, with deterministic LF outputs frozen under \id{verification/frozen/} and aggregated in \id{verification/certificates/fact_summary.json}. An independent clean-room script \id{verification/independent/rebuild_facts.py} (zero imports from sibling verification scripts) independently recomputes all six Fact groups from first principles and recursively verifies 100\% of keys, types, and values against \id{fact_summary.json}. Table~\ref{tab:replays} summarizes the shipped replay suite.
+
+\begin{table}[tbp]
+\centering
+\caption{Deterministic exact-arithmetic verification suite in \texttt{verification/}. All $6$ scripts pass \texttt{run\_all.py {-}{-}verify} byte-for-byte against \texttt{verification/frozen/}, and \texttt{independent/rebuild\_facts.py} recursively matches 100\% of fields across all $6$ computational Facts.}\label{tab:replays}
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\linewidth}{@{}L{.33\linewidth}L{.24\linewidth}Y@{}}
+\toprule
+Script & Scope & Exact Verified Outcome \\
+\midrule
+\id{verify_self_dual_op5.py} & Fact~\ref{fact:census} ($n \le 7$), Thms.~\ref{thm:oddness}--\ref{thm:self_dual_embedding} & Pless mass certification ($2m = 8, \dots, 20$); all $20$ nonzero orbits ($n = 3, \dots, 7$; $n = 7$ sum $34{,}359{,}738{,}367$); exact $\delta$ and parity sets \\
+\id{verify_tight_census_golay.py} & Fact~\ref{fact:census} ($n = 8, 9$), Prop.~\ref{prop:self_dual_slice_rank}, Cor.~\ref{cor:golay}, Prop.~\ref{prop:triorthogonal_bridge} & All $13$ indecomposable self-dual codes ($2m \le 20$) injective; $n = 8$ ($2$) and $n = 9$ ($6$, incl.\ $j_{20}$) tight censuses; universal slice-rank check; Golay $g_{22}$ and $\mathcal{G}_{24}$ $\low = 0$ saturation ($1{,}023$ and $2{,}047$ cosets); exact $d_{16}^+/d_{20}^+$ Schur-square distributions \\
+\id{verify_line_cubic_and_defect.py} & Thms.~\ref{thm:line_cubic}, \ref{thm:omega_n_defect}, Prop.~\ref{prop:macwilliams_n6_n7}, Fact~\ref{fact:mw_insufficiency} & Line cubic $f_n$ ($n = 3, \dots, 30$); closed-form MacWilliams ($n = 6, 7$) and shadow necessity ($O_{7.10}$, $C^{(4)}$); exact rational $\flmw$ on $n \le 7$ ($9/9$ and $9/11$ exact); $W_{\mathrm{cross,ext}}$ spectral match; exact digit-sum $g(k) = 7k + 1 - s_2(k)$ ($k \le 499$) \\
+\id{verify_op4_z8_transfer.py} & Thm.~\ref{thm:wire_rank}, Lem.~\ref{lem:qomega_rigidity}, Prop.~\ref{prop:stratum41_56}, Thm.~\ref{thm:stratum41_k2} & Exact $\Z[\zeta_8]$ transfer censuses ($h = 2, 3, 4, 5$: $2, 4, 56, 240$ solutions); $4$-$T$ CCZ measurement diagnostic; all $5$ core unitary witnesses plus all $4$ sharp $n = 6$ $k = 2$ witnesses ($t = 16, 19, 18, 23$) \\
+\id{verify_op4_strata_splices.py} & Lems.~\ref{lem:bucket_splice}, \ref{lem:quad_splitting}, \ref{lem:seam_rank}, Thms.~\ref{thm:stratum31_radical}, \ref{thm:stratum31_strong}, \ref{thm:stratum41_cases13}, \ref{thm:stratum41_k2} & $19$ zero-shared-tail $t' = 16$ bucket-splice checks + glued $n = 15$; complete $1{,}040$-tensor $(3, 1)$ RM census ($\max = -4$) and sharp $(3, 1)$ $\fl + 4$ check; quadratic-product splitting ($1{,}890$ pairs at $n = 4$); Case-$3$ splice ($65{,}536$ at $n = 3$ + $100$ at $n = 6$); $K_3$-parity ($0/32{,}768$); rank-$4$ splice ($120$ trials); $60$ intrinsic seam-rank trials; $256$ Pauli-linearity checks \\
+\id{verify_op4_one_ancilla.py} & Fact~\ref{fact:ancilla_audit} & All $X$-first ($1{,}086$) and $Z$-first ($1{,}086$) non-commuting $1$-ancilla words ($t_{\mathrm{anc}} = 2, \dots, 7$, $\max(\delta - t_{\mathrm{anc}}) = -2$, $3{,}258$ total across all axes); basis-sensitivity check; $2$-ancilla joint AND ($\ge 8$); $(5, 2)$ and $(6, 2)$ $2$-wire transfer ($0$ exotic flats, normal-form set equality) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Reproduction commands}\label{app:repro}
+
+From the repository root, the full Lean kernel, axiom audit, exact replays, clean-room Fact rebuild, positional number gate, PDF structural self-test, and read-only deterministic PDF verification are reproduced below:
+{\small
+\begin{verbatim}
+cd lean/seamisotropy && lake build && lake env lean axcheck.lean
+cd ../..
+python -B -X utf8 verification/run_all.py --verify
+python -B -X utf8 verification/independent/rebuild_facts.py
+python -B -X utf8 paper/verify_paper_numbers.py --mutate
+python -B -X utf8 paper/build_paper.py --self-test
+python -B -X utf8 paper/build_paper.py --compile-only
+\end{verbatim}
+}

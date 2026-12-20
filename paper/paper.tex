@@ -1,0 +1,153 @@
+% Reproducible PDF metadata (omit timestamps and random trailer ID)
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\documentclass[11pt,a4paper]{article}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\PassOptionsToPackage{nopatch=footnote}{microtype}
+\usepackage[final,expansion=alltext,protrusion=true]{microtype}
+
+\usepackage[a4paper,textwidth=145mm,textheight=230mm,headheight=22pt,centering]{geometry}
+\linespread{1.06}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
+
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[section]{placeins}
+\usepackage{fancyhdr}
+\usepackage[
+  colorlinks=true,
+  linkcolor=navyink,
+  citecolor=navyink,
+  urlcolor=navyink,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  pdfstartview=Fit,
+  pdftitle={Self-Dual Code Classification of Cubic T-Count Floors and Measurement-Free Hadamard Seam Rigidity},
+  pdfauthor={Won Chul Yang}
+]{hyperref}
+
+% Editorial palette
+\definecolor{navyink}{HTML}{1B3A5C}
+\definecolor{slateink}{HTML}{4A5D73}
+\definecolor{tealink}{HTML}{1E6B7B}
+\definecolor{ochreink}{HTML}{9E5A14}
+\definecolor{crimsonink}{HTML}{8E2430}
+\definecolor{panelbg}{HTML}{F5F7FA}
+\definecolor{panelrule}{HTML}{C6D1DE}
+\definecolor{gridgray}{HTML}{D9E0E8}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slateink}Self-Dual Cubic $T$-Count Floors}
+\fancyhead[R]{\footnotesize\color{slateink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{panelrule}\leaders\hrule height \headrulewidth\hfill}}
+\setlist[enumerate]{beginpenalty=10000}
+\setlist[itemize]{beginpenalty=10000}
+\numberwithin{equation}{section}
+
+% Theorem environments (numbered by section)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Mathematical macros
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Res}{\mathrm{Res}_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qwlin}{\mathrm{qw}_{\mathrm{lin}}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\fl}{\mathrm{floor}}
+\newcommand{\flmw}{\mathrm{fl}_{\mathrm{MW}}}
+\newcommand{\DeltaOP}{\Delta_{\mathrm{OP5}}}
+\newcommand{\Nker}{N_{\mathrm{ker}}}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\Cliff}{\mathcal{C}}
+\newcommand{\Pauli}{\mathcal{P}}
+\urlstyle{same}
+\DeclareUrlCommand\id{%
+  \def\UrlFont{\ttfamily}%
+  \def\UrlBreaks{\do\_\do\/\do\.}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+
+% Table column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\thispagestyle{empty}
+
+\input{sections/00_title_abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.6em}
+
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_self_dual_op5}
+\input{sections/04_line_cubic_slice_rank}
+\input{sections/05_op4_wire_rank_stratum31}
+\input{sections/06_op4_stratum41}
+\input{sections/07_op4_chromatic_ancilla}
+\input{sections/08_scope_open}
+
+\appendix
+\input{sections/A_artifact_map}
+
+\FloatBarrier
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\end{document}

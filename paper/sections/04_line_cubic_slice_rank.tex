@@ -1,0 +1,212 @@
+\section[Line Cubics and Slice-Rank Obstructions]{Line Cubics, Slice-Rank Weight Obstructions, and Triorthogonal Subcodes}\label{sec:line_slice}
+
+In this section we resolve Mazumder's all-$n$ line-cubic conjecture, prove a general weight lower bound linking contraction ranks to linear coding theory, construct an explicit infinite family with linear tightness excess $\DeltaOP = \Omega(n)$, and establish the sharpened correspondence with linear quadratization width and triorthogonal subcodes.
+
+\subsection{All-\texorpdfstring{$n$}{n} tightness of the line cubic}\label{sec:line_cubic}
+
+Mazumder~\cite[Table~2]{Mazumder2026Supp} verified $\delta(U_{f_n}) = 2n + 1$ for the line cubic
+\begin{equation}\label{eq:line_cubic_def}
+f_n(x_0, \dots, x_{n-1}) = \sum_{i=0}^{n-3} x_i x_{i+1} x_{i+2}
+\end{equation}
+over $5 \le n \le 12$ and left the general all-$n$ case open.
+
+\begin{theorem}[All-$n$ tightness of the line cubic]\label{thm:line_cubic}
+For every integer $n \ge 3$, the line cubic $f_n$ satisfies $\delta(U_{f_n}) = 2\nu(U_{f_n}) + 1$. Specifically, $\nu(U_{f_4}) = 3$ with $\delta(U_{f_4}) = 7$, and for $n = 3$ and every $n \ge 5$, $f_n$ is non-degenerate ($\nu(U_{f_n}) = n$) and satisfies $\delta(U_{f_n}) = 2n + 1$.
+\end{theorem}
+
+\begin{proof}
+We first verify non-degeneracy for $n = 3$ and all $n \ge 5$. At $n = 3$, $f_3 = x_0 x_1 x_2$ is non-degenerate. At $n = 4$, $f_4 = (x_0 + x_3) x_1 x_2$ has one-dimensional radical $\langle e_0 + e_3 \rangle$, giving $\nu = 3$ and $\delta = 7$. For $n \ge 5$, let $w \in R(T_{f_n})$. For every $i \in \{0, \dots, n - 3\}$, the monomial $x_i x_{i+1} x_{i+2}$ is the unique term containing both $x_i$ and $x_{i+2}$, so $0 = T_{f_n}(w, e_i, e_{i+2}) = w_{i+1}$, forcing $w_1 = w_2 = \dots = w_{n-2} = 0$. Next, $0 = T_{f_n}(w, e_1, e_2) = w_0 + w_3 = w_0$ (using $w_3 = 0$ since $n \ge 5$) and $0 = T_{f_n}(w, e_{n-3}, e_{n-2}) = w_{n-4} + w_{n-1} = w_{n-1}$ (using $w_{n-4} = 0$ since $n \ge 5$). Thus $w = 0$ and $\nu(U_{f_n}) = n$. By~\eqref{eq:isotropy_floor_cubic}, $\delta(U_{f_n}) \ge 2n + 1$.
+
+To prove $\delta(U_{f_n}) \le 2n + 1$ for $n = 3$ and all $n \ge 5$, we construct by two-step induction a parity set $\mathcal{S}_n \subseteq \F_2^n \setminus \{0\}$ of size $2n + 1$ representing $U_{f_n}$ and satisfying the structural invariant
+\begin{equation}\label{eq:line_invariant}
+\{ e_0,\; e_0 \oplus e_1 \} \subseteq \mathcal{S}_n.
+\end{equation}
+For the base case $n = 3$, $\mathcal{S}_3 = \F_2^3 \setminus \{0\}$ has size $7$, represents $x_0 x_1 x_2$, and contains $\{e_0, e_0 \oplus e_1\}$.
+
+For the base case $n = 6$, write $f_6 = (x_0 + x_3) x_1 x_2 + (x_2 + x_5) x_3 x_4$. Let $\mathcal{S}_A = \operatorname{span}\{e_0 \oplus e_3, e_1, e_2\} \setminus \{0\}$ and $\mathcal{S}_B = \operatorname{span}\{e_2 \oplus e_5, e_3, e_4\} \setminus \{0\}$, each of size $7$. These two sets are disjoint because every vector in $\mathcal{S}_A$ has $x_4 = x_5 = 0$ and $(x_0, x_3) \in \{(0,0), (1,1)\}$, whereas every vector in $\mathcal{S}_B$ has $x_0 = x_1 = 0$, so their intersection lies in $\langle e_2 \rangle$ where neither $e_2$ belongs to $\mathcal{S}_B$. Their union $\mathcal{S}'_6 = \mathcal{S}_A \cup \mathcal{S}_B$ therefore has even size $14$, represents $U_{f_6}$, and contains $e_3 \in \mathcal{S}_B$ as well as $e_0 \oplus e_3, e_0 \oplus e_1 \oplus e_3 \in \mathcal{S}_A$. Translating $\mathcal{S}'_6$ by $v = e_3$ and removing $v \oplus v = 0$ preserves all moments of order $1, 2, 3$ by the calculation in Theorem~\ref{thm:oddness}, producing $\mathcal{S}_6 = (\mathcal{S}'_6 \oplus e_3) \setminus \{0\}$ of size $13$ containing $e_0 = (e_0 \oplus e_3) \oplus e_3$ and $e_0 \oplus e_1 = (e_0 \oplus e_1 \oplus e_3) \oplus e_3$.
+
+For the inductive step ($n = 5$ and all $n \ge 7$), assume $\mathcal{S}_{n-2}$ on variables $(x_2, \dots, x_{n-1})$ has size $2(n-2) + 1 = 2n - 3$, represents $f_{n-2}(x_2, \dots, x_{n-1})$, and contains $\{e_2, e_2 \oplus e_3\}$ by~\eqref{eq:line_invariant}. Set $u = e_0 \oplus e_3$ and write
+\[
+f_n(x_0, \dots, x_{n-1}) = (x_0 + x_3) x_1 x_2 + f_{n-2}(x_2, \dots, x_{n-1}).
+\]
+Let $\mathcal{S}_{\mathrm{CCZ}} = \operatorname{span}\{u, e_1, e_2\} \setminus \{0\}$ be the $7$-element parity set for $(x_0 + x_3) x_1 x_2$. Every element of $\mathcal{S}_{n-2}$ has coordinates $x_0 = x_1 = 0$, whereas the only element of $\mathcal{S}_{\mathrm{CCZ}}$ with $x_0 = x_1 = 0$ is $e_2$. Since $e_2 \in \mathcal{S}_{n-2}$, the symmetric difference $\mathcal{S}' = \mathcal{S}_{n-2} \triangle \mathcal{S}_{\mathrm{CCZ}}$ cancels $e_2$ and no other vector, so $\mathcal{S}'$ represents $U_{f_n}$ with even cardinality $(2n - 3) + 7 - 2 = 2n + 2$. Moreover, $\mathcal{S}'$ contains $v = e_2 \oplus e_3 \in \mathcal{S}_{n-2}$, $u \oplus e_2 = e_0 \oplus e_2 \oplus e_3 \in \mathcal{S}_{\mathrm{CCZ}}$, and $u \oplus e_1 \oplus e_2 = e_0 \oplus e_1 \oplus e_2 \oplus e_3 \in \mathcal{S}_{\mathrm{CCZ}}$. Translating $\mathcal{S}'$ by $v = e_2 \oplus e_3$ and dropping $v \oplus v = 0$ preserves all order-$\le 3$ moments (by Theorem~\ref{thm:oddness}), yields $\mathcal{S}_n = (\mathcal{S}' \oplus v) \setminus \{0\}$ of cardinality $2n + 1$, and maps $u \oplus e_2 \mapsto e_0$ and $u \oplus e_1 \oplus e_2 \mapsto e_0 \oplus e_1$, restoring~\eqref{eq:line_invariant}.
+\end{proof}
+
+\subsection{Slice-rank weight lemma, MacWilliams--Shadow floor, and \texorpdfstring{$\Omega(n)$}{Omega(n)} separation}\label{sec:slice_macwilliams}
+
+\begin{lemma}[Slice-rank weight lemma]\label{lem:slice_weight}
+Let $U_f$ be a non-degenerate pure-cubic gate on $n$ qubits with cubic moment tensor $T$. For any parity representation $Y \in \F_2^{t \times n}$ of $U_f$ with column code $\mathcal{C} = \im(Y) \subseteq \F_2^t$ and every nonzero $a \in \F_2^n \setminus \{0\}$,
+\begin{equation}\label{eq:slice_weight}
+\wt(Y a) \ge \rk_{\F_2} T(a) + 2 \ge 4.
+\end{equation}
+Consequently, the minimum distance of $\mathcal{C}$ satisfies $d(\mathcal{C}) \ge r_{\min}(f) + 2$ where $r_{\min}(f) = \min_{a \neq 0} \rk_{\F_2} T(a)$, and the weight enumerator of $\mathcal{C}$ satisfies the cumulative dominance bounds
+\begin{equation}\label{eq:weight_dominance}
+\sum_{j=2}^{r} A_{2j}(\mathcal{C}) \le \sum_{j=1}^{r-1} N_{2j}(f) \qquad (r \ge 2),
+\end{equation}
+in particular $A_4(\mathcal{C}) \le \low(f)$.
+\end{lemma}
+
+\begin{proof}
+Fix $a \in \F_2^n \setminus \{0\}$ and put $S = \supp(Ya) \subseteq \{1, \dots, t\}$ of cardinality $w = \wt(Ya)$. Because $\mathcal{C}$ is self-orthogonal, $w$ is even, and since $T$ is non-degenerate, $\rk T(a) \ge 2$. Every column $c_b$ of $Y$ satisfies $\langle Ya, c_b \rangle = 0$, so the restriction $c_b|_S$ lies in the $(w-1)$-dimensional even-weight subspace $E_w \subseteq \F_2^S$. The standard inner product on $E_w$ has radical $\langle \mathbf{1}_S \rangle$, hence rank $w - 2$ (for $w \ge 2$; if $w = 0$ then $Ya = 0$ contradicts $\ker Y \subseteq R = \{0\}$). Since
+\[
+T(a)_{bc} = \sum_{j=1}^t (Ya)_j (c_b)_j (c_c)_j = \langle c_b|_S,\, c_c|_S \rangle,
+\]
+the Gram matrix $T(a)$ factors through the bilinear pairing on $E_w / \langle \mathbf{1}_S \rangle$ of dimension $w - 2$. Thus $\rk_{\F_2} T(a) \le w - 2$, proving~\eqref{eq:slice_weight}. Because $Y$ is injective on $\F_2^n$, every codeword $Ya \in \mathcal{C}$ of weight at most $2r$ corresponds to a distinct nonzero vector $a$ with $\rk_{\F_2} T(a) \le 2r - 2$, yielding~\eqref{eq:weight_dominance}.
+\end{proof}
+
+Combining Lemma~\ref{lem:slice_weight} with the MacWilliams identities~\eqref{eq:macwilliams} gives direct algebraic obstructions to OP5 tightness without Reed--Muller decoding.
+
+\begin{proposition}[Mod-$4$ parity dichotomy and closed-form $n = 6, 7$ obstructions]\label{prop:macwilliams_n6_n7}
+Let $\mathcal{C}$ be any binary $[t, n]$ self-orthogonal linear code.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The map $u \mapsto (\wt(u) / 2) \bmod 2$ is a linear homomorphism $\mathcal{C} \to \F_2$, so $\sum_{k \ge 0} A_{4k}(\mathcal{C}) \in \{2^n, 2^{n-1}\}$.
+\item If $n = 6$, $t = 13$, and $d(\mathcal{C}) \ge 4$, then $A_4(\mathcal{C}) = 10 + 5 A_{12}(\mathcal{C}) \ge 10$. Hence every non-degenerate $n = 6$ pure-cubic gate with $\low(f) \le 9$ (both the triangle orbit $\low = 7$ and the $\F_4$ orbit $\low = 0$) satisfies $\delta(U_f) \ge 15$.
+\item If $n = 7$, $t = 15$, and $d(\mathcal{C}) \ge 4$, then $A_4(\mathcal{C}) = 3 A_{12}(\mathcal{C}) + 14 A_{14}(\mathcal{C}) \ge 9$. Hence every non-degenerate $n = 7$ pure-cubic gate with $\low(f) \le 8$ satisfies $\delta(U_f) \ge 17$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $u, v \in \mathcal{C}$, $\wt(u \oplus v) = \wt(u) + \wt(v) - 2 \wt(u \star v) \equiv \wt(u) + \wt(v) \pmod 4$ because $\wt(u \star v) \equiv \langle u, v \rangle = 0 \pmod 2$. Thus $\mathcal{C}_0 = \{ u \in \mathcal{C} : 4 \mid \wt(u) \}$ is a subspace of codimension $0$ or $1$ in $\mathcal{C}$, proving~(1).
+
+When $t = 2n + 1$, $\mathcal{C} \subseteq \mathcal{C}^\perp$ has codimension $1$ in $\mathcal{C}^\perp$ with $\mathbf{1}_t \in \mathcal{C}^\perp \setminus \mathcal{C}$, so $\mathcal{C}^\perp = \mathcal{C} \sqcup (\mathbf{1}_t \oplus \mathcal{C})$. Consequently $B_{2j} = A_{2j}$ and $B_{t - 2j} = A_{2j}$ for all $j$, with $A_0 = 1$ and $A_2 = 0$. For $(n, t) = (6, 13)$, solving the linear MacWilliams equations $B_s = A_s$ for $s \in \{0, 2, 4, 6\}$ using~\eqref{eq:macwilliams} yields
+\[
+A_4 = 10 + 5 A_{12}, \qquad A_6 = 28 + 4 A_{12}, \qquad A_8 = 21 - 6 A_{12}, \qquad A_{10} = 4 - 4 A_{12}.
+\]
+Since $A_{10} \ge 0$ and $A_{12} \ge 0$, we obtain $A_{12} \in \{0, 1\}$ and $A_4 \in \{10, 15\}$, so $A_4 \ge 10$. For $(n, t) = (7, 15)$, solving $B_s = A_s$ for $s \in \{0, 2, 4, 6\}$ yields
+\[
+A_4 = 3 A_{12} + 14 A_{14}, \qquad A_8 = 15 + 12 A_{12} + 34 A_{14}.
+\]
+Substituting into item~(1) gives $A_0 + A_4 + A_8 + A_{12} = 16 + 16 A_{12} + 48 A_{14} \in \{64, 128\}$, hence $A_{12} + 3 A_{14} \in \{3, 7\}$. Since $A_{12}, A_{14} \in \Z_{\ge 0}$, we have $A_4 = 3(A_{12} + 3 A_{14}) + 5 A_{14} \ge 9$. Applying Lemma~\ref{lem:slice_weight} ($A_4 \le \low(f)$) and Theorem~\ref{thm:oddness} finishes~(2) and~(3).
+\end{proof}
+
+More generally, for any non-degenerate pure-cubic gate $U_f$ on $n$ qubits, define the \emph{MacWilliams--Shadow LP floor} $\flmw(U_f)$ as the smallest odd integer $t \ge 2n + 1$ for which there exist nonnegative reals $A_{2j}$ ($2 \le j \le \lfloor t/2 \rfloor$) with $A_0 = 1$, $A_2 = 0$, $\sum_{j \ge 0} A_{2j} = 2^n$, satisfying the cumulative dominance inequalities~\eqref{eq:weight_dominance}, the Mod-$4$ parity dichotomy $\sum_k A_{4k} \in \{2^n, 2^{n-1}\}$, the dual constraints $B_1 = B_2 = 0$ (since a minimal parity matrix $Y$ has nonzero pairwise distinct rows, forcing $d(\mathcal{C}^\perp) \ge 3$), $B_s \ge 0$ ($0 \le s \le t$) with $B_{2j} \ge A_{2j}$ and $B_{t - 2j} \ge A_{2j}$ (since $\mathcal{C} \oplus \langle \mathbf{1}_t \rangle \subseteq \mathcal{C}^\perp$), and the shadow nonnegativity inequalities on the even-length extension $L = t + 1$:
+\begin{equation}\label{eq:shadow_lp}
+S_s := \frac{1}{2^{n+1}} \sum_{j=0}^{\lfloor t/2 \rfloor} A_{2j} \Bigl[ (-1)^j K_s(2j; L) + (-1)^{L/2 - j} K_s(L - 2j; L) \Bigr] \ge 0 \qquad (0 \le s \le L).
+\end{equation}
+To verify~\eqref{eq:shadow_lp} for any minimal $[t, n]$ self-orthogonal column code $\mathcal{C} = \im(Y)$, adjoin one zero coordinate and $\mathbf{1}_L$ to form the $[L, n+1]$ even self-orthogonal code $D = (\mathcal{C}, 0) \oplus \langle \mathbf{1}_L \rangle$, whose weight enumerator is $E_{2j} = A_{2j} + A_{L - 2j}$ (with $A_k = 0$ for $k > t$). By Proposition~\ref{prop:macwilliams_n6_n7}(1), $u \mapsto (\wt(u)/2) \bmod 2$ is a linear character on $D$ with kernel $D_0 = \{u \in D : 4 \mid \wt(u)\}$. If $D = D_0$, then $S_s = B_s(D) \ge 0$. Otherwise $[D : D_0] = 2$, and the MacWilliams transform of $D_0$ yields $B_s(D_0) = B_s(D) + S_s$, where $S_s = |\{v \in D_0^\perp \setminus D^\perp : \wt(v) = s\}| \ge 0$ counts the odd-half-weight shadow coset~\cite{ConwaySloane1990}. For a degenerate pure-cubic gate $U_f$ with radical $R$, we define $\flmw(U_f) := \flmw(U_{\bar{f}})$ on the reduced space $\F_2^n / R$.
+
+\begin{fact}[Power and spectral insufficiency of $\flmw$]\label{fact:mw_insufficiency}
+Exact rational linear programming confirms that $\flmw(U_f) = \delta(U_f)$ on all $9$ nonzero orbits for $n \le 6$ and on $9$ of the $11$ nonzero orbits at $n = 7$ (including $\flmw = \delta = 19$ for the $G_2(2)$ octonion $3$-form $O_{7.10}$, Table~\ref{tab:n7_atlas}). At $n = 8$, the non-degenerate cubic
+\begin{equation}\label{eq:w_cross_ext}
+W_{\mathrm{cross,ext}}(x) = x_0 x_1 x_2 + x_0 x_3 x_4 + x_1 x_5 x_6 + x_3 x_5 x_7
+\end{equation}
+has exact contraction-rank spectrum $\{2:9, 4:102, 6:144\}$ and $\flmw(W_{\mathrm{cross,ext}}) = 17$, matching the tight line cubic $f_8$ ($h_{18}$) identically, yet $W_{\mathrm{cross,ext}}$ is isomorphic to neither $h_{18}$ nor $i_{18,1}$ (its $\alpha_2$ plane count separates it from both), so $\delta(W_{\mathrm{cross,ext}}) \ge 19$ by Theorem~\ref{thm:self_dual_embedding}.
+\end{fact}
+
+Fact~\ref{fact:mw_insufficiency} proves that no invariant depending solely on the contraction-rank histogram can characterize OP5 across all $n$. Mazumder~\cite[Remark~47]{Mazumder2026} noted that finite-field multiplication tensors should exhibit slice-rank obstructions beyond the isotropy floor. Pairing Lemma~\ref{lem:slice_weight} with the Griesmer bound~\cite{Griesmer1960} turns the field-trace family into an unconditional quantitative theorem establishing linear excess with an exact binary-digit-sum formula.
+
+\begin{theorem}[Infinite $\Omega(n)$ strict-defect family with exact digit-sum bound]\label{thm:omega_n_defect}
+For every integer $k \ge 1$, let $n = 3k$ and define the field-trace cubic on $(X, Y, Z) \in (\F_{2^k})^3 \cong \F_2^{3k}$ by
+\begin{equation}\label{eq:field_trace_cubic}
+C^{(k)}(X, Y, Z) = \Tr_{\F_{2^k}/\F_2}(X Y Z).
+\end{equation}
+Then $C^{(k)}$ is non-degenerate with uniform contraction rank $\rk_{\F_2} T_{C^{(k)}}(v) = 2k$ for every nonzero $v \in \F_2^{3k} \setminus \{0\}$. Writing $s_2(k)$ for the binary digit sum (population count) of $k$, its Griesmer sum evaluates in closed form to
+\begin{equation}\label{eq:griesmer_exact}
+g(k) := \sum_{i=0}^{3k-1} \left\lceil \frac{2k + 2}{2^i} \right\rceil = 7k + 1 - s_2(k),
+\end{equation}
+and its exact $T$-count and tightness excess obey
+\begin{align}
+\delta\bigl(U_{C^{(k)}}\bigr) &\ge \mathrm{odd}\bigl(g(k)\bigr) = \mathrm{odd}\bigl(7k + 1 - s_2(k)\bigr), \label{eq:griesmer_delta} \\
+\DeltaOP\bigl(U_{C^{(k)}}\bigr) &\ge 2\left\lceil \frac{k - s_2(k)}{2} \right\rceil \ge k - s_2(k), \label{eq:griesmer_excess}
+\end{align}
+where $\mathrm{odd}(N) = N$ if $N$ is odd and $N + 1$ if $N$ is even. In particular, $\DeltaOP(U_{C^{(k)}}) = \Omega(n)$.
+\end{theorem}
+
+\begin{proof}
+Fix any nonzero $v = (X_0, Y_0, Z_0) \in (\F_{2^k})^3 \setminus \{0\}$. The contraction $T_{C^{(k)}}(v)$ evaluates on $(X_1, Y_1, Z_1), (X_2, Y_2, Z_2)$ as
+\[
+\Tr_{\F_{2^k}/\F_2}\bigl(X_0 (Y_1 Z_2 + Y_2 Z_1) + Y_0 (X_1 Z_2 + X_2 Z_1) + Z_0 (X_1 Y_2 + X_2 Y_1)\bigr).
+\]
+By symmetry of the three registers, assume $X_0 \neq 0$. A vector $(X_1, Y_1, Z_1)$ lies in $\ker T_{C^{(k)}}(v)$ if and only if for all $(X_2, Y_2, Z_2)$,
+\[
+\Tr\bigl(X_2 (Y_0 Z_1 + Z_0 Y_1) + Y_2 (X_0 Z_1 + Z_0 X_1) + Z_2 (X_0 Y_1 + Y_0 X_1)\bigr) = 0.
+\]
+Non-degeneracy of the trace pairing on $\F_{2^k}$ gives $X_0 Y_1 = Y_0 X_1$ and $X_0 Z_1 = Z_0 X_1$, which forces $(X_1, Y_1, Z_1) = (X_1 / X_0) \cdot (X_0, Y_0, Z_0)$. Thus $\ker T_{C^{(k)}}(v) = \F_{2^k} \cdot v$ has $\F_2$-dimension $k$, so $\rk_{\F_2} T_{C^{(k)}}(v) = 3k - k = 2k$ identically for every $v \neq 0$. In particular, $R = \{0\}$ and $\nu = 3k$.
+
+Let $Y \in \F_2^{t \times 3k}$ be a minimal parity representation of $U_{C^{(k)}}$, so $t = \delta(U_{C^{(k)}})$ is odd by Theorem~\ref{thm:oddness}. By Lemma~\ref{lem:slice_weight}, the column code $\mathcal{C} = \im(Y)$ is a binary $[t, 3k, d_{\min}]$ linear code with $d_{\min} \ge 2k + 2$. Applying the Griesmer bound~\cite{Griesmer1960} (proved by iterating residual codes $[t - d_{\min}, \dim - 1, \ge \lceil d_{\min}/2 \rceil]$ across all $3k$ dimensions) gives $t \ge g(k)$, and oddness of $t$ strengthens this to $t \ge \mathrm{odd}(g(k))$.
+
+To evaluate $g(k)$ exactly, observe that for every integer $m \ge 1$ and every $i \ge 0$, $\lceil (m + 1) / 2^i \rceil = 1 + \lfloor m / 2^i \rfloor$. Taking $m = 2k + 1$ and noting that $2k + 1 < 2^{3k}$ for all $k \ge 1$ (so $\lfloor (2k + 1)/2^i \rfloor = 0$ for all $i \ge 3k$), Legendre's binary-sum identity $\sum_{i \ge 0} \lfloor m / 2^i \rfloor = 2m - s_2(m)$ yields
+\[
+g(k) = \sum_{i=0}^{3k-1} \left(1 + \left\lfloor \frac{2k + 1}{2^i} \right\rfloor\right)
+= 3k + 2(2k + 1) - s_2(2k + 1) = 7k + 1 - s_2(k),
+\]
+using $s_2(2k + 1) = s_2(k) + 1$. This proves~\eqref{eq:griesmer_exact} and~\eqref{eq:griesmer_delta}. Subtracting the isotropy floor $6k + 1$ gives
+\[
+\DeltaOP\bigl(U_{C^{(k)}}\bigr) \ge \mathrm{odd}\bigl(7k + 1 - s_2(k)\bigr) - (6k + 1) = 2\left\lceil \frac{k - s_2(k)}{2} \right\rceil \ge k - s_2(k). \qedhere
+\]
+\end{proof}
+
+Figure~\ref{fig:griesmer_separation} plots the certified Griesmer lower bound of Theorem~\ref{thm:omega_n_defect} against the isotropy floor $6k + 1$ across $1 \le k \le 16$. At $k = 2$ ($n = 6$), $C^{(2)}$ is the $\F_4$ orbit $O_{6.3}$ ($\delta = 17$, $\flmw = 17$, Griesmer $= 15$). At $k = 3$ ($n = 9$), $\fl = 19$ and $\mathrm{odd}(g(3)) = \flmw = 21$. At $k = 4$ ($n = 12$), $\fl = 25$, $\mathrm{odd}(g(4)) = 29$, and $\flmw = 31$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.6cm,
+  height=5.8cm,
+  xlabel={Field degree $k$ (qubit count $n = 3k$)},
+  ylabel={$T$-count lower bound},
+  xmin=1, xmax=16,
+  ymin=0, ymax=135,
+  xtick={1,2,4,6,8,10,12,14,16},
+  ytick={0,25,50,75,100,125},
+  grid=major,
+  grid style={gridgray},
+  legend pos=north west,
+  legend style={font=\footnotesize, draw=panelrule, fill=white},
+  label style={font=\small},
+  tick label style={font=\footnotesize}
+]
+\addplot[color=navyink, thick, mark=*, mark size=1.8pt] coordinates {
+  (1,7) (2,15) (3,21) (4,29) (5,35) (6,41) (7,47) (8,57)
+  (9,63) (10,69) (11,75) (12,83) (13,89) (14,97) (15,103) (16,113)
+};
+\addlegendentry{Griesmer odd bound $\mathrm{odd}(g(k))$}
+
+\addplot[color=ochreink, thick, dashed, mark=square*, mark size=1.6pt] coordinates {
+  (1,7) (2,13) (3,19) (4,25) (5,31) (6,37) (7,43) (8,49)
+  (9,55) (10,61) (11,67) (12,73) (13,79) (14,85) (15,91) (16,97)
+};
+\addlegendentry{Isotropy floor $6k + 1$}
+
+\addplot[color=crimsonink, only marks, mark=diamond*, mark size=2.6pt] coordinates {
+  (1,7) (2,17) (3,21) (4,31)
+};
+\addlegendentry{Exact $\flmw(C^{(k)})$ ($k \le 4$)}
+
+\node[font=\scriptsize, text=navyink, anchor=south east] at (axis cs:15.8,118) {$\DeltaOP \ge 16$ at $k = 16$};
+\end{axis}
+\end{tikzpicture}
+\caption{Linear separation between the certified Griesmer lower bound of Theorem~\ref{thm:omega_n_defect} and Mazumder's isotropy floor $6k + 1$ for the field-trace family $C^{(k)}(X, Y, Z) = \Tr_{\F_{2^k}/\F_2}(XYZ)$ ($n = 3k$, $1 \le k \le 16$), with exact $\flmw$ values at $k = 1, 2, 3, 4$ ($7, 17, 21, 31$).}\label{fig:griesmer_separation}
+\end{figure}
+
+\subsection{Triorthogonal subcodes and Schur-square containment}\label{sec:triorthogonal_bridge}
+
+In Companion~23~\cite[Theorem~3.1]{Yang23}, the linear quadratization width $\qwlin(f) = n - \alpha_3(f)$ of a cubic Boolean form $f$ was characterized by the maximum dimension $\alpha_3(f)$ of a $3$-isotropic subspace $V \le \F_2^n$ on which $T_f|_{V^3} = 0$. Call $W \le \F_2^n$ a $2$-isotropic plane if $T_f(W, W, \F_2^n) = 0$, with maximum dimension $\alpha_2(f)$. Under any parity representation $Y \in \F_2^{t \times n}$, these geometric invariants translate directly into triorthogonality~\cite{BravyiHaah2012,NezamiHaah2022} and Schur-square containment inside the column code $\mathcal{C} = \im(Y)$.
+
+\begin{proposition}[Triorthogonal subcodes and sharpened floor Schur-square dictionary]\label{prop:triorthogonal_bridge}
+Let $U_f$ be a non-degenerate pure-cubic gate on $n$ qubits with parity representation $Y \in \F_2^{t \times n}$ and column code $\mathcal{C} = \im(Y) \subseteq \F_2^t$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item A subspace $V \le \F_2^n$ satisfies $T_f|_{V^3} = 0$ if and only if $Y(V) \le \mathcal{C}$ is a binary triorthogonal $[t, \dim V, \ge 4]$ subcode (meaning every pair of vectors in $Y(V)$ is orthogonal and every triple has even triple overlap). Hence $\alpha_3(f) = n - \qwlin(f)$ equals the maximum dimension of a triorthogonal subcode of $\mathcal{C}$.
+\item A subspace $W \le \F_2^n$ satisfies $T_f(W, W, \F_2^n) = 0$ if and only if its Schur square $Y(W)^{\star 2} = \operatorname{span}\{ (Yu) \star (Yv) : u, v \in W \}$ is contained in $\mathcal{C}^\perp$.
+\item When $t = 2n + 1$, let $\widetilde{\mathcal{C}}$ be the $[2n + 2, n + 1, \ge 4]$ self-dual extension from Theorem~\ref{thm:self_dual_embedding} with shortened code $\mathcal{C}_p \cong \mathcal{C}$. Then $T_f(W, W, \F_2^n) = 0$ holds if and only if
+\begin{equation}\label{eq:schur_strict}
+Y(W)^{\star 2} \subseteq \mathcal{C},
+\end{equation}
+and any two distinct weight-$4$ codewords in $Y(W)$ have disjoint supports.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $Y$ is injective on $\F_2^n$ and $\mathcal{C}$ is self-orthogonal with $d(\mathcal{C}) \ge 4$ by Lemma~\ref{lem:slice_weight}, for all $u, v, w \in \F_2^n$ we have
+\[
+T_f(u, v, w) = \sum_{j=1}^t (Yu)_j (Yv)_j (Yw)_j = \langle (Yu) \star (Yv),\, Yw \rangle \pmod 2.
+\]
+Hence $T_f|_{V^3} = 0$ holds if and only if every triple in $Y(V)$ has even triple overlap, which together with self-orthogonality of $\mathcal{C}$ is the definition of a triorthogonal code~\cite{BravyiHaah2012}, proving~(1). Similarly, $T_f(W, W, \F_2^n) = 0$ holds if and only if $(Yu) \star (Yv)$ is orthogonal to every $Yw \in \mathcal{C}$, proving~(2).
+
+For~(3), when $t = 2n + 1$, $\mathcal{C}^\perp = \mathcal{C} \oplus \langle \mathbf{1}_t \rangle$. Every $u, v \in W$ gives $Yu, Yv \in \mathcal{C}$, so $\wt((Yu) \star (Yv)) \equiv \langle Yu, Yv \rangle = 0 \pmod 2$. Every vector in $\mathcal{C}$ has even weight, whereas every vector in $\mathbf{1}_t \oplus \mathcal{C}$ has odd weight because $t = 2n + 1$ is odd. Therefore $(Yu) \star (Yv) \in \mathcal{C}^\perp$ must lie strictly inside $\mathcal{C}$, establishing~\eqref{eq:schur_strict}. If $c, c' \in Y(W)$ are distinct weight-$4$ codewords, then $c \star c' \in \mathcal{C}$ has even weight strictly less than $4$ (since $c \neq c'$). Because $d(\mathcal{C}) \ge 4$, we must have $c \star c' = 0$, meaning $\supp(c) \cap \supp(c') = \varnothing$.
+\end{proof}
+
+Proposition~\ref{prop:triorthogonal_bridge}(3) explains the non-monotonicity observed in Table~\ref{tab:n7_atlas}: $O_{7.7}$ has $\low = 7$ and $15$ distinct $3$-dimensional $2$-isotropic planes yet obeys $\delta = 19$, whereas $O_{7.11}$ has $\low = 3$ and a single $3$-dimensional $2$-isotropic plane yet obeys $\delta = 17$. Across the $13$ indecomposable self-dual codes for $2m \le 20$, $11$ satisfy $\dim(Y(W)^{\star 2}) = \dim W$ on every optimal $2$-isotropic plane $W$. The two exceptions are $d_{16}^+$ ($105$ optimal $3$-planes of Schur-square dimension $3$ and $30$ of dimension $6$, realized by duplicated $[7, 3, 4]$ simplex subcodes) and $d_{20}^+$ ($945$ optimal $4$-planes of Schur-square dimension $4$ and $1{,}350$ of dimension $7$).
+
+\FloatBarrier

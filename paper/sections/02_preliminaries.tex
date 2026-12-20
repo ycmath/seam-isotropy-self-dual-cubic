@@ -1,0 +1,120 @@
+\section{Preliminaries}\label{sec:prelim}
+
+Let $\omega = e^{i\pi/4} = \zeta_8$, so $T = \mathrm{diag}(1, \omega)$, $S = T^2 = \mathrm{diag}(1, i)$, and $Z = T^4 = \mathrm{diag}(1, -1)$. For $x, y \in \F_2^n$, write $y \cdot x = \bigoplus_{i=1}^n y_i x_i \in \{0, 1\} \subset \Z$, and write $\langle u, v \rangle = \sum_{j=1}^t u_j v_j \bmod 2$ for the standard $\F_2$ bilinear pairing on $\F_2^t$. Table~\ref{tab:notation} collects the principal symbols used throughout the paper.
+
+\subsection{Phase polynomials, moments, and the isotropy floor}\label{sec:prelim_moments}
+
+Every diagonal third-level Clifford-hierarchy unitary $U \in \Cliff_3$ on $n$ qubits~\cite{CuiGottesmanKrishna2017}, normalized by a global scalar phase so that $U|0^n\rangle = \omega^{\phi_0}|0^n\rangle$ ($\phi_0 \in \Z_8$), acts on computational basis states $|x\rangle$ ($x \in \F_2^n$) as $U|x\rangle = \omega^{\phi(x)} |x\rangle$, where the phase polynomial $\phi : \F_2^n \to \Z_8$ admits an expansion
+\begin{equation}\label{eq:phase_poly}
+\phi(x) \equiv \phi_0 + \sum_{y \in \F_2^n \setminus \{0\}} \alpha_y (y \cdot x) \pmod 8, \qquad \alpha_y \in \Z_8.
+\end{equation}
+The odd count of a representation $(\alpha_y)$ is the number of nonzero parities $y$ with $\alpha_y \equiv 1 \pmod 2$. Modulo diagonal Cliffords ($S, Z, \mathrm{CZ}$) and global phase, the residue $\Res(U) = (\alpha_y \bmod 2)_{y \neq 0} \in \F_2^{2^n - 1}$ is determined up to codewords of the punctured Reed--Muller code $\RM(n-4, n)^*$~\cite{AmyMosca2019}. The exact minimum Hadamard-free $\{\mathrm{CNOT}, T\}$ $T$-count (counting $T$ and $T^\dagger$ equally, with diagonal Cliffords free) is therefore
+\begin{equation}\label{eq:delta_def}
+\delta(U) = \operatorname{dist}\bigl(\Res(U),\, \RM(n-4, n)^*\bigr).
+\end{equation}
+By Mazumder~\cite[Corollary~13]{Mazumder2026}, clean ancillas without internal Hadamards cannot reduce the $T$-count below $\delta(U)$.
+
+For a parity multiset $\mathcal{S}$ of vectors in $\F_2^n \setminus \{0\}$ and any subset $A \subseteq \{1, \dots, n\}$, the order-$|A|$ moment is
+\begin{equation}\label{eq:moment_def}
+M_A(\mathcal{S}) = \bigl|\{ y \in \mathcal{S} : A \subseteq \supp(y) \}\bigr| \bmod 2 \in \F_2.
+\end{equation}
+For $1 \le |A| \le 3$, $M_A(\mathcal{S})$ depends only on the gate $U$ modulo diagonal Cliffords, denoted $M_A(U)$, and $\delta(U)$ equals the minimum cardinality $|\mathcal{S}|$ of a parity set $\mathcal{S} \subseteq \F_2^n \setminus \{0\}$ matching $M_A(U)$ for all $1 \le |A| \le 3$~\cite[Fact~15]{Mazumder2026}. Expanding $\phi(x) \equiv \sum_{0 \le |A| \le 3} \phi_A \prod_{a \in A} x_a \pmod 8$ via the identity $y \cdot x = \sum_{\varnothing \neq A \subseteq \supp(y)} (-2)^{|A|-1} \prod_{a \in A} x_a$ over $\Z$ shows that $2^{|A|-1}$ divides $\phi_A$ in $\Z_8$ and
+\begin{equation}\label{eq:mobius_moment}
+M_A(U) = \left(\frac{\phi_A}{2^{|A|-1}}\right) \bmod 2 \qquad (1 \le |A| \le 3).
+\end{equation}
+
+\begin{definition}[Pure-cubic gate, moment tensors, and radicals]\label{def:moments_radicals}
+Let $U \in \Cliff_3$ be a diagonal $n$-qubit gate with moments $M_A(U)$ ($1 \le |A| \le 3$).
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The quadratic moment matrix $Q = Q(U) \in \F_2^{n \times n}$ has diagonal entries $Q_{aa} = M_{\{a\}}(U)$ and off-diagonal entries $Q_{ab} = M_{\{a,b\}}(U)$ ($a \neq b$), with rank $r = \rk_{\F_2}(Q)$.
+\item The alternating cubic moment tensor $T = T(U)$ is the alternating symmetric $3$-tensor on $\F_2^n$ with $T_{abc} = M_{\{a,b,c\}}(U)$ for pairwise distinct $a, b, c$ and $T_{abc} = 0$ whenever two indices coincide. For $w \in \F_2^n$, the alternating slice $T(w) \in \F_2^{n \times n}$ has entries $T(w)_{bc} = \sum_{a=1}^n w_a T_{abc}$.
+\item The full moment slice $\mathcal{M}_U(w) \in \F_2^{n \times n}$ has entries $\mathcal{M}_U(w)_{pq} = \sum_{a=1}^n w_a M_{\{a,p,q\}}(U)$ for all $p, q \in \{1, \dots, n\}$ (using set union $\{a, p, q\}$), so $\mathcal{M}_U(w)_{pp} = (Qw)_p$ and $\mathcal{M}_U(w)_{pq} = T(w)_{pq} + (w_p + w_q) Q_{pq}$ for $p \neq q$. For any parity matrix $Y \in \F_2^{t \times n}$ representing $U$, $\mathcal{M}_U(w) = \mathcal{M}_Y(w) := Y^\top \mathrm{diag}(Yw) Y$.
+\item The cubic radical is $R = \{ w \in \F_2^n : T(w) = 0 \}$ of dimension $d = \dim_{\F_2} R$. The full moment radical is $R^* = \{ w \in \F_2^n : \mathcal{M}_U(w) = 0 \}$ of dimension $d^* = \dim_{\F_2} R^*$.
+\item The gate $U$ is pure-cubic if $Q(U) = 0$, equivalently $U = U_f$ with $U_f|x\rangle = (-1)^{f(x)}|x\rangle = \omega^{4 f(x)}|x\rangle$ modulo diagonal Cliffords for a cubic Boolean form $f \in \RM(3, n) / \RM(2, n)$. It is non-Clifford pure-cubic if $Q(U) = 0$ and $T(U) \neq 0$, and non-degenerate if $d = 0$.
+\end{enumerate}
+\end{definition}
+
+For every diagonal $\Cliff_3$ gate $U$, Mazumder~\cite[Proposition~28]{Mazumder2026} proved that the Pauli-$X$ shift group $\mathcal{A} = \{ a \in \F_2^n : X^a U X^a \propto U P \text{ for diagonal Pauli } P \}$ coincides with $R^*$, so the unitary stabilizer nullity~\cite{Beverland2020,JiangWang2023} equals $\nu(U) = n - d^*$. Let $Y \in \F_2^{t \times n}$ have rows given by a parity representation $\mathcal{S} = \{y_1, \dots, y_t\}$ and column space $\mathcal{C} = \im(Y) \subseteq \F_2^t$. Because $Y^\top Y = Q$ and $\ker Y \subseteq R^*$, the isotropy dimension $\dim(\mathcal{C} \cap \mathcal{C}^\perp) = \rk(Y) - r \le t - \rk(Y)$ yields the general isotropy floor~\cite[Theorem~25]{Mazumder2026}
+\begin{equation}\label{eq:isotropy_floor_gen}
+\delta(U) \ge \fl(U) := 2\nu(U) - r \ge \nu(U).
+\end{equation}
+For a non-Clifford pure-cubic gate ($Q = 0$, $r = 0$, $R^* = R$, $d^* = d < n$), $\mathcal{C}$ is self-orthogonal ($\mathcal{C} \subseteq \mathcal{C}^\perp$) with $\mathbf{1}_t \in \mathcal{C}^\perp$. Either $\mathbf{1}_t \notin \mathcal{C}$, in which case $\dim(\mathcal{C} \oplus \langle \mathbf{1}_t \rangle) = \rk(Y) + 1 \le t - \rk(Y)$ gives $t \ge 2\rk(Y) + 1 \ge 2\nu(U) + 1$, or $\mathbf{1}_t \in \mathcal{C}$, in which case choosing $w \in \F_2^n$ with $Yw = \mathbf{1}_t$ gives $\mathcal{M}_Y(w) = Y^\top Y = Q = 0$ so $w \in R \setminus \ker Y$, forcing $\rk(Y) \ge \nu(U) + 1$ and $t \ge 2\rk(Y) \ge 2\nu(U) + 2$. In both cases we recover the sharpened pure-cubic floor~\cite[Theorem~22 and Corollary~23]{Mazumder2026}:
+\begin{equation}\label{eq:isotropy_floor_cubic}
+\delta(U_f) \ge \fl(U_f) := 2\nu(U_f) + 1.
+\end{equation}
+For every non-Clifford pure-cubic gate $U_f$, we define the OP5 tightness excess as
+\begin{equation}\label{eq:delta_op5}
+\DeltaOP(U_f) := \delta(U_f) - (2\nu(U_f) + 1) \ge 0.
+\end{equation}
+A non-Clifford pure-cubic gate is tight if $\DeltaOP(U_f) = 0$ and strict if $\DeltaOP(U_f) > 0$. We also define the contraction-rank counts
+\begin{equation}\label{eq:rank_counts}
+N_{2r}(f) := \bigl|\{ a \in \F_2^n \setminus \{0\} : \rk_{\F_2} T(a) = 2r \}\bigr|, \qquad
+\low(f) := N_0(f) + N_2(f).
+\end{equation}
+Since $T(a)$ is alternating over $\F_2$, $\rk_{\F_2} T(a)$ is always even. On non-degenerate cubics ($N_0(f) = 0$), $\low(f) = N_2(f)$ counts nonzero directions whose contraction has rank $2$.
+
+\subsection{Self-dual binary codes and quadratic normal forms}\label{sec:prelim_codes}
+
+A binary linear $[N, k, d_{\min}]$ code $\mathcal{C} \subseteq \F_2^N$ is self-orthogonal if $\mathcal{C} \subseteq \mathcal{C}^\perp$, and self-dual if $\mathcal{C} = \mathcal{C}^\perp$ (requiring $N = 2m$ even and $k = m$). Every self-dual code contains the all-ones vector $\mathbf{1}_{2m}$ and consists solely of even-weight vectors. A self-dual code $\widetilde{\mathcal{C}}$ is decomposable if there is a nontrivial coordinate partition $\{1, \dots, 2m\} = I_1 \sqcup I_2$ such that $\widetilde{\mathcal{C}} = \widetilde{\mathcal{C}}_1 \oplus \widetilde{\mathcal{C}}_2$ with each $\widetilde{\mathcal{C}}_i$ supported on $I_i$; otherwise $\widetilde{\mathcal{C}}$ is indecomposable. By the Pless mass formula~\cite{Pless1972,PlessSloane1975}, the sum over all permutation-equivalence classes of $[2m, m]$ self-dual codes satisfies
+\begin{equation}\label{eq:pless_mass}
+\sum_{[\widetilde{\mathcal{C}}]} \frac{(2m)!}{|\mathrm{Aut}(\widetilde{\mathcal{C}})|} = \prod_{i=1}^{m-1} (2^i + 1).
+\end{equation}
+For any binary linear $[t, k]$ code $\mathcal{C}$ with weight enumerator $A_j(\mathcal{C}) = |\{ u \in \mathcal{C} : \wt(u) = j \}|$, the MacWilliams identities~\cite[Chapter~5]{MacWilliamsSloane1977} express the dual weight enumerator $B_s = A_s(\mathcal{C}^\perp)$ as
+\begin{equation}\label{eq:macwilliams}
+B_s = 2^{-k} \sum_{j=0}^t A_j(\mathcal{C}) K_s(j; t), \qquad
+K_s(j; t) = \sum_{u=0}^s (-1)^u \binom{j}{u} \binom{t - j}{s - u}.
+\end{equation}
+
+For any quadratic Boolean function $g \in \RM(2, n)$, its associated alternating bilinear form $Q_g(x, y) = g(x \oplus y) \oplus g(x) \oplus g(y) \oplus g(0)$ has even $\F_2$-rank $2k$. By Dickson's theorem~\cite[Chapter~15]{MacWilliamsSloane1977}, there exists an invertible linear change of variables $y = Ax$ ($A \in \GL_n(\F_2)$) bringing $g$ to the normal form
+\begin{equation}\label{eq:dickson}
+g(x) = \sum_{i=1}^k y_{2i-1} y_{2i} \oplus \ell(y), \qquad \ell \in \RM(1, n).
+\end{equation}
+Because $2(u \oplus v) \equiv 2u + 2v - 4uv \pmod 8$ for Boolean values $u, v \in \{0, 1\}$, lifting a rank-$2k$ quadratic Boolean function $g$ into $\Z_8$ produces
+\begin{equation}\label{eq:dickson_mod8}
+2 g(x) \equiv 2 \sum_{i=1}^k y_{2i-1} y_{2i} - 4 \sum_{1 \le i < j \le k} y_{2i-1} y_{2i} y_{2j-1} y_{2j} + \text{degree}\le 3 \pmod 8,
+\end{equation}
+where the degree-$4$ term vanishes modulo $8$ if and only if $k \le 1$.
+
+\subsection{Path sums, Hadamard strata, and ordered commuting layers}\label{sec:prelim_pathsum}
+
+Let $W$ be a measurement-free Clifford+$T$ circuit on $n + a$ qubits with $h$ internal Hadamard gates and $t$ $T$-gates implementing a diagonal $\Cliff_3$ gate $U$ with clean ancillas, meaning
+\begin{equation}\label{eq:clean_ancilla}
+W |x\rangle |0^a\rangle = \omega^{\phi(x)} |x\rangle |0^a\rangle \qquad \text{for all } x \in \F_2^n.
+\end{equation}
+Expanding each internal Hadamard $H|u\rangle = 2^{-1/2} \sum_{w \in \F_2} (-1)^{uw} |w\rangle$ produces the path sum~\cite{Mazumder2026Supp,Yang16}
+\begin{equation}\label{eq:pathsum}
+W |x\rangle |0^a\rangle = 2^{-h/2} \sum_{w \in \F_2^h} \omega^{P(x, w)} |G(x, w)\rangle,
+\end{equation}
+where $P(x, w)$ is a phase polynomial with at most $t$ odd parities and $G(x, w) = M_G w \oplus g_0(x)$ is affine on the clean-ancilla slice, with $M_G \in \F_2^{(n+a) \times h}$. Following Mazumder~\cite[Section~8.1]{Mazumder2026Supp}, the output rank is $\rho_G = \rk_{\F_2}(M_G)$ and the fiber kernel is $V = \ker M_G \le \F_2^h$ of dimension $d_V = h - \rho_G$. Returning paths for input $x$ form an affine coset $z_0(x) \oplus V$ ($z_0$ affine), and diagonality forces $1 \le \rho_G \le h/2$ whenever $h \ge 1$~\cite[Lemmas~22--23]{Mazumder2026Supp}. Splitting the odd parities of $P$ on the clean slice into $N_0$ kernel-free parities (constant on $V$) and $\Nker$ kernel-meeting parities (nonconstant on $V$) yields a phase $\psi(x)$ of $T$-count $\delta(\psi) \le N_0$ and an interference correction $\kappa(x) = \phi(x) - \psi(x)$ obeying
+\begin{equation}\label{eq:interference_sum}
+\sum_{v \in V} \omega^{P(x, z_0(x) \oplus v) - \psi(x)} = 2^{h/2} \omega^{\kappa(x)}, \qquad t \ge N_0 + \Nker \ge \delta(U) + \bigl(\Nker - \delta(\kappa)\bigr).
+\end{equation}
+
+Every Clifford+$T$ circuit may also be written in ordered Pauli-gadget form $W = C \prod_{j=1}^t T_{P_j}$ (applied right-to-left) with $C$ Clifford and $P_j \in \Pauli_{n+a}$ Hermitian Pauli operators ($T_{P_j} = \exp(-i\pi P_j / 8)$ up to global phase). Orienting each anticommuting pair $(i, j)$ ($i < j$, $P_i P_j = -P_j P_i$) in circuit order produces the directed anticommutation DAG $\vec{\Gamma}$. The minimum number of ordered pairwise-commuting $T$-layers obtainable by commuting adjacent gadgets equals the length of the longest directed chain in $\vec{\Gamma}$ (distinct from the undirected chromatic number $\chi(\Gamma)$, because a three-gate word such as $T_X T_Z T_X$ has bipartite graph $P_3$ yet directed chain length~$3$). When a circuit admits an ordered two-layer commuting factorization $W = C (\prod_{j=1}^{t_2} T_{Q_j})(\prod_{i=1}^{t_1} T_{P_i})$, the Pauli labels of the two layers span isotropic subspaces $A, B \le \F_2^{2(n+a)}$ under the symplectic inner product $\langle \cdot, \cdot \rangle_{\mathrm{symp}}$, with intrinsic cross-commutation rank
+\begin{equation}\label{eq:seam_rank_def}
+s(A, B) := \rk_{\F_2}\bigl(\langle a_i, b_j \rangle_{\mathrm{symp}}\bigr).
+\end{equation}
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of principal symbols and invariants.}\label{tab:notation}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}Y@{}}
+\toprule
+Symbol & Definition \\
+\midrule
+$\delta(U)$ & Exact minimum Hadamard-free $\{\mathrm{CNOT}, T\}$ $T$-count of diagonal $U \in \Cliff_3$ \\
+$M_A(U)$, $Q$, $T$, $\mathcal{M}_U$ & Order-$|A|$ mod-$2$ moments ($1 \le |A| \le 3$), quadratic matrix $Q$, alternating tensor $T$, full slice $\mathcal{M}_U(w)$ \\
+$R$, $R^*$, $d$, $d^*$ & Cubic radical $R$ ($\dim d$) and full moment radical $R^*$ ($\dim d^*$) \\
+$\nu(U)$, $\fl(U)$ & Stabilizer nullity $\nu = n - d^*$; isotropy floor $2\nu - r$ (general) or $2\nu + 1$ (non-Clifford pure-cubic) \\
+$\DeltaOP(U_f)$ & Tightness excess $\delta(U_f) - (2\nu(U_f) + 1) \in 2\Z_{\ge 0}$ for non-Clifford pure-cubic $U_f$ \\
+$N_{2r}(f)$, $\low(f)$ & Counts of nonzero $a \in \F_2^n$ with $\rk_{\F_2} T(a) = 2r$ and $\rk_{\F_2} T(a) \le 2$ \\
+$\qwlin(f)$, $\alpha_3$, $\alpha_2$ & Linear quadratization width $n - \alpha_3$; max dims of $3$-isotropic $V$ and $2$-isotropic $W$ \\
+$\overline{T}_{\widetilde{\mathcal{C}}}$, $\widetilde{\mathcal{C}}[S]$ & Canonical quotient cubic on $\widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$ and subcode supported inside $S = \supp(u)$ \\
+$(h, \rho_G)$, $V$, $\Nker$, $\kappa$ & Internal Hadamard count $h$, output rank $\rho_G$, fiber kernel $V$, kernel-meeting count $\Nker$, correction $\kappa$ \\
+$\vec{\Gamma}$, $s(A, B)$, $r(C_{\mathrm{mid}})$ & Ordered anticommutation DAG, intrinsic cross-commutation rank, and middle-Clifford Hadamard rank \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier

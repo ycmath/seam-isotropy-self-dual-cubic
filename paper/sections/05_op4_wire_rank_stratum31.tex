@@ -1,0 +1,211 @@
+\section[Wire-Rank Collapse and Stratum (3, 1)]{Wire-Rank Monotonicity and Unconditional Resolution of Stratum \texorpdfstring{$(3, 1)$}{(3, 1)}}\label{sec:op4_31}
+
+Measurement-free Clifford+$T$ circuits with clean ancillas implementing diagonal level-$3$ gates are stratified by the internal Hadamard count $h$ and path-sum output rank $\rho_G$. We establish universal wire-rank monotonicity across internal Hadamard layers, collapse every $(h, 1)$ circuit to a one-qubit $\Z[\zeta_8]$ transfer-matrix chain, derive the sharp quotient-radical bounds $t \ge 2\nu + 5$ (pure-cubic) and $t \ge \fl(U) + 4$ (general $\Cliff_3$) for rank-$2$ interference ($k = 1$) at $(3, 1)$, and prove the stronger interference-correction bound $\delta(\kappa) \le \Nker$ (resolving both Strong OP4, $t \ge \delta(U)$, and Mazumder Supplement Open Problem~3) unconditionally for all $(3, 1)$ circuits via a constructive four-bucket parity splice.
+
+\subsection{Wire-rank monotonicity and \texorpdfstring{$(h, 1)$}{(h, 1)} transfer-matrix collapse}\label{sec:wire_rank}
+
+Consider a measurement-free Clifford+$T$ circuit $W$ on $q = n + a$ qubits with $h \ge 1$ internal Hadamard gates acting on wires $r_1, \dots, r_h \in \{1, \dots, q\}$ in temporal order, interleaved with Hadamard-free $\{\mathrm{CNOT}, X, S, Z, \mathrm{CZ}, T\}$ subcircuits. Immediately after the $j$-th internal Hadamard ($1 \le j \le h$), the wire basis state is affine in the input $x \in \F_2^n$ and the path variables $w_1, \dots, w_j \in \F_2$, written $s^{(j)}(x, w) = M_j w + a_j(x)$ with $M_j \in \F_2^{q \times h}$ supported on the first $j$ columns. At the end of the circuit, $M_h$ is related by an invertible final $\{\mathrm{CNOT}, X\}$ linear layer to the output matrix $M_G$ of~\eqref{eq:pathsum}, so $\rk_{\F_2}(M_h) = \rho_G$.
+
+\begin{theorem}[Universal wire-rank monotonicity and $(h, 1)$ collapse]\label{thm:wire_rank}
+Let $h \ge 1$ and let $k_j = \rk_{\F_2}(M_j)$ for $1 \le j \le h$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The sequence of wire ranks is non-decreasing with unit steps:
+\begin{equation}\label{eq:wire_rank_mono}
+1 = k_1 \le k_2 \le \dots \le k_h = \rho_G, \qquad k_{j+1} \in \{ k_j,\, k_j + 1 \}.
+\end{equation}
+\item Every circuit in stratum $(h, \rho_G) = (h, 1)$ (for all $h \ge 2$, $n \ge 1$, $a \ge 0$) satisfies $k_1 = \dots = k_h = 1$. After each intermediate $\{\mathrm{CNOT}, X\}$ layer ($1 \le j \le h - 1$), the $(j+1)$-th Hadamard acts on the unique wire carrying $w_j$, completely overwriting $w_j$ with $w_{j+1}$. Consequently, the path sum collapses to a one-qubit $\Z[\zeta_8]$ transfer-matrix chain
+\begin{equation}\label{eq:transfer_1q}
+M(x) = H Z\bigl(\theta_{h-1}(x)\bigr) H \cdots H Z\bigl(\theta_1(x)\bigr) H |0\rangle = \omega^{\gamma(x)} |b(x)\rangle,
+\end{equation}
+where $Z(\theta) = \mathrm{diag}(1, \omega^\theta)$, $\theta_j(x) = P_{j+1}(x, 1) - P_{j+1}(x, 0) \bmod 8$ is the phase difference of the $(j+1)$-th Hadamard-free block on the active path variable $w_j$, $b(x) \in \RM(1, n)$ is affine, $\theta_j(x) \bmod 2 \equiv t'_{j+1} \pmod 2$ is constant in $x$ (where $t'_{j+1}$ is the number of odd parities in block $j+1$ touching $w_j$), and $(\theta_j(x) / 2) \bmod 2$ is affine in $x$ whenever $t'_{j+1}$ is even.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $j = 1$, $M_1$ has a single nonzero column $e_{r_1}$, so $k_1 = 1$. Between $H_j$ and $H_{j+1}$, the intervening $\{\mathrm{CNOT}, X\}$ subcircuit multiplies $M_j$ on the left by an invertible matrix $L_j \in \GL_q(\F_2)$, preserving rank: $\rk(L_j M_j) = k_j$. The $(j+1)$-th Hadamard replaces row $r_{j+1}$ of $L_j M_j$ by the fresh unit row $e_{j+1}^\top$ in column $j + 1$ (whose entries in all other rows vanish). Zeroing row $r_{j+1}$ decreases the rank of the first $j$ columns by at most $1$ (to either $k_j$ or $k_j - 1$), while column $j + 1$ is linearly independent of the first $j$ columns and increases the total rank by $+1$. Thus $k_{j+1} \in \{ k_j, k_j + 1 \}$, proving~\eqref{eq:wire_rank_mono}.
+
+When $\rho_G = 1$,~\eqref{eq:wire_rank_mono} forces $k_1 = k_2 = \dots = k_h = 1$. Inductively, suppose $L_j M_j$ has rank $1$ and is supported solely in column $j$. For $M_{j+1}$ to retain rank $1$, zeroing row $r_{j+1}$ must reduce the rank of column $j$ from $1$ to $0$. Therefore $L_j M_j$ has its unique nonzero entry in row $r_{j+1}$, meaning $w_j$ appears exclusively on wire $r_{j+1}$ (plus an affine function of $x$) and disappears completely once $H_{j+1}$ overwrites wire $r_{j+1}$ with $w_{j+1}$. At the first Hadamard $H_1$, the input bit $a_0(x)$ on wire $r_1$ contributes a diagonal Clifford phase $4 a_0(x) w_1$ (absorbed into $P_2(x, w_1)$). Similarly, every intermediate affine $X$-shift $a_j(x)$ on wire $r_{j+1}$ contributes $4 a_j(x) w_{j+1}$ (absorbed into $P_{j+2}(x, w_{j+1})$ for $1 \le j \le h - 1$, including the final boundary term $4 a_{h-1}(x) w_h$ in $P_{h+1}(x, w_h)$), yielding the factored path sum
+\[
+W|x, 0^a\rangle = \omega^{P_1(x) + \sum_{j=2}^{h} P_j(x, 0)} \cdot 2^{-h/2} \sum_{w \in \F_2^h} \omega^{\sum_{j=1}^{h-1} w_j \theta_j(x) + 4 \sum_{j=1}^{h-1} w_j w_{j+1} + P_{h+1}(x, w_h)} |G(x, w_h)\rangle.
+\]
+Diagonality~\eqref{eq:clean_ancilla} forces the output state $G(x, w_h)$ to equal $(x, 0^a)$ at a unique value $w_h = b(x) \in \RM(1, n)$ (affine since $G$ is affine and $M_G$ has rank $1$ in column $h$). Summing over $w_1, \dots, w_{h-1}$ reproduces the matrix product~\eqref{eq:transfer_1q}, with total phase
+\begin{equation}\label{eq:total_phase_h1}
+\phi(x) \equiv P_1(x) + \sum_{j=2}^{h} P_j(x, 0) + P_{h+1}\bigl(x, b(x)\bigr) + \gamma(x) \pmod 8.
+\end{equation}
+For each odd parity $(u \cdot x \oplus w_j)$ in block $j + 1$, the difference $(u \cdot x \oplus 1) - (u \cdot x) = 1 - 2(u \cdot x)$ is congruent to $1 \pmod 2$. Summing over $t'_{j+1}$ odd parities and any diagonal Cliffords in block $j + 1$ gives
+\begin{equation}\label{eq:theta_block}
+\theta_j(x) = P_{j+1}(x, 1) - P_{j+1}(x, 0) \equiv \sum_{m=1}^{t'_{j+1}} \alpha_m \bigl(1 - 2(u_m \cdot x)\bigr) + 2 s_j + 4 \ell_j(x) \pmod 8,
+\end{equation}
+with odd coefficients $\alpha_m \in \{\pm 1, \pm 3\}$, constant $s_j \in \Z_4$, and affine $\ell_j$. Reducing~\eqref{eq:theta_block} modulo $2$ gives $\theta_j(x) \equiv t'_{j+1} \pmod 2$, independent of $x$. When $t'_{j+1}$ is even, $\sum_{m=1}^{t'_{j+1}} \alpha_m$ is even and every term $-2 \alpha_m (u_m \cdot x)$ is congruent to $2(u_m \cdot x) \pmod 4$, so $(\theta_j(x) / 2) \bmod 2$ equals $\bigl(\frac{1}{2}\sum_{m=1}^{t'_{j+1}} \alpha_m + s_j\bigr) \oplus \sum_{m=1}^{t'_{j+1}} (u_m \cdot x) \pmod 2$, which is affine in $x$.
+\end{proof}
+
+\subsection{\texorpdfstring{$\Q(\omega)$}{Q(omega)}-rigidity and sharp radical bound at \texorpdfstring{$(3, 1)$}{(3, 1)}}\label{sec:stratum31_radical}
+
+We first record a general phase rigidity lemma for the entire odd-Hadamard frontier $(h, \rho_G) = (2m + 1, m)$.
+
+\begin{lemma}[$\Q(\omega)$-rigidity on $(2m + 1, m)$ and $(3, 1)$ transfer solutions]\label{lem:qomega_rigidity}
+Let $m \ge 1$ and let $R_x : V \to \Z_8$ be a phase function on $V \cong \F_2^{m+1}$ obeying $\sum_{v \in V} \omega^{R_x(v)} = 2^m \sqrt{2}\,\omega^{\phi(x)}$. Then $R_x(v) \equiv \phi(x) + 1 - 2 b_x(v) \pmod 8$ for a balanced Boolean function $b_x : V \to \{0, 1\}$.
+
+In stratum $(h, \rho_G) = (3, 1)$, equation~\eqref{eq:transfer_1q} admits exactly $4$ angle pairs $(\theta_1, \theta_2) \in \Z_8^2$ (out of $64$), all with even parities, parameterized by a quadratic Boolean function $g \in \RM(2, n)$ of symplectic rank $2k$ and an affine bit $b \in \RM(1, n)$ as
+\begin{equation}\label{eq:h3_sols}
+\theta_1(x) \equiv 2 + 4 g(x) \pmod 8, \qquad \theta_2(x) \equiv 2 + 4\bigl(g(x) \oplus b(x)\bigr) \pmod 8,
+\end{equation}
+yielding $\gamma(x) \equiv 1 - 2 g(x) \pmod 8$ up to a constant sign flip $g \mapsto g \oplus 1$ (and symmetrically $\theta_j \equiv -2 + 4g$ with $\gamma \equiv -1 + 2g$). Because $U \in \Cliff_3$, Dickson's expansion~\eqref{eq:dickson_mod8} forces $k \in \{0, 1\}$.
+\end{lemma}
+
+\begin{proof}
+Divide by $\omega^{\phi(x)}$ and let $a_r = |\{ v \in V : R_x(v) - \phi(x) \equiv r \pmod 8 \}|$ for $r \in \Z_8$, so $\sum_{r=0}^7 a_r = 2^{m+1}$. Expanding $\sum_{r=0}^7 a_r \omega^r = 2^m \sqrt{2}$ in the $\Q$-basis $\{1, \sqrt{2}, i, i\sqrt{2}\}$ of $\Q(\omega)$ gives the $\sqrt{2}$-coordinate equation $\frac{1}{2}(a_1 + a_7 - a_3 - a_5) = 2^m$, hence $a_1 + a_7 - a_3 - a_5 = 2^{m+1} = \sum_{r=0}^7 a_r$. Since $a_r \ge 0$, every $a_r$ except $a_1$ and $a_7$ must vanish, and the $i\sqrt{2}$-coordinate equation $a_1 - a_7 = 0$ forces $a_1 = a_7 = 2^m$. Writing $b_x(v) = 0$ when $R_x(v) - \phi(x) \equiv 1$ and $b_x(v) = 1$ when $R_x(v) - \phi(x) \equiv 7 \equiv -1$ yields $R_x(v) \equiv \phi(x) + 1 - 2 b_x(v) \pmod 8$ with $b_x$ balanced.
+
+At $(3, 1)$, expanding $H Z(\theta_2) H Z(\theta_1) H |0\rangle$ directly gives amplitudes $\frac{1}{2\sqrt{2}}(1 + \omega^{\theta_1} + \omega^{\theta_2} - \omega^{\theta_1 + \theta_2})$ on $|0\rangle$ and $\frac{1}{2\sqrt{2}}(1 + \omega^{\theta_1} - \omega^{\theta_2} + \omega^{\theta_1 + \theta_2})$ on $|1\rangle$. Setting one amplitude to $0$ and the other to unit modulus $\omega^\gamma$ yields the $4$ solutions $(\theta_1, \theta_2) \in \{(2, 2), (6, 6)\}$ ($b = 0$, $\gamma = 1, 7$) and $\{(2, 6), (6, 2)\}$ ($b = 1$, $\gamma = 1, 7$). Because $(\theta_j / 2) \bmod 2$ is constant $1$ for every $x$, we write $\theta_1(x) \equiv 2 + 4 g(x)$ and $\theta_2(x) \equiv 2 + 4(g(x) \oplus b(x)) \pmod 8$, where $g \in \RM(2, n)$ is the Boolean function determined modulo $2$ by $(\theta_1(x) - 2)/4$, giving $\gamma(x) \equiv 1 - 2 g(x) \pmod 8$. By~\eqref{eq:total_phase_h1}, $P_1(x) + P_2(x,0) + P_3(x,0) + P_4(x, b(x))$ has degree at most $3$ in $\Z_8$, whereas $\phi(x) \in \Cliff_3$ also has degree at most $3$. Therefore $-2g(x) \pmod 8$ must have degree at most $3$. By~\eqref{eq:dickson_mod8}, any $k \ge 2$ contributes a nonzero degree-$4$ term $-4 y_1 y_2 y_3 y_4 \pmod 8$, forcing $k \in \{0, 1\}$.
+\end{proof}
+
+\begin{theorem}[Sharp quotient-radical bound at $(3, 1)$]\label{thm:stratum31_radical}
+Let $W$ be a measurement-free clean-ancilla circuit in stratum $(h, \rho_G) = (3, 1)$ implementing a diagonal $\Cliff_3$ gate $U$ on $n$ qubits with $t$ $T$-gates. If the quadratic function $g$ of Lemma~\ref{lem:qomega_rigidity} has rank $2k = 2$ ($k = 1$), then
+\begin{equation}\label{eq:h3_radical_bound}
+t \ge \begin{cases}
+2\nu(U) + 5 & \text{if } U \text{ is non-Clifford pure-cubic (and } t \ge 2\nu(U) + 6 \text{ if } t_0 \text{ is even)}, \\
+\fl(U) + 4 & \text{for every general diagonal } U \in \Cliff_3.
+\end{cases}
+\end{equation}
+The pure-cubic bound $2\nu(U) + 5$ is sharp: there exists an explicit $(3, 1)$ circuit on $n = 3$ qubits with $a = 1$ clean ancilla implementing $\mathrm{CCZ}$ ($\nu = 3$) with $t = 11 = 2(3) + 5$.
+\end{theorem}
+
+\begin{proof}
+Collect all kernel-free odd parities across all four blocks ($P_1(x)$, $P_4(x, b(x))$, plus any $w_1$-independent parities of $P_2$ and $w_2$-independent parities of $P_3$) into a single multiset $S_0$ of cardinality $t_0$. Let $S_2$ ($|S_2| = t'_2$ even) and $S_3$ ($|S_3| = t'_3$ even) denote the kernel-meeting odd parity multisets of $P_2(x, w_1)$ (touching $w_1$) and $P_3(x, w_2)$ (touching $w_2$), so $t = t_0 + t'_2 + t'_3$. By~\eqref{eq:theta_block} and~\eqref{eq:h3_sols}, the mod-$2$ order-$1$ and order-$2$ moments of $S_2$ and $S_3$ satisfy $M_1(S_2) = M_1(S_3) = 0$ and $Q(S_2) = Q(S_3) = Q_g$ (alternating of rank $2$). Apply a $\GL_n(\F_2)$ basis change aligning $Q_g = Q_{01}$ (the elementary rank-$2$ alternating matrix on coordinates $0, 1$), so $g(x) = x_0 x_1 \oplus \ell(x)$ with $\ell \in \RM(1, n)$ and $-2g(x) \equiv -2 x_0 x_1 + 4 x_0 x_1 \ell(x) + \text{Clifford} \pmod 8$.
+
+Let $Y_j \in \F_2^{t'_j \times n}$ ($j \in \{2, 3\}$) be the parity matrix of $S_j$, with column space $\mathcal{C}_j = \im(Y_j) \subseteq \F_2^{t'_j}$, and let $Y_0 \in \F_2^{t_0 \times n}$ be the parity matrix of $S_0$. Because $M_1(S_j) = 0$, $\mathbf{1}_{t'_j} \in \mathcal{C}_j^\perp$. Because $Q(S_j) = Q_{01}$, the first two columns $c_{j,0}, c_{j,1}$ satisfy $\langle c_{j,0}, c_{j,1} \rangle = 1$, while every remaining column lies in the isotropic subspace $I_j = \mathcal{C}_j \cap \{c_{j,0}, c_{j,1}\}^\perp \subseteq \mathbf{1}_{t'_j}^\perp$. Put $E_j := \mathbf{1}_{t'_j}^\perp \cap \{c_{j,0}, c_{j,1}\}^\perp$ of dimension $t'_j - 3$ (since $c_{j,0}, c_{j,1} \in \mathbf{1}_{t'_j}^\perp$ are independent and $\mathbf{1}_{t'_j} \notin \operatorname{span}\{c_{j,0}, c_{j,1}\}$ because $\langle c_{j,0}, c_{j,1} \rangle = 1$). Then $I_j \subseteq E_j$ is totally isotropic, $\mathbf{1}_{t'_j}$ spans the radical of $E_j$ (as $t'_j$ is even), and $E_j / \langle \mathbf{1}_{t'_j} \rangle$ is a non-degenerate symplectic space of dimension $t'_j - 4$. Consequently the quotient $\overline{I}_j := I_j / (I_j \cap \langle \mathbf{1}_{t'_j} \rangle)$ is isotropic inside $E_j / \langle \mathbf{1}_{t'_j} \rangle$, giving
+\[
+\dim_{\F_2} \overline{I}_j \le \frac{t'_j - 4}{2} \qquad (j \in \{2, 3\}),
+\]
+and hence $t'_j \ge 4$. Set $W_0 = \{ w \in \F_2^n : w_0 = w_1 = 0 \}$ (codimension $2$) and define the linear map $\Phi : W_0 \to Y_0(W_0) \times \overline{I}_2 \times \overline{I}_3$ by $\Phi(w) = (Y_0 w,\, [Y_2 w],\, [Y_3 w])$. For any $w \in \ker \Phi$, we have $Y_0 w = 0$, $Y_2 w = \alpha_2(w) \mathbf{1}_{t'_2}$, and $Y_3 w = \alpha_3(w) \mathbf{1}_{t'_3}$ with scalars $\alpha_2(w), \alpha_3(w) \in \F_2$. Write $\ell_{\mathrm{lin}}(w) := \ell(w) \oplus \ell(0)$ for the homogeneous linear part of $\ell$. Evaluating the full moment slice $\mathcal{M}_U(w) = \mathcal{M}_{Y_0}(w) \oplus \mathcal{M}_{Y_2}(w) \oplus \mathcal{M}_{Y_3}(w) \oplus \ell_{\mathrm{lin}}(w) Q_{01}$ of Definition~\ref{def:moments_radicals}(3) yields $\mathcal{M}_{Y_0}(w) = 0$ and $\mathcal{M}_{Y_j}(w) = Y_j^\top \mathrm{diag}(\alpha_j(w)\mathbf{1}_{t'_j}) Y_j = \alpha_j(w) Q_{01}$ (on both off-diagonal and diagonal entries, since $w_0 = w_1 = 0$), hence
+\[
+\mathcal{M}_U(w) = \bigl(\alpha_2(w) \oplus \alpha_3(w) \oplus \ell_{\mathrm{lin}}(w)\bigr) Q_{01}.
+\]
+Thus all three contributions along $\langle \mathbf{1} \rangle$ and $\ell_{\mathrm{lin}}$ merge into a single linear functional $\lambda(w) = \alpha_2(w) \oplus \alpha_3(w) \oplus \ell_{\mathrm{lin}}(w)$ on $\ker \Phi$, and every $w \in \ker \Phi \cap \ker \lambda$ satisfies $\mathcal{M}_U(w) = 0$, placing $w \in R^*(U)$.
+
+To bound $\dim Y_0(W_0)$ for a general diagonal gate $U \in \Cliff_3$ with $r = \rk_{\F_2}(Q(U))$, observe that $Q(S_2) = Q(S_3) = Q_{01}$ cancel modulo $2$ while $-2 x_0 x_1$ adds $Q_{01}$, so $Q(U) = Y_0^\top Y_0 \oplus D$ where $D = Q_{01}$ has rank $d_D = 2$ and coordinate projection $J_D : \F_2^n \to \F_2^2$, $J_D(x) = (x_0, x_1)$ ($\ker J_D = W_0$). Equip $Z = \F_2^{t_0} \oplus \F_2^2$ with the non-degenerate bilinear form $\beta((u, p), (v, q)) = \langle u, v \rangle \oplus \Omega(p, q)$, where $\Omega$ is the standard symplectic form on $\F_2^2$, and define the joint map $F : \F_2^n \to Z$ by $F(x) = (Y_0 x, J_D x)$ with image $I = \im(F)$. Because $F^*\beta = Y_0^\top Y_0 \oplus D = Q(U)$ has rank $r$, the left radical $I \cap I^{\perp_\beta}$ obeys
+\[
+\dim I - r = \dim(I \cap I^{\perp_\beta}) \le \dim I^{\perp_\beta} = t_0 + 2 - \dim I \implies 2\dim I \le t_0 + r + 2.
+\]
+The second-coordinate projection $\pi_2 : I \to \F_2^2$ is surjective with kernel $F(W_0) = Y_0(W_0) \times \{0\}$, so rank-nullity gives $\dim I = \dim Y_0(W_0) + 2$, yielding the joint Gram-rank bound
+\begin{equation}\label{eq:joint_gram_31}
+2 \dim Y_0(W_0) \le t_0 + r - 2.
+\end{equation}
+Summing the codimensions of $W_0$ ($2$), $\ker \Phi$ ($\le (t_0 + r - 2)/2 + (t'_2 - 4)/2 + (t'_3 - 4)/2$), and $\ker \lambda$ ($1$) bounds $\nu(U) = n - \dim R^*(U)$:
+\[
+\nu(U) \le 2 + \frac{t_0 + r - 2}{2} + \frac{t'_2 - 4}{2} + \frac{t'_3 - 4}{2} + 1 = \frac{t_0 + t'_2 + t'_3 + r - 4}{2} = \frac{t + r - 4}{2},
+\]
+which proves $t \ge 2\nu(U) - r + 4 = \fl(U) + 4$ for every general diagonal $U \in \Cliff_3$.
+
+When $U$ is pure-cubic ($r = 0$), \eqref{eq:joint_gram_31} gives $2\dim Y_0(W_0) \le t_0 - 2$. If $t_0$ is odd, integrality tightens this to $2\dim Y_0(W_0) \le t_0 - 3$, giving $\nu(U) \le (t - 5)/2$ and $t \ge 2\nu(U) + 5$. If $t_0$ is even, $Q(S_0) = Q_{01}$ has zero diagonal ($M_1(S_0) = 0$), so $v_1 := (\mathbf{1}_{t_0}, 0) \in I^{\perp_\beta}$ while $I \subseteq I^{\perp_\beta}$ is totally isotropic. Either $v_1 \notin I$ (so $I \oplus \langle v_1 \rangle$ is isotropic in $Z$, giving $2(\dim I + 1) \le t_0 + 2$ and $2\dim Y_0(W_0) \le t_0 - 4$), or $v_1 \in I$ (so $\mathbf{1}_{t_0} \in Y_0(W_0)$, and quotienting $Y_0(W_0)$ by $\langle \mathbf{1}_{t_0} \rangle$ lowers the dimension by $1$ to at most $(t_0 - 4)/2$ while merging its scalar $\alpha_0(w) Q(S_0) = \alpha_0(w) Q_{01}$ into $\lambda$). In both cases $\dim\bigl(Y_0(W_0) / (Y_0(W_0) \cap \langle \mathbf{1}_{t_0} \rangle)\bigr) \le (t_0 - 4)/2$, yielding $\nu(U) \le (t - 6)/2$ and $t \ge 2\nu(U) + 6$.
+
+For sharpness, take $n = 3$, $a = 1$ (ancilla wire $3$), and $t_0 = 3$ with $P_1(x)$ given by the six-gate sequence $T^\dagger(0)$, $T^\dagger(1)$, $\mathrm{CNOT}(0,1)$, $T(1)$, $\mathrm{CNOT}(0,1)$, $S(2)$ (realizing $-2 x_0 x_1 + 2 x_2$ on $S_0 = \{x_0, x_1, x_0 \oplus x_1\}$), together with two identical $4$-$T$ blocks $P_2 = P_3$ on $S_2 = S_3 = \{0, x_0, x_1, x_0 \oplus x_1\}$ with angles $(+1, +1, +1, -1)$ followed by $\mathrm{CZ}(2, 3)$ (realizing $\theta_1 = \theta_2 \equiv 2 + 4(x_0 x_1 \oplus x_2) \pmod 8$ and $b = 0$). The resulting $(3, 1)$ circuit has $t = 3 + 4 + 4 = 11$ $T$-gates and acts as $\omega \cdot \mathrm{CCZ}$ on $|x, 0\rangle$ (verified by exact $16 \times 16$ $\Z[\zeta_8]$ matrix multiplication in Table~\ref{tab:ancilla_witnesses}).
+\end{proof}
+
+\subsection{Constructive bucket-splice lemma and unconditional Strong OP4 at \texorpdfstring{$(3, 1)$}{(3, 1)}}\label{sec:bucket_splice}
+
+Theorem~\ref{thm:stratum31_radical} (together with the Clifford $k = 0$ branch) already proves Weak OP4 ($t \ge \fl(U)$) for every $(3, 1)$ circuit and Strong OP4 ($t \ge \delta(U)$) whenever $U$ is pure-cubic with $\DeltaOP(U) \le 4$. We now remove every restriction on $\DeltaOP(U)$ via a constructive four-bucket parity surgery that proves Strong OP4 and Mazumder Supplement Open Problem~3 unconditionally for all $n, a, U$.
+
+\begin{lemma}[Constructive bucket-splice lemma]\label{lem:bucket_splice}
+Let $S_2, S_3$ be any two even-size multisets of vectors in $\F_2^n$ ($|S_2| = t'_2 \ge 4$, $|S_3| = t'_3 \ge 4$) satisfying $M_1(S_2) = M_1(S_3) = 0$ and $Q(S_2) = Q(S_3) = Q_{01}$. Let $\Delta_{\mathrm{target}} \in \F_2^n$ satisfy $(\Delta_{\mathrm{target}})_0 = (\Delta_{\mathrm{target}})_1 = 0$. Then there exists an explicit multiset $S_{\mathrm{final}}$ of vectors in $\F_2^n$ of cardinality $|S_{\mathrm{final}}| \le t'_2 + t'_3$ such that
+\begin{equation}\label{eq:bucket_splice_out}
+M_1(S_{\mathrm{final}}) = 0, \qquad Q(S_{\mathrm{final}}) = Q_{01}, \qquad T(S_{\mathrm{final}}) = T(S_2) \oplus T(S_3) \oplus (\Delta_{\mathrm{target}} \wedge Q_{01}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Partition any multiset $S$ into four buckets $B_{ab}(S) = \{ y \in S : (y_0, y_1) = (a, b) \}$ for $(a, b) \in \F_2^2$. For $S \in \{S_2, S_3\}$, we have
+\begin{align*}
+|B_{11}| &= Q_{01} \equiv 1 \pmod 2, \\
+|B_{10}| + |B_{11}| &= M_{\{0\}} \equiv 0 \pmod 2 \implies |B_{10}| \equiv 1 \pmod 2, \\
+|B_{01}| + |B_{11}| &= M_{\{1\}} \equiv 0 \pmod 2 \implies |B_{01}| \equiv 1 \pmod 2, \\
+|B_{00}| + |B_{10}| + |B_{01}| + |B_{11}| &= |S| \equiv 0 \pmod 2 \implies |B_{00}| \equiv 1 \pmod 2.
+\end{align*}
+Thus every one of the four buckets of both $S_2$ and $S_3$ has odd cardinality, hence is nonempty. Pick arbitrary elements $r_2 \in B_{00}(S_2)$, $y_2 \in B_{10}(S_2)$, and $y_3 \in B_{01}(S_3)$, and define the tail vectors
+\[
+v := (y_2 \oplus r_2) \oplus e_0, \qquad w := v \oplus (y_3 \oplus e_1).
+\]
+By construction, $v_0 = v_1 = 0$ and $w_0 = w_1 = 0$. Note that for any even-size multiset $S$ with $M_1(S) = 0$ and $Q(S) = Q_{01}$, translating $S$ by any vector $u$ with $u_0 = u_1 = 0$ preserves $M_1(S^{\oplus u}) = 0$, preserves $Q(S^{\oplus u}) = Q_{01}$, and shifts the cubic tensor by $T(S^{\oplus u}) = T(S) \oplus (u \wedge Q_{01})$ (by the same expansion as in Theorem~\ref{thm:oddness}, since $u_a M_{\{b,c\}}(S) = u_a (Q_{01})_{bc}$).
+
+In $S_2^{\oplus r_2}$, the vector $r_2 \oplus r_2 = \mathbf{0}$ and the vector $y_2 \oplus r_2 = e_0 \oplus v$ are distinct elements. In $S_3^{\oplus w}$, the vector $y_3 \oplus w = e_1 \oplus v$ is present. Define the multiset surgery
+\[
+A' := S_2^{\oplus r_2} \setminus \{\mathbf{0},\, e_0 \oplus v\}, \qquad
+B' := S_3^{\oplus w} \setminus \{e_1 \oplus v\}, \qquad
+C := \{ v,\, e_0 \oplus e_1 \oplus v \},
+\]
+and assemble the even-size multiset $\widehat{S} := A' \sqcup B' \sqcup C \sqcup \{\mathbf{0}\}$ of cardinality $(t'_2 - 2) + (t'_3 - 1) + 2 + 1 = t'_2 + t'_3$. Observe that as multisets modulo $2$ (i.e., in the formal $\F_2$-vector space of parity indicators),
+\[
+\widehat{S} \equiv S_2^{\oplus r_2} + S_3^{\oplus w} + \{ v,\, e_0 \oplus v,\, e_1 \oplus v,\, e_0 \oplus e_1 \oplus v \} \pmod 2,
+\]
+because the two copies of $\mathbf{0}$ cancel (and $\mathbf{0}$ contributes $0$ to all moments). Denote the $4$-element translated affine plane by $K_v = \{ v, e_0 \oplus v, e_1 \oplus v, e_0 \oplus e_1 \oplus v \}$. Direct calculation on $K_v$ (where $v_0 = v_1 = 0$) gives
+\[
+M_1(K_v) = 0, \qquad Q(K_v) = Q_{01}, \qquad T(K_v) = v \wedge Q_{01}.
+\]
+Because moments are additive modulo $2$ under multiset union, we obtain
+\begin{align*}
+M_1(\widehat{S}) &= 0 \oplus 0 \oplus 0 = 0, \\
+Q(\widehat{S}) &= Q_{01} \oplus Q_{01} \oplus Q_{01} = Q_{01}, \\
+T(\widehat{S}) &= \bigl(T(S_2) \oplus r_2 \wedge Q_{01}\bigr) \oplus \bigl(T(S_3) \oplus w \wedge Q_{01}\bigr) \oplus (v \wedge Q_{01}) \\
+&= T(S_2) \oplus T(S_3) \oplus (r_2 \oplus w \oplus v) \wedge Q_{01}.
+\end{align*}
+Since $w \oplus v = y_3 \oplus e_1$, setting $\Delta := \Delta_{\mathrm{target}} \oplus r_2 \oplus y_3 \oplus e_1$ (which satisfies $\Delta_0 = \Delta_1 = 0$) and defining $S_{\mathrm{final}} := \widehat{S}^{\oplus \Delta}$ yields $|S_{\mathrm{final}}| = t'_2 + t'_3$ (or strictly smaller after dropping any $\mathbf{0}$ or duplicate pairs), $M_1(S_{\mathrm{final}}) = 0$, $Q(S_{\mathrm{final}}) = Q_{01}$, and
+\[
+T(S_{\mathrm{final}}) = T(\widehat{S}) \oplus (\Delta \wedge Q_{01}) = T(S_2) \oplus T(S_3) \oplus (\Delta_{\mathrm{target}} \wedge Q_{01}). \qedhere
+\]
+\end{proof}
+
+Figure~\ref{fig:bucket_splice} illustrates the $(3, 1)$ transfer-matrix collapse and the four-bucket parity surgery of Lemma~\ref{lem:bucket_splice}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  blk/.style={draw=navyink, fill=panelbg, rounded corners=2pt, minimum height=0.85cm, inner sep=4pt, align=center, font=\footnotesize},
+  hgate/.style={draw=crimsonink, fill=white, thick, minimum width=0.65cm, minimum height=0.65cm, align=center, font=\footnotesize},
+  bkt/.style={draw=tealink, fill=panelbg, rounded corners=1.5pt, minimum width=2.4cm, minimum height=0.65cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=4.5pt]}, thick, navyink}
+]
+% Top panel: (3,1) 1-qubit chain
+\node[font=\footnotesize\itshape, text=slateink, anchor=west] at (-0.2, 1.45) {(a) Wire-rank collapse at $(h, \rho_G) = (3, 1)$};
+\node[font=\footnotesize] (in) at (0.3, 0.7) {$|0\rangle$};
+\node[hgate] (h1) at (1.3, 0.7) {$H$};
+\node[blk, minimum width=1.8cm] (z1) at (3.0, 0.7) {$Z(2+4g)$\\[-1pt]{\scriptsize block $S_2$}};
+\node[hgate] (h2) at (4.7, 0.7) {$H$};
+\node[blk, minimum width=2.2cm] (z2) at (6.6, 0.7) {$Z(2+4(g\oplus b))$\\[-1pt]{\scriptsize block $S_3$}};
+\node[hgate] (h3) at (8.5, 0.7) {$H$};
+\node[font=\footnotesize, anchor=west] (out) at (9.3, 0.7) {$\omega^{1-2g(x)} |b(x)\rangle$};
+\draw[thick, navyink] (in) -- (h1) -- (z1) -- (h2) -- (z2) -- (h3) -- (out);
+
+% Bottom panel: Bucket-splice surgery
+\node[font=\footnotesize\itshape, text=slateink, anchor=west] at (-0.2, -0.35) {(b) Constructive $4$-bucket parity surgery (Lemma~\ref{lem:bucket_splice})};
+\node[bkt] (s2) at (1.5, -1.2) {$S_2^{\oplus r_2}$ ($t'_2$ rows)\\drop $\mathbf{0},\; e_0 \oplus v$};
+\node[bkt] (s3) at (1.5, -2.45) {$S_3^{\oplus w}$ ($t'_3$ rows)\\drop $e_1 \oplus v$};
+\node[bkt, draw=ochreink] (kv) at (5.3, -1.825) {Glue $C \sqcup \{\mathbf{0}\}$\\$\{v,\, e_0 \oplus e_1 \oplus v,\, \mathbf{0}\}$\\(adds $K_v$ mod $2$)};
+\node[blk, draw=navyink, text width=3.5cm] (sf) at (9.6, -1.825) {$S_{\mathrm{final}} = \widehat{S}^{\oplus \Delta}$\\$|S_{\mathrm{final}}| \le t'_2 + t'_3$\\$T = T_2 \oplus T_3 \oplus \Delta_{\mathrm{target}} \wedge Q_{01}$};
+
+\draw[arr] (s2.east) -- (kv.west);
+\draw[arr] (s3.east) -- (kv.west);
+\draw[arr] (kv.east) -- (sf.west);
+\end{tikzpicture}
+\caption{Structure of the unconditional $(3, 1)$ Strong OP4 proof. Panel~(a) depicts the one-qubit $\Z[\zeta_8]$ transfer chain forced by wire-rank monotonicity (Theorem~\ref{thm:wire_rank} and Lemma~\ref{lem:qomega_rigidity}). Panel~(b) depicts the four-bucket parity surgery (Lemma~\ref{lem:bucket_splice}) that absorbs $-2g(x)$ into $S_2$ and $S_3$ at zero extra $T$-gates.}\label{fig:bucket_splice}
+\end{figure}
+
+\begin{theorem}[Unconditional Strong OP4 and Supplement OP3 at $(3, 1)$]\label{thm:stratum31_strong}
+For every $n \ge 1$, every clean ancilla count $a \ge 0$, every diagonal level-$3$ gate $U \in \Cliff_3$ (pure-cubic or general, with arbitrary $\DeltaOP(U)$), and every measurement-free clean-ancilla circuit $W$ in stratum $(h, \rho_G) = (3, 1)$, the stronger interference-correction inequality holds unconditionally and resolves both Strong OP4 and Mazumder Supplement Open Problem~3:
+\begin{equation}\label{eq:h3_strong_op4}
+\delta(\kappa) \le \Nker \qquad \text{and} \qquad t \ge \delta(U) \ge \fl(U).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:wire_rank} and Lemma~\ref{lem:qomega_rigidity}, strip all $w_1$-independent parities $P_2^{\mathrm{free}}(x)$ from $P_2$ and all $w_2$-independent parities $P_3^{\mathrm{free}}(x)$ from $P_3$ into the kernel-free sum $\psi(x) = P_1(x) + P_2^{\mathrm{free}}(x) + P_3^{\mathrm{free}}(x) + P_4(x, b(x))$ ($\delta(\psi) \le N_0$), leaving the stripped kernel-meeting blocks $\widehat{P}_2(x, w_1) = P_2(x, w_1) - P_2^{\mathrm{free}}(x)$ and $\widehat{P}_3(x, w_2) = P_3(x, w_2) - P_3^{\mathrm{free}}(x)$. The circuit phase then decomposes as $\phi(x) \equiv \psi(x) + \kappa(x) \pmod 8$, where $\kappa(x) \equiv \widehat{P}_2(x, 0) + \widehat{P}_3(x, 0) + 1 - 2 g(x) \pmod 8$ has $\Nker = t'_2 + t'_3$ kernel-meeting odd parities ($S_2, S_3$) and $g \in \RM(2, n)$ has symplectic rank $2k \in \{0, 2\}$.
+
+If $k = 0$, $g$ is affine, so $-2g(x)$ is a diagonal Clifford. Hence $\kappa(x) \equiv \widehat{P}_2(x, 0) + \widehat{P}_3(x, 0) + \mathrm{Clifford} \pmod 8$ is represented directly by $S_2 \sqcup S_3$ of cardinality at most $t'_2 + t'_3 = \Nker$, giving $\delta(\kappa) \le \Nker$ and $t \ge N_0 + \Nker \ge \delta(\psi) + \delta(\kappa) \ge \delta(U)$.
+
+If $k = 1$, align coordinates via $\GL_n(\F_2)$ so $g(x) = x_0 x_1 \oplus \ell(x)$ with $\ell(x) = c_0 x_0 \oplus c_1 x_1 \oplus (\Delta_{\mathrm{target}} \cdot x) \oplus \ell_0$ and $(\Delta_{\mathrm{target}})_0 = (\Delta_{\mathrm{target}})_1 = 0$. Using $x_0^2 = x_0$ and $x_1^2 = x_1$, the linear terms $c_0 x_0$ and $c_1 x_1$ contribute $4(c_0 + c_1) x_0 x_1$, which is Clifford modulo $8$. Thus
+\[
+-2 g(x) \equiv -2 x_0 x_1 + 4(\Delta_{\mathrm{target}} \cdot x) x_0 x_1 + \mathrm{Clifford} \pmod 8.
+\]
+The moments of $\kappa$ are therefore $M_1(\kappa) = 0 \oplus 0 \oplus 0 = 0$, $Q(\kappa) = Q_{01} \oplus Q_{01} \oplus Q_{01} = Q_{01}$, and $T(\kappa) = T(S_2) \oplus T(S_3) \oplus (\Delta_{\mathrm{target}} \wedge Q_{01})$. Applying Lemma~\ref{lem:bucket_splice} produces an explicit parity multiset $S_{\mathrm{final}}$ of cardinality at most $t'_2 + t'_3 = \Nker$ matching all moments of $\kappa$ of order $1, 2, 3$. Dropping any zero rows and duplicate pairs yields a representation of $\kappa$ of size at most $\Nker$. Thus $\delta(\kappa) \le \Nker$, and by~\eqref{eq:interference_sum} we conclude $t \ge \delta(U)$.
+\end{proof}
+
+\FloatBarrier

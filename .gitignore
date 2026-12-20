@@ -1,0 +1,17 @@
+.lake/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.nav
+paper/*.snm

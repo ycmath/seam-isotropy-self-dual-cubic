@@ -1,0 +1,23 @@
+\section{Scope Boundaries and Open Problems}\label{sec:open}
+
+The results of Sections~\ref{sec:self_dual}--\ref{sec:op4_bipartite} resolve Mazumder's Open Problem~5 through the binary self-dual code correspondence, settle the all-$n$ line-cubic conjecture, and establish unconditional Strong OP4 across stratum $(3, 1)$, all non-cancelling subcases of stratum $(4, 1)$, and every ordered two-layer commuting seam of intrinsic cross-commutation rank $s \le 1$. Three concrete open problems demarcate the remaining frontier.
+
+\begin{openproblem}[Closing the two-gate slack in $(4, 1)$ at $k = 2$]\label{op:k2_slack}
+Theorem~\ref{thm:stratum41_k2} proves sharp Weak OP4 ($t \ge \fl(U)$) and $t \ge \delta(U) - 2$ unconditionally in the $k = 2$ degree-$4$ cancellation subcase of stratum $(4, 1)$, together with Strong OP4 ($t \ge \delta(U)$) whenever $\DeltaOP(U) \le 6$ (Pfaffian $0$) or $\DeltaOP(U) \le 10$ (Pfaffian $1$). Determine whether an improved rank-$4$ parity surgery closes the $2$-gate slack between $\delta(\kappa) \le \Nker + 2$ and $\delta(\kappa) \le \Nker$ for pure-cubic gates with $\DeltaOP(U) \ge 8$ (and for general diagonal $\Cliff_3$ gates outside the radical-bound regime).
+\end{openproblem}
+
+\begin{openproblem}[Higher-rank and deeper measurement-free seams]\label{op:higher_seam}
+Lemma~\ref{lem:seam_rank} and Theorem~\ref{thm:bipartite_rank1} close every measurement-free circuit admitting two ordered commuting Pauli-gadget layers of intrinsic cross-commutation rank $s \le 1$, and Fact~\ref{fact:ancilla_audit} closes system-diagonal $1$-ancilla circuits up to $t_{\mathrm{anc}} = 7$. Beyond the $(4, 1)$ $k = 2$ Strong-OP4 residual of Open Problem~\ref{op:k2_slack}, any counterexample to Mazumder Open Problem~4 (or any general all-$h$ proof) must address ordered two-layer seams with intrinsic rank $s \ge 2$, ordered commuting-layer depth at least $3$ (longest path length $\ge 2$ in the anticommutation DAG $\vec{\Gamma}$), circuits with system-$X$ Pauli gadgets arising from ancilla-to-system CNOT back-action, or system-diagonal $1$-ancilla words at $t_{\mathrm{anc}} \ge 8$.
+\end{openproblem}
+
+\begin{openproblem}[Injectivity of $\Phi$ for $2m \ge 22$ and degree-$4$ forests]\label{op:injectivity}
+Fact~\ref{fact:census} establishes injectivity of the canonical cubic map $\Phi : \widetilde{\mathcal{C}} \mapsto [\overline{T}_{\widetilde{\mathcal{C}}}]$ across all $13$ indecomposable $[2m, m, \ge 4]$ self-dual binary codes for $2m \le 20$. Determine whether $\Phi$ remains injective for $2m \ge 22$ (where two distinct self-dual codes might share isomorphic canonical quotient cubics), and decide Mazumder's Conjecture~43~\cite{Mazumder2026} for linear-overlap CCZ layers whose spanning forests require a vertex of degree $4$ (starting at $m = 9, n = 19$).
+\end{openproblem}
+
+A parallel line of work investigates transversal diagonal gates in quantum error-correcting codes~\cite{Haruna2026,GolowichTamoZhu2026}. Extending the self-dual code and ordered-seam methods of this manuscript to transversal diagonal gates in non-CSS stabilizer codes or odd-prime qudit codes lies outside the scope of the present work and remains a subject for future investigation.
+
+\subsection*{Authorship and provenance}
+
+Won Chul Yang conceived the research program and takes full responsibility for the mathematical statements, proofs, and accompanying verification artifacts. Automated computational and formal-verification tools assisted with mathematical exploration, Lean~4 proof engineering, verification scripting, and manuscript preparation under author review, with the core Lean~4 kernel and independent exact-arithmetic replays serving as the verification gate. The manuscript has received no independent human peer review.
+
+\FloatBarrier

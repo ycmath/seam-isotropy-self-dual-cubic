@@ -1,0 +1,229 @@
+\section[Self-Dual Code Classification]{Self-Dual Code Classification of Tight Pure-Cubic Gates}\label{sec:self_dual}
+
+A parity representation of a pure-cubic gate $U_f$ spans a binary self-orthogonal linear code whose triple intersection form reproduces $T_f$. Establishing the exact parity of $\delta(U_f)$ and completing this self-orthogonal code to a self-dual code classifies both exact floor attainment and every higher defect level.
+
+\subsection{Universal oddness and canonical self-dual cubics}\label{sec:oddness_canonical}
+
+\begin{theorem}[Universal oddness]\label{thm:oddness}
+For every non-Clifford pure-cubic gate $U_f$ on $n \ge 3$ qubits, the exact Hadamard-free $T$-count $\delta(U_f)$ is odd. Consequently, the tightness excess $\DeltaOP(U_f) = \delta(U_f) - (2\nu(U_f) + 1)$ is an even nonnegative integer.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{S} = \{y_1, \dots, y_t\} \subseteq \F_2^n \setminus \{0\}$ be any parity representation of $U_f$, so that $M_{\{a\}}(\mathcal{S}) = 0$, $M_{\{a,b\}}(\mathcal{S}) = 0$, and $M_{\{a,b,c\}}(\mathcal{S}) = T_{abc}$ for all distinct $a, b, c \in \{1, \dots, n\}$. Suppose for contradiction that $t = 2k$ is even ($k \ge 1$). Set $v = y_1 \in \mathcal{S}$ and define the translated set $\mathcal{S}' = \{ y_j \oplus v : 2 \le j \le 2k \}$. Because $y_1 \oplus v = 0$ is removed and all $y_j$ are distinct, $\mathcal{S}' \subseteq \F_2^n \setminus \{0\}$ has cardinality $2k - 1$.
+
+Write $M_A(\mathcal{S}')$ by expanding $(y_j \oplus v)_a = (y_j)_a + v_a \pmod 2$ over all $j \in \{1, \dots, 2k\}$, observing that $j = 1$ contributes $(y_1 \oplus v)_a = 0$ to every nonempty subset $A$. For each $a \in \{1, \dots, n\}$,
+\[
+M_{\{a\}}(\mathcal{S}') = \sum_{j=1}^{2k} \bigl((y_j)_a + v_a\bigr) = M_{\{a\}}(\mathcal{S}) + 2k v_a \equiv 0 \pmod 2.
+\]
+For each pair $a \neq b$,
+\[
+M_{\{a,b\}}(\mathcal{S}') = M_{\{a,b\}}(\mathcal{S}) + v_a M_{\{b\}}(\mathcal{S}) + v_b M_{\{a\}}(\mathcal{S}) + 2k v_a v_b \equiv 0 \pmod 2.
+\]
+For every triple of distinct indices $a, b, c$,
+\begin{align*}
+M_{\{a,b,c\}}(\mathcal{S}') &= M_{\{a,b,c\}}(\mathcal{S}) + v_a M_{\{b,c\}}(\mathcal{S}) + v_b M_{\{a,c\}}(\mathcal{S}) + v_c M_{\{a,b\}}(\mathcal{S}) \\
+&\quad + v_a v_b M_{\{c\}}(\mathcal{S}) + v_a v_c M_{\{b\}}(\mathcal{S}) + v_b v_c M_{\{a\}}(\mathcal{S}) + 2k v_a v_b v_c \\
+&\equiv M_{\{a,b,c\}}(\mathcal{S}) \pmod 2.
+\end{align*}
+Thus $\mathcal{S}'$ represents $U_f$ with $2k - 1 < 2k$ parities. A minimum-size representation therefore cannot have even cardinality, so $\delta(U_f)$ is odd and $\DeltaOP(U_f) = \delta(U_f) - (2\nu(U_f) + 1) \in 2\Z_{\ge 0}$.
+\end{proof}
+
+In particular, no pure-cubic gate on any number of qubits has $\delta(U_f) = 2\nu(U_f) + 2$. We next construct the canonical alternating $3$-form attached to any binary self-dual code.
+
+\begin{lemma}[Canonical quotient cubic of a self-dual code]\label{lem:canonical_quotient}
+Let $\widetilde{\mathcal{C}} \subseteq \F_2^{2m}$ be a binary $[2m, m]$ self-dual linear code with $m \ge 1$. Define the symmetric trilinear form $T_{\widetilde{\mathcal{C}}} : \widetilde{\mathcal{C}}^3 \to \F_2$ by
+\begin{equation}\label{eq:code_cubic}
+T_{\widetilde{\mathcal{C}}}(u, v, w) = \sum_{j=1}^{2m} u_j v_j w_j \pmod 2.
+\end{equation}
+Then the following properties hold.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $T_{\widetilde{\mathcal{C}}}$ is alternating, and the all-ones vector $\mathbf{1}_{2m} \in \widetilde{\mathcal{C}}$ lies in its radical. Hence $T_{\widetilde{\mathcal{C}}}$ descends canonically to an alternating $3$-form $\overline{T}_{\widetilde{\mathcal{C}}} \in \Lambda^3\bigl((\widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle)^*\bigr)$ on $\F_2^{m-1}$.
+\item For every coordinate $p \in \{1, \dots, 2m\}$, the shortened subcode $\mathcal{C}_p = \{ u \in \widetilde{\mathcal{C}} : u_p = 0 \}$ projects isomorphically onto $\widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$. Restricting $T_{\widetilde{\mathcal{C}}}$ to $\mathcal{C}_p$ realizes $\overline{T}_{\widetilde{\mathcal{C}}}$ independently of $p$.
+\item The form $\overline{T}_{\widetilde{\mathcal{C}}}$ is non-degenerate if and only if $\widetilde{\mathcal{C}}$ is indecomposable. Moreover, whenever $m \ge 2$, indecomposability forces $d(\widetilde{\mathcal{C}}) \ge 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $u, v \in \widetilde{\mathcal{C}}$, self-duality yields
+\[
+T_{\widetilde{\mathcal{C}}}(u, u, v) = \sum_{j=1}^{2m} u_j v_j = \langle u, v \rangle = 0, \qquad
+T_{\widetilde{\mathcal{C}}}(\mathbf{1}_{2m}, u, v) = \langle u, v \rangle = 0.
+\]
+Therefore $T_{\widetilde{\mathcal{C}}}$ is alternating and $\mathbf{1}_{2m}$ belongs to its radical, proving item~(1).
+
+For any coordinate $p$, the projection $\pi : \mathcal{C}_p \to \widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$ has kernel $\mathcal{C}_p \cap \langle \mathbf{1}_{2m} \rangle = \{0\}$ because $(\mathbf{1}_{2m})_p = 1$. Since $\dim \mathcal{C}_p = m - 1 = \dim(\widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle)$, $\pi$ is an isomorphism. For any $u, v, w \in \mathcal{C}_p$, the $p$-th summand $u_p v_p w_p$ vanishes, so puncturing $\mathcal{C}_p$ at coordinate $p$ leaves $T_{\widetilde{\mathcal{C}}}(u, v, w)$ unchanged and yields the same $\GL_{m-1}(\F_2)$-orbit regardless of $p$, proving item~(2).
+
+For item~(3), when $m = 1$, the unique $[2, 1]$ self-dual code $\widetilde{\mathcal{C}} = \{00, 11\}$ is indecomposable and $\overline{T}_{\widetilde{\mathcal{C}}}$ acts on the zero-dimensional space $\F_2^0$, which is vacuously non-degenerate. Assume now $m \ge 2$. A nonzero coset $[u] \in \widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$ (meaning $u \in \widetilde{\mathcal{C}} \setminus \{0, \mathbf{1}_{2m}\}$) lies in the radical of $\overline{T}_{\widetilde{\mathcal{C}}}$ if and only if $\langle u \star v, w \rangle = T_{\widetilde{\mathcal{C}}}(u, v, w) = 0$ for all $v, w \in \widetilde{\mathcal{C}}$, where $(u \star v)_j = u_j v_j$ is the coordinatewise Schur product. By self-duality $\widetilde{\mathcal{C}}^\perp = \widetilde{\mathcal{C}}$, this condition is equivalent to
+\begin{equation}\label{eq:radical_schur}
+u \star v \in \widetilde{\mathcal{C}} \qquad \text{for all } v \in \widetilde{\mathcal{C}}.
+\end{equation}
+If $\widetilde{\mathcal{C}} = \widetilde{\mathcal{C}}_1 \oplus \widetilde{\mathcal{C}}_2$ decomposes across a nontrivial partition $I_1 \sqcup I_2$, then $u = \mathbf{1}_{I_1} \in \widetilde{\mathcal{C}} \setminus \{0, \mathbf{1}_{2m}\}$ maps every $v = (v_1, v_2) \in \widetilde{\mathcal{C}}$ to $u \star v = (v_1, 0) \in \widetilde{\mathcal{C}}$, so $\overline{T}_{\widetilde{\mathcal{C}}}$ is degenerate. In particular, any weight-$2$ codeword $u$ supported on $I_1 = \{a, b\}$ forces $v_a = v_b$ for all $v \in \widetilde{\mathcal{C}}$ (as $\langle u, v \rangle = 0$), yielding $u \star v = v_a u \in \widetilde{\mathcal{C}}$ and splitting $\widetilde{\mathcal{C}} = \{0, u\} \oplus \widetilde{\mathcal{C}}_2$ on $I_1 \sqcup I_1^c$. Indecomposability at $m \ge 2$ therefore automatically implies $d(\widetilde{\mathcal{C}}) \ge 4$.
+
+Conversely, suppose $u \in \widetilde{\mathcal{C}} \setminus \{0, \mathbf{1}_{2m}\}$ satisfies~\eqref{eq:radical_schur}. Put $I_1 = \supp(u)$ and $I_2 = \{1, \dots, 2m\} \setminus I_1$, both nonempty. For every $v \in \widetilde{\mathcal{C}}$, both $v|_{I_1} = u \star v$ and $v|_{I_2} = v \oplus (u \star v)$ lie in $\widetilde{\mathcal{C}}$. Setting $\widetilde{\mathcal{C}}_i = \{ v \in \widetilde{\mathcal{C}} : \supp(v) \subseteq I_i \}$ for $i \in \{1, 2\}$ gives $\widetilde{\mathcal{C}} = \widetilde{\mathcal{C}}_1 \oplus \widetilde{\mathcal{C}}_2$. Since $\widetilde{\mathcal{C}}_1$ and $\widetilde{\mathcal{C}}_2$ have disjoint supports and $\widetilde{\mathcal{C}}$ is self-dual, each $\widetilde{\mathcal{C}}_i$ is self-dual on $I_i$, so $\widetilde{\mathcal{C}}$ is decomposable.
+\end{proof}
+
+\subsection{Grand self-dual code embedding theorem}\label{sec:grand_embedding}
+
+\begin{theorem}[Grand self-dual code embedding]\label{thm:self_dual_embedding}
+Let $U_f$ be a non-Clifford pure-cubic gate on $n$ qubits with cubic radical $R$ of dimension $d$, stabilizer nullity $\nu = n - d \ge 3$, and reduced non-degenerate alternating $3$-form $T_{\bar{f}} \in \Lambda^3((\F_2^n / R)^*)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For every integer $k \ge 0$, the inequality $\delta(U_f) \le 2\nu + 1 + 2k$ holds if and only if there exist a binary self-dual code $\widetilde{\mathcal{C}}$ of parameters $[2\nu + 2 + 2k, \nu + 1 + k]$ and a codimension-$k$ subspace $H \le \widetilde{\mathcal{C}} / \langle \mathbf{1} \rangle$ ($\dim H = \nu$) such that $T_{\bar{f}} \cong_{\GL_\nu(\F_2)} \overline{T}_{\widetilde{\mathcal{C}}}|_{H^3}$.
+\item At the exact defect level $k = \DeltaOP(U_f) / 2$, meaning $\delta(U_f) = 2\nu + 1 + 2k$, every realizing self-dual code $\widetilde{\mathcal{C}}$ of length $2\nu + 2 + 2k$ automatically satisfies $d(\widetilde{\mathcal{C}}) \ge 4$. Equivalently,
+\begin{equation}\label{eq:exact_defect_min}
+\frac{\DeltaOP(U_f)}{2} = \min\Bigl\{\, k \ge 0 :
+\begin{array}{@{}l@{}}
+\exists\, [2\nu + 2 + 2k,\, \nu + 1 + k,\, \ge 4]\text{ self-dual }\widetilde{\mathcal{C}},\\
+H \le \widetilde{\mathcal{C}}/\langle \mathbf{1}\rangle,\; T_{\bar{f}} \cong \overline{T}_{\widetilde{\mathcal{C}}}|_{H^3}
+\end{array}
+\,\Bigr\}.
+\end{equation}
+\item At $k = 0$, exact floor attainment $\delta(U_f) = 2\nu + 1$ holds if and only if $T_{\bar{f}} \cong_{\GL_\nu(\F_2)} \overline{T}_{\widetilde{\mathcal{C}}}$ for an indecomposable $[2\nu + 2, \nu + 1, \ge 4]$ self-dual binary linear code $\widetilde{\mathcal{C}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By CNOT alignment of the radical $R$ to the last $d$ coordinates and restriction monotonicity~\cite[Lemma~11]{Mazumder2026}, $\delta(U_f) = \delta(U_{\bar{f}})$. We therefore assume $d = 0$ and $\nu = n$.
+
+For the reverse direction of~(1), suppose $T_f \cong \overline{T}_{\widetilde{\mathcal{C}}}|_{H^3}$ for a $[2n + 2 + 2k, n + 1 + k]$ self-dual code $\widetilde{\mathcal{C}}$ and an $n$-dimensional subspace $H \le \widetilde{\mathcal{C}} / \langle \mathbf{1} \rangle$. Fix any coordinate $p$ and let $H_p \le \mathcal{C}_p$ be the $n$-dimensional preimage of $H$ under the isomorphism $\mathcal{C}_p \xrightarrow{\sim} \widetilde{\mathcal{C}} / \langle \mathbf{1} \rangle$ of Lemma~\ref{lem:canonical_quotient}. Puncturing $H_p$ at coordinate $p$ produces an $n$-dimensional self-orthogonal subspace of $\F_2^t$ of length $t = 2n + 1 + 2k$. Choose a basis $c_1, \dots, c_n \in \F_2^t$ of this punctured space and form the matrix $Y \in \F_2^{t \times n}$ with columns $c_1, \dots, c_n$. Every $c_a$ has even weight ($\langle c_a, c_a \rangle = 0$), every pair is orthogonal ($\langle c_a, c_b \rangle = 0$), and $\sum_{j=1}^t (c_a)_j (c_b)_j (c_c)_j = \overline{T}_{\widetilde{\mathcal{C}}}(c_a, c_b, c_c) = (T_f)_{abc}$. Dropping zero rows and cancelling identical rows in pairs preserves all moments of order $1, 2, 3$ and leaves a parity set $\mathcal{S} \subseteq \F_2^n \setminus \{0\}$ of size at most $t = 2n + 1 + 2k$ representing $U_f$. Hence $\delta(U_f) \le 2n + 1 + 2k$.
+
+For the forward direction of~(1), suppose $\delta(U_f) \le 2n + 1 + 2k$. By Theorem~\ref{thm:oddness}, $\delta(U_f) = 2n + 1 + 2k'$ for some integer $0 \le k' \le k$. Let $\mathcal{S} \subseteq \F_2^n \setminus \{0\}$ be a parity set of size $t' = 2n + 1 + 2k'$ representing $U_f$, and let $Y \in \F_2^{t' \times n}$ have the elements of $\mathcal{S}$ as its rows. Append $2(k - k') + 1$ zero rows to $Y$ to obtain a matrix $\widetilde{Y} \in \F_2^{2m \times n}$ of length $2m = 2n + 2 + 2k$. Because $T_f$ is non-degenerate, $\ker \widetilde{Y} \subseteq R = \{0\}$, so $\mathcal{D}_0 = \im(\widetilde{Y}) \subseteq \F_2^{2m}$ has dimension $n$ and is self-orthogonal. Moreover, $\mathbf{1}_{2m} \in \mathcal{D}_0^\perp \setminus \mathcal{D}_0$ because the final coordinate of every vector in $\mathcal{D}_0$ vanishes. Set $\mathcal{D} = \mathcal{D}_0 \oplus \langle \mathbf{1}_{2m} \rangle$. Then $\dim \mathcal{D} = n + 1$ and $\mathcal{D} \subseteq \mathcal{D}^\perp$.
+
+The quotient $W = \mathcal{D}^\perp / \mathcal{D}$ has dimension $(2m - n - 1) - (n + 1) = 2k$ and inherits a non-degenerate alternating bilinear form from the standard inner product on $\F_2^{2m}$, since every vector in $\mathcal{D}^\perp$ is orthogonal to $\mathbf{1}_{2m}$ and therefore has even weight. Let $\pi_W : \mathcal{D}^\perp \to W$ be the canonical quotient map. Any maximal isotropic subspace $L \le W$ has dimension $k$, constructed inductively by choosing any nonzero vector $v_1 \in W$ and recursing on $v_1^\perp / \langle v_1 \rangle$. Lifting $L$ to $\widetilde{\mathcal{C}} = \pi_W^{-1}(L) \subseteq \F_2^{2m}$ produces a $[2n + 2 + 2k, n + 1 + k]$ self-dual code containing $\mathcal{D}_0$. Under the quotient projection $\pi_1 : \widetilde{\mathcal{C}} \to \widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$, the image $H = \pi_1(\mathcal{D}_0)$ has dimension $n$ and satisfies $\overline{T}_{\widetilde{\mathcal{C}}}|_{H^3} \cong T_f$, because the appended zero rows do not affect~\eqref{eq:code_cubic}.
+
+For~(2), suppose $k = \DeltaOP(U_f)/2$ so $\delta(U_f) = 2n + 1 + 2k = 2m - 1$, and let $\widetilde{\mathcal{C}} \subseteq \F_2^{2m}$ be any $[2m, m]$ self-dual code together with an $n$-dimensional subspace $H \le \widetilde{\mathcal{C}}/\langle \mathbf{1}_{2m} \rangle$ satisfying $\overline{T}_{\widetilde{\mathcal{C}}}|_{H^3} \cong T_f$. Fix any coordinate $p \in \{1, \dots, 2m\}$, let $H_p \le \mathcal{C}_p$ be the preimage of $H$ under $\mathcal{C}_p \xrightarrow{\sim} \widetilde{\mathcal{C}}/\langle \mathbf{1}_{2m} \rangle$, and let $\widetilde{Y} \in \F_2^{2m \times n}$ have columns forming a basis of $H_p$ (so row $p$ of $\widetilde{Y}$ is zero). Puncturing $\widetilde{Y}$ at row $p$ gives a parity matrix $Y \in \F_2^{(2m - 1) \times n}$ representing $U_f$ in $2m - 1 = \delta(U_f)$ rows. Minimality of $\delta(U_f)$ rules out any zero row in $Y$ (which could be deleted) and any pair of identical rows in $Y$ (which would cancel in pairs without changing any moment of order $1, 2, 3$). Therefore all $2m$ rows of $\widetilde{Y}$ are pairwise distinct. Set $\mathcal{D} = H_p \oplus \langle \mathbf{1}_{2m} \rangle \subseteq \widetilde{\mathcal{C}}$. By self-duality, $\widetilde{\mathcal{C}} \subseteq \mathcal{D}^\perp$. Every vector $w \in \mathcal{D}^\perp$ satisfies $\langle w, \mathbf{1}_{2m} \rangle = 0$ and thus has even weight (ruling out weight $1$). If a weight-$2$ vector $w \in \mathcal{D}^\perp$ were supported on $\{a, b\}$, then $\langle w, c \rangle = 0$ for every column $c$ of $\widetilde{Y}$ would force rows $a$ and $b$ of $\widetilde{Y}$ to coincide, contradicting distinctness. Hence $d(\widetilde{\mathcal{C}}) \ge d(\mathcal{D}^\perp) \ge 4$. Together with~(1), this establishes~\eqref{eq:exact_defect_min}.
+
+For~(3), at $k = 0$ we have $m = n + 1 \ge 4$, $H = \widetilde{\mathcal{C}} / \langle \mathbf{1}_{2n+2} \rangle$, and $\overline{T}_{\widetilde{\mathcal{C}}} \cong T_f$. Since $T_f$ is non-degenerate, Lemma~\ref{lem:canonical_quotient}(3) forces $\widetilde{\mathcal{C}}$ to be indecomposable with $d(\widetilde{\mathcal{C}}) \ge 4$. Conversely, any indecomposable $[2n+2, n+1, \ge 4]$ self-dual code yields a non-degenerate cubic with $\delta(U_f) \le 2n + 1$, hence $\delta(U_f) = 2n + 1$ by~\eqref{eq:isotropy_floor_cubic}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=navyink, fill=panelbg, rounded corners=2pt, minimum height=1.15cm, inner sep=5pt, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=5pt]}, thick, navyink},
+  darr/.style={-{Stealth[length=5pt]}, thick, tealink, dashed},
+  lbl/.style={font=\scriptsize, text=slateink, align=center}
+]
+\node[box, text width=3.5cm] (sd) at (0, 0) {Indecomposable self-dual\\$[2\nu+2,\, \nu+1,\, \ge 4]$ code $\widetilde{\mathcal{C}}$};
+\node[box, text width=3.6cm] (quot) at (5.3, 0) {Canonical quotient cubic\\$\overline{T}_{\widetilde{\mathcal{C}}} \in \Lambda^3((\widetilde{\mathcal{C}}/\langle \mathbf{1}\rangle)^*)$};
+\node[box, text width=3.5cm] (gate) at (10.6, 0) {Tight pure-cubic gate\\$U_f$ with $\delta(U_f) = 2\nu + 1$};
+
+\node[box, draw=tealink, text width=3.5cm] (sdk) at (0, -2.25) {Self-dual $[2\nu+2+2k,$\\$\nu+1+k,\, \ge 4]$ code $\widetilde{\mathcal{C}}_k$};
+\node[box, draw=tealink, text width=3.6cm] (res) at (5.3, -2.25) {Codimension-$k$ slice\\$\overline{T}_{\widetilde{\mathcal{C}}_k}\big|_{H^3}$ ($\dim H = \nu$)};
+\node[box, draw=tealink, text width=3.5cm] (gatek) at (10.6, -2.25) {Exact defect level $2k$\\$\delta(U_f) = 2\nu + 1 + 2k$};
+
+\draw[arr] (sd) -- node[above, lbl]{$\Phi$} (quot);
+\draw[arr] (quot) -- node[above, lbl]{puncture $p$} (gate);
+\draw[darr] (sdk) -- node[above, lbl]{restrict $H$} (res);
+\draw[darr] (res) -- node[above, lbl]{minimal $k$} (gatek);
+\draw[arr, slateink] (gate.north) to[bend right=12] node[above, lbl, yshift=1pt]{append $0$ row ($k = 0$)} (sd.north);
+\end{tikzpicture}
+\caption{Correspondence of Theorem~\ref{thm:self_dual_embedding} between binary self-dual codes and the exact $T$-count hierarchy of non-Clifford pure-cubic gates. The top row ($k = 0$) characterizes exact floor attainment $\delta(U_f) = 2\nu + 1$. The bottom row ($k \ge 1$) characterizes every higher even defect level $\DeltaOP(U_f) = 2k$.}\label{fig:self_dual_functor}
+\end{figure}
+
+Figure~\ref{fig:self_dual_functor} displays the functorial structure of Theorem~\ref{thm:self_dual_embedding}. Since the number of $[2n + 2, n + 1]$ self-dual codes grows as $2^{n^2/2 + o(n^2)}$ by~\eqref{eq:pless_mass} while $|\Lambda^3(\F_2^n)^*| = 2^{\binom{n}{3}}$, Theorem~\ref{thm:self_dual_embedding} immediately implies that the fraction of tight cubic forms on $n$ qubits decays as $2^{-\Omega(n^3)}$.
+
+\subsection{Exact censuses through \texorpdfstring{$n = 9$}{n = 9}, complete \texorpdfstring{$n = 7$}{n = 7} atlas, and Golay gates}\label{sec:census_golay}
+
+Applying Theorem~\ref{thm:self_dual_embedding} to the Pless-mass-certified classification of binary self-dual codes of lengths $2m = 8, 10, \dots, 20$~\cite{Pless1972,PlessSloane1975} yields an exact census of all non-degenerate tight pure-cubic orbits through $n = 9$ and the complete $11$-orbit atlas at $n = 7$.
+
+\begin{fact}[Self-dual tight census ($n \le 9$) and complete $n = 7$ orbit atlas]\label{fact:census}
+Exact enumeration verified by the Pless mass identity~\eqref{eq:pless_mass} and explicit parity-set certification establishes the following results.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item For $2m \in \{8, 10, 12, 14, 16, 18, 20\}$ ($n = m - 1 \in \{3, 4, 5, 6, 7, 8, 9\}$), the counts of indecomposable $[2m, m, \ge 4]$ self-dual binary codes are $1, 0, 1, 1, 2, 2, 6$ (total $13$ codes), listed in Table~\ref{tab:census_2m}. All $13$ codes induce pairwise distinct $\GL_n(\F_2)$-orbits (separated by contraction-rank histograms), so the map $\Phi : \widetilde{\mathcal{C}} \mapsto [\overline{T}_{\widetilde{\mathcal{C}}}]$ is injective for all $2m \le 20$.
+\item On $n = 7$, the $11$ nonzero $\GL_7(\F_2)$-orbits of $\RM(3, 7) / \RM(2, 7)$ sum to $34{,}359{,}738{,}367 = 2^{35} - 1$. Exactly $5$ orbits are tight ($\delta = 2\nu + 1$) and $6$ are strict, with exact invariants given in Table~\ref{tab:n7_atlas}. Among the $6$ non-degenerate orbits, exactly $2$ are tight ($d_{16}^+$ and $f_{16}$). The unique orbit with $\qwlin = 3$ is the $G_2(2)$ octonion $3$-form $O_{7.10}$, with $|\mathrm{Stab}| = 12{,}096$, $\low = 0$, and exact $\delta = 19$.
+\item On $n = 8$, exactly $2$ non-degenerate orbits are tight ($\delta = 17$): the line cubic $f_8$ ($h_{18}$) and the forest-glued cubic $x_0(x_1 x_2 + x_3 x_4) + x_5 x_6 x_7$ ($i_{18,1}$). On $n = 9$, exactly $6$ non-degenerate orbits are tight ($\delta = 19$), including three orbits with $\qwlin = 3$ ($D_3$, $f_9$, and Pless code $j_{20} = (d_4^5)^+$). The code $j_{20}$ has $5$ weight-$4$ codewords partitioning $\{1, \dots, 20\}$ into five disjoint quads and produces a tight $n = 9$ gate with $\low = 5$ and unique $4$-dimensional $2$-isotropic plane ($\alpha_2 = 4$), outside all forest, line, and factorizable tight families of~\cite{Mazumder2026}.
+\end{enumerate}
+\end{fact}
+
+\begin{table}[tbp]
+\centering
+\caption{Complete exact $\GL_7(\F_2)$-orbit atlas of all $11$ nonzero classes in $\RM(3,7)/\RM(2,7)$ (sum $34{,}359{,}738{,}367 = 2^{35} - 1$). Every exact $\delta$ is certified by an explicit parity set and self-dual code non-existence at length $\delta - 1$.}\label{tab:n7_atlas}
+\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llrrrrrrrrrrl@{}}
+\toprule
+Orbit & Class & $|O|$ & $d$ & $\nu$ & $2\nu+1$ & $\flmw$ & $\delta$ & $\DeltaOP$ & $\low$ & $\qwlin$ & $\alpha_2(\#)$ & Witness code \\
+\midrule
+$O_{7.1}$ & $\mathrm{CCZ}$ ($d=4$) & $11{,}811$ & $4$ & $3$ & $7$ & $7$ & $7$ & $0$ & $127$ & $1$ & $5(7)$ & $e_8$ \\
+$O_{7.2}$ & $\mathrm{factor\_sp6}$ & $1{,}763{,}776$ & $0$ & $7$ & $15$ & $15$ & $15$ & $0$ & $63$ & $1$ & $3(135)$ & $d_{16}^+$ \\
+$O_{7.3}$ & $W_1$ ($d=2$) & $2{,}314{,}956$ & $2$ & $5$ & $11$ & $11$ & $11$ & $0$ & $63$ & $1$ & $4(15)$ & $d_{12}$ \\
+$O_{7.4}$ & $\F_4$ ($d=1$) & $21{,}165{,}312$ & $1$ & $6$ & $13$ & $17$ & $17$ & $4$ & $1$ & $2$ & $3(21)$ & $h_{18}$ (codim $2$) \\
+$O_{7.5}$ & $D_2$ ($d=1$) & $45{,}354{,}240$ & $1$ & $6$ & $13$ & $13$ & $13$ & $0$ & $29$ & $2$ & $3(49)$ & $(e_7^2)^+$ \\
+$O_{7.6}$ & $\triangle$ ($d=1$) & $59{,}527{,}440$ & $1$ & $6$ & $13$ & $15$ & $15$ & $2$ & $15$ & $2$ & $4(1)$ & $f_{16}$ (codim $1$) \\
+$O_{7.7}$ & $G_2$-Fano & $238{,}109{,}760$ & $0$ & $7$ & $15$ & $17$ & $19$ & $4$ & $7$ & $2$ & $3(15)$ & $c_{20,3}$ (codim $2$) \\
+$O_{7.8}$ & $\F_4$-ext & $444{,}471{,}552$ & $0$ & $7$ & $15$ & $17$ & $19$ & $4$ & $1$ & $2$ & $3(5)$ & $c_{20,6}$ (codim $2$) \\
+$O_{7.9}$ & Line $f_7$ & $2{,}222{,}357{,}760$ & $0$ & $7$ & $15$ & $15$ & $15$ & $0$ & $13$ & $2$ & $3(9)$ & $f_{16}$ \\
+$O_{7.10}$ & $G_2(2)$ octonion & $13{,}545{,}799{,}680$ & $0$ & $7$ & $15$ & $19$ & $19$ & $4$ & $0$ & $3$ & $2(63)$ & $c_{20,5}$ (codim $2$) \\
+$O_{7.11}$ & $D_2$-ext$_2$ & $17{,}778{,}862{,}080$ & $0$ & $7$ & $15$ & $17$ & $17$ & $2$ & $3$ & $2$ & $3(1)$ & $h_{18}$ (codim $1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Complete census of indecomposable $[2m, m, \ge 4]$ binary self-dual codes for $2m = 8, \dots, 20$ ($n = 3, \dots, 9$), together with the equal-coordinate subtracted and extended Golay tight gates ($n = 10, 11$).}\label{tab:census_2m}
+\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}rrllrrY@{}}
+\toprule
+$n$ & $2m$ & Code & Tight Cubic Representative & $\delta$ & $\low$ & Contraction Rank Spectrum \\
+\midrule
+$3$ & $8$ & $e_8$ & $x_0 x_1 x_2$ (CCZ) & $7$ & $7$ & $\{2:7\}$ \\
+$5$ & $12$ & $d_{12}$ & $x_0(x_1 x_4 + x_2 x_3)$ & $11$ & $15$ & $\{2:15,\; 4:16\}$ \\
+$6$ & $14$ & $(e_7^2)^+$ & $x_0 x_4 x_5 + x_1 x_2 x_3$ ($D_2$) & $13$ & $14$ & $\{2:14,\; 4:49\}$ \\
+$7$ & $16$ & $d_{16}^+$ & $x_0(x_1 x_2 + x_3 x_4 + x_5 x_6)$ & $15$ & $63$ & $\{2:63,\; 6:64\}$ \\
+$7$ & $16$ & $f_{16}$ & $f_7 = \sum_{i=0}^4 x_i x_{i+1} x_{i+2}$ & $15$ & $13$ & $\{2:13,\; 4:82,\; 6:32\}$ \\
+$8$ & $18$ & $h_{18}$ & $f_8 = \sum_{i=0}^5 x_i x_{i+1} x_{i+2}$ & $17$ & $9$ & $\{2:9,\; 4:102,\; 6:144\}$ \\
+$8$ & $18$ & $i_{18,1}$ & $x_0(x_1 x_2 + x_3 x_4) + x_5 x_6 x_7$ & $17$ & $22$ & $\{2:22,\; 4:121,\; 6:112\}$ \\
+$9$ & $20$ & $d_{20}^+$ & $x_0(x_1 x_2 + x_3 x_4 + x_5 x_6 + x_7 x_8)$ & $19$ & $255$ & $\{2:255,\; 8:256\}$ \\
+$9$ & $20$ & $c_{20,2}$ & $D_3 = x_0 x_1 x_2 + x_3 x_4 x_5 + x_6 x_7 x_8$ & $19$ & $21$ & $\{2:21,\; 4:147,\; 6:343\}$ \\
+$9$ & $20$ & $c_{20,3}$ & $x_0(x_1 x_2 + x_3 x_4 + x_5 x_6) + x_6 x_7 x_8$ & $19$ & $37$ & $\{2:37,\; 4:218,\; 6:128,\; 8:128\}$ \\
+$9$ & $20$ & $c_{20,4}$ & $x_0 x_1 x_2 + x_2 x_3 x_4 + x_4 x_5 x_6 + x_6 x_7 x_8$ & $19$ & $15$ & $\{2:15,\; 4:144,\; 6:288,\; 8:64\}$ \\
+$9$ & $20$ & $c_{20,5}$ & $f_9 \cong x_0 x_1 x_2 + x_0 x_3 x_4 + x_1 x_5 x_6 + x_2 x_7 x_8$ & $19$ & $9$ & $\{2:9,\; 4:111,\; 6:327,\; 8:64\}$ \\
+$9$ & $20$ & $c_{20,6}$ & Pless $j_{20} = (d_4^5)^+$ pentagonal cubic & $19$ & $5$ & $\{2:5,\; 4:90,\; 6:320,\; 8:96\}$ \\
+\addlinespace[2pt]
+$10$ & $22$ & $g_{22}$ & Equal-coord.\ subtracted Golay $\overline{T}_{g_{22}}$ & $21$ & $0$ & $\{4:77,\; 6:330,\; 8:616\}$ \\
+$11$ & $24$ & $\mathcal{G}_{24}$ & Extended Golay cubic $\overline{T}_{\mathcal{G}_{24}}$ & $23$ & $0$ & $\{6:759,\; 10:1288\}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At $n \le 9$, every tight pure-cubic gate satisfies $\low(f) \ge 5$, reflecting the coding-theoretic bound $d_{\max}(2m) \le 4$ for binary self-dual codes of length $2m \le 20$~\cite{ConwaySloane1990}. Before turning to lengths $22$ and $24$, we establish an exact coordinate-free slice-rank identity holding for every binary self-dual code.
+
+\begin{proposition}[Universal self-dual slice-rank formula]\label{prop:self_dual_slice_rank}
+Let $\widetilde{\mathcal{C}} \subseteq \F_2^{2m}$ be any $[2m, m]$ binary self-dual code. For every codeword $u \in \widetilde{\mathcal{C}}$ with support $S = \supp(u)$ of weight $w = |S|$, define the supported subcode $\widetilde{\mathcal{C}}[S] := \{ c \in \widetilde{\mathcal{C}} : \supp(c) \subseteq S \}$. Then
+\begin{equation}\label{eq:self_dual_slice_rank}
+\rk_{\F_2} \overline{T}_{\widetilde{\mathcal{C}}}([u]) = w - 2 \dim_{\F_2} \widetilde{\mathcal{C}}[S].
+\end{equation}
+In particular, whenever $0 < w < 2 d(\widetilde{\mathcal{C}})$, we have $\widetilde{\mathcal{C}}[S] = \{0, u\}$ and $\rk_{\F_2} \overline{T}_{\widetilde{\mathcal{C}}}([u]) = w - 2$.
+\end{proposition}
+
+\begin{proof}
+Let $\rho_S : \widetilde{\mathcal{C}} \to \F_2^S$ denote coordinate restriction to $S$, with image $V = \im(\rho_S) \subseteq \F_2^S$. A vector $y \in \F_2^S$ lies in $V^\perp$ (with respect to the standard inner product on $\F_2^S$) if and only if its zero-extension $(y, 0_{S^c}) \in \F_2^{2m}$ is orthogonal to every codeword of $\widetilde{\mathcal{C}}$, equivalently belongs to $\widetilde{\mathcal{C}}^\perp = \widetilde{\mathcal{C}}$. Hence $V^\perp = \widetilde{\mathcal{C}}[S]|_S \subseteq V$, and $\dim_{\F_2} V^\perp = \dim_{\F_2} \widetilde{\mathcal{C}}[S]$, while $\dim_{\F_2} V = w - \dim_{\F_2} V^\perp$. By~\eqref{eq:code_cubic}, the bilinear form $\overline{T}_{\widetilde{\mathcal{C}}}([u])([v], [z]) = \langle \rho_S(v), \rho_S(z) \rangle$ is the pullback along $\rho_S$ of the standard inner product on $V$, whose radical is $V \cap V^\perp = V^\perp$. Therefore
+\[
+\rk_{\F_2} \overline{T}_{\widetilde{\mathcal{C}}}([u]) = \dim_{\F_2} V - \dim_{\F_2} V^\perp = w - 2 \dim_{\F_2} \widetilde{\mathcal{C}}[S],
+\]
+proving~\eqref{eq:self_dual_slice_rank}. Finally, if $0 < w < 2 d(\widetilde{\mathcal{C}})$ and $c \in \widetilde{\mathcal{C}}[S] \setminus \{0, u\}$, then $\supp(c)$ and $\supp(u \oplus c)$ partition $S$, giving $\wt(c) + \wt(u \oplus c) = w < 2 d(\widetilde{\mathcal{C}})$ and forcing $\min(\wt(c), \wt(u \oplus c)) < d(\widetilde{\mathcal{C}})$, a contradiction. Hence $\widetilde{\mathcal{C}}[S] = \{0, u\}$ has dimension $1$, yielding $\rk_{\F_2} \overline{T}_{\widetilde{\mathcal{C}}}([u]) = w - 2$.
+\end{proof}
+
+At lengths $2m = 22$ and $24$, binary self-dual codes of minimum distance $6$ and $8$ first appear, and Proposition~\ref{prop:self_dual_slice_rank} immediately produces tight gates with zero rank-$2$ slices.
+
+\begin{corollary}[Golay tight gates with zero rank-$2$ slices]\label{cor:golay}
+Let $\mathcal{G}_{24}$ be the unique $[24, 12, 8]$ extended Golay self-dual code, and let $g_{22}$ be the unique $[22, 11, 6]$ self-dual code obtained from $\mathcal{G}_{24}$ by equal-coordinate subtraction on two coordinates $\{a, b\}$ (restricting to $\{c \in \mathcal{G}_{24} : c_a = c_b\}$ and deleting $\{a, b\}$)~\cite{MacWilliamsSloane1977}.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Both $g_{22}$ and $\mathcal{G}_{24}$ are indecomposable, so by Lemma~\ref{lem:canonical_quotient} and Theorem~\ref{thm:self_dual_embedding} they define non-degenerate tight pure-cubic gates on $n = 10$ qubits ($\delta = 21$) and $n = 11$ qubits ($\delta = 23$).
+\item Both gates satisfy $\low(f) = 0$. Specifically, every nonzero coset $[u] \in \widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$ satisfies the exact weight-rank identity
+\begin{equation}\label{eq:golay_saturation}
+\rk_{\F_2} \overline{T}_{\widetilde{\mathcal{C}}}([u]) = \min\bigl(\wt(u),\, 2m - \wt(u)\bigr) - 2,
+\end{equation}
+producing contraction-rank spectra $\{4:77, 6:330, 8:616\}$ on $g_{22}$ ($1{,}023$ nonzero cosets) and $\{6:759, 10:1288\}$ on $\mathcal{G}_{24}$ ($2{,}047$ nonzero cosets, with $N_4 = 0$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $\mathcal{G}_{24}$ has minimum distance $8$ and no binary self-dual code of length less than $24$ has minimum distance $8$ (and similarly no binary self-dual code of length less than $22$ has minimum distance $6$), neither code can split into a direct sum of smaller self-dual codes. Non-degeneracy and exact tightness $\delta = 2n + 1$ follow directly from Lemma~\ref{lem:canonical_quotient}(3) and Theorem~\ref{thm:self_dual_embedding}(3).
+
+Every nonzero coset $[u] \in \widetilde{\mathcal{C}} / \langle \mathbf{1}_{2m} \rangle$ admits a unique minimal-weight representative (up to complementation at weight $m$) of weight $w = \min(\wt(u), 2m - \wt(u)) \le m$. For $g_{22}$ ($d = 6$, weight enumerator $1 + 77 x^6 + 330 x^8 + 616 x^{10} + 616 x^{12} + 330 x^{14} + 77 x^{16} + x^{22}$), every nonzero coset has $w \in \{6, 8, 10\} < 12 = 2d$. For $\mathcal{G}_{24}$ ($d = 8$, weight enumerator $1 + 759 x^8 + 2{,}576 x^{12} + 759 x^{16} + x^{24}$), every nonzero coset has $w \in \{8, 12\} < 16 = 2d$. In both codes, Proposition~\ref{prop:self_dual_slice_rank} applies uniformly to every nonzero coset, giving $\rk_{\F_2} \overline{T}_{\widetilde{\mathcal{C}}}([u]) = w - 2$. Reading multiplicities from the weight enumerators (dividing the middle-weight count $2{,}576$ of $\mathcal{G}_{24}$ by $2$ since complementary dodecads represent the same coset) yields $\{4:77, 6:330, 8:616\}$ for $g_{22}$ and $\{6:759, 10:1288\}$ for $\mathcal{G}_{24}$. Every nonzero coset has rank at least $4$, so $\low(f) = 0$.
+\end{proof}
+
+Corollary~\ref{cor:golay} refutes any conjecture requiring $\low(f) > 0$ for OP5 tightness, demonstrating that binary self-dual code realizability (Theorem~\ref{thm:self_dual_embedding}) captures the true obstruction across all $n$.
+
+\FloatBarrier

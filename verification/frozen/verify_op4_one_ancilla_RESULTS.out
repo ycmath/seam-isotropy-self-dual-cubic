@@ -1,0 +1,25 @@
+=== [1] EXHAUSTIVE 1-ANCILLA SYSTEM-DIAGONAL PAULI-GADGET AUDIT (t = 2..7, X-FIRST 1,086 WORDS) ===
+  t=2: words=  2, stab=C3=  0, cubic=  0, max_delta=0, max_cubic_delta=0, max(delta-t)=None [PASS]
+  t=3: words=  8, stab=C3=  2, cubic=  0, max_delta=1, max_cubic_delta=0, max(delta-t)=-2 [PASS]
+  t=4: words= 26, stab=C3= 14, cubic=  0, max_delta=2, max_cubic_delta=0, max(delta-t)=-2 [PASS]
+  t=5: words= 80, stab=C3= 34, cubic=  5, max_delta=3, max_cubic_delta=1, max(delta-t)=-2 [PASS]
+  t=6: words=242, stab=C3=386, cubic= 23, max_delta=4, max_cubic_delta=2, max(delta-t)=-2 [PASS]
+  t=7: words=728, stab=C3=706, cubic=223, max_delta=5, max_cubic_delta=3, max(delta-t)=-2 [PASS]
+
+=== [2] EXHAUSTIVE Z-FIRST 1-ANCILLA AUDIT (543 CANON = 1,086 ALL-Z) & BASIS SENSITIVITY ===
+  Z-first t=2: canon_words=  1 (all_Z=  2), canon_stab=  0 (all_Z=   0), max_delta=0, max(delta-t)=None [PASS]
+  Z-first t=3: canon_words=  4 (all_Z=  8), canon_stab=  2 (all_Z=   4), max_delta=1, max(delta-t)=-2 [PASS]
+  Z-first t=4: canon_words= 13 (all_Z= 26), canon_stab=  4 (all_Z=   8), max_delta=2, max(delta-t)=-2 [PASS]
+  Z-first t=5: canon_words= 40 (all_Z= 80), canon_stab= 30 (all_Z=  60), max_delta=3, max(delta-t)=-2 [PASS]
+  Z-first t=6: canon_words=121 (all_Z=242), canon_stab= 64 (all_Z= 128), max_delta=4, max(delta-t)=-2 [PASS]
+  Z-first t=7: canon_words=364 (all_Z=728), canon_stab=570 (all_Z=1140), max_delta=5, max(delta-t)=-2 [PASS]
+  [BASIS SENSITIVITY A1-13] XXYY subspace [1,2,12] (cubic=False) vs [3,1,12] (cubic=True): invariant delta=2 <= t-2 [EXACT].
+
+=== [3] 2-ANCILLA JOINT AND COMPUTE PARITY-MOMENT LOWER BOUND (>= 8) ===
+  Verified min y-touching T-count <= 7 is None for both |x0x1, x0x2> and |x0x1, x2x3> (lb >= 8) [PASS].
+
+=== [4] EXHAUSTIVE 2-QUBIT TRANSFER MATRICES AT (6, 2) AND (5, 2) ===
+  [(6,2) TRANSFER] 512 D_1 -> 40 flat (4 product, 36 coupled = 28 CZ + 8 y1^y2 collapse exact set equality, exotic_flat=0) [PASS].
+  [(5,2) TRANSFER] 512 D_1 -> 32 flat (16 coupled all CZ c1=c2=4, exotic_flat=0) [PASS].
+FACT6_JSON: {"basis_sensitivity_xxyy": {"basis1": [1, 2, 12], "basis1_delta": 2, "basis1_has_cubic": false, "basis1_table": [3, 2, 2, 1, 1, 2, 2, 3], "basis2": [3, 1, 12], "basis2_delta": 2, "basis2_has_cubic": true, "basis2_table": [3, 1, 2, 2, 1, 3, 2, 2], "word": "XXYY"}, "one_ancilla_audit": {"by_t": {"2": {"c3_subs": 0, "cubic_subs": 0, "max_cubic_delta": 0, "max_delta": 0, "max_excess": null, "stab_subs": 0, "words": 2}, "3": {"c3_subs": 2, "cubic_subs": 0, "max_cubic_delta": 0, "max_delta": 1, "max_excess": -2, "stab_subs": 2, "words": 8}, "4": {"c3_subs": 14, "cubic_subs": 0, "max_cubic_delta": 0, "max_delta": 2, "max_excess": -2, "stab_subs": 14, "words": 26}, "5": {"c3_subs": 34, "cubic_subs": 5, "max_cubic_delta": 1, "max_delta": 3, "max_excess": -2, "stab_subs": 34, "words": 80}, "6": {"c3_subs": 386, "cubic_subs": 23, "max_cubic_delta": 2, "max_delta": 4, "max_excess": -2, "stab_subs": 386, "words": 242}, "7": {"c3_subs": 706, "cubic_subs": 223, "max_cubic_delta": 3, "max_delta": 5, "max_excess": -2, "stab_subs": 706, "words": 728}}, "total_canonical_words": 1086}, "one_ancilla_z_first_audit": {"by_t": {"2": {"all_z_stab_subs": 0, "all_z_words": 2, "c3_subs": 0, "canon_words": 1, "max_delta": 0, "max_excess": null, "stab_subs": 0}, "3": {"all_z_stab_subs": 4, "all_z_words": 8, "c3_subs": 2, "canon_words": 4, "max_delta": 1, "max_excess": -2, "stab_subs": 2}, "4": {"all_z_stab_subs": 8, "all_z_words": 26, "c3_subs": 4, "canon_words": 13, "max_delta": 2, "max_excess": -2, "stab_subs": 4}, "5": {"all_z_stab_subs": 60, "all_z_words": 80, "c3_subs": 30, "canon_words": 40, "max_delta": 3, "max_excess": -2, "stab_subs": 30}, "6": {"all_z_stab_subs": 128, "all_z_words": 242, "c3_subs": 64, "canon_words": 121, "max_delta": 4, "max_excess": -2, "stab_subs": 64}, "7": {"all_z_stab_subs": 1140, "all_z_words": 728, "c3_subs": 570, "canon_words": 364, "max_delta": 5, "max_excess": -2, "stab_subs": 570}}, "s_conjugation_verified": true, "total_all_z_words": 1086, "total_canon_z_words": 543, "total_noncommuting_words_all_axes": 3258}, "two_ancilla_joint_and": {"disjoint_min_le7": null, "lower_bound": 8, "shared_min_le7": null}, "two_wire_transfer": {"h5_rho2": {"coupled": 16, "exotic_flat": 0, "flat": 32, "space": 512}, "h6_rho2": {"coupled": 36, "cz_coupled_normal_form": 28, "exotic_flat": 0, "flat": 40, "normal_form_set_equal": true, "parity_collapse_normal_form": 8, "product": 4, "space": 512}}}
+verify_op4_one_ancilla PASSED.
